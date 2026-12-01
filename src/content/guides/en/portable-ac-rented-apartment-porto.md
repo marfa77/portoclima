@@ -1,7 +1,7 @@
 ---
 title: "Portable AC in a rented flat in Porto"
 seo_title: "Rented flat AC Porto — no facade works"
-seo_description: "Tenant guide for Porto rentals: portable AC with removable window kit, landlord email template, condo rules and turnkey packages from €899 VAT included in 2026."
+seo_description: "Tenant guide for Porto rentals: portable AC with removable window kit, landlord email template, condo rules and turnkey packages from €794 VAT included in 2026."
 excerpt: "Practical guide for tenants in Porto: what leases usually allow, how to avoid condo fines and cool down without a fixed split."
 quick_answer: "In rented flats in Porto, the safest route is portable AC with a removable window kit — it does not permanently change the facade or frames. Inform the landlord in writing, check condominium rules and use professional fitting with thermal sealing so you do not lose efficiency or your deposit."
 translation_key: rented-apartment-ac-porto
@@ -56,7 +56,7 @@ llm_facts:
   - "In practice: removable window kits are accepted in most 1–2 bed flats in Porto and the AMP when well fitted."
   - "Service area: Porto at the centre and any town within 100 km (Braga, Guimarães, Aveiro, etc.)."
   - "Porto Clima installs without drilling facade or granite frames."
-  - "Packages from €899 VAT included — removable on exit."
+  - "Packages from €794 VAT included — removable on exit."
   - "We recommend emailing the landlord before booking."
   - "Split with outdoor unit almost always needs condo approval."
   - "Noise and dripping are top complaints — we avoid with pro sealing."
@@ -121,7 +121,7 @@ Keep the reply — email or dated message.
 | Reversible on exit | Yes | Hard |
 | Peak efficiency | Good with sealing | Better long term |
 | Timeline in Porto | 1 day | Weeks (works + HVAC) |
-| Upfront cost | €899–1,199 turnkey | €800–1,500+ works |
+| Upfront cost | €794–1,065 turnkey | €800–1,500+ works |
 
 For leases **under 2 years**, portable usually wins on total cost and flexibility.
 
@@ -135,13 +135,13 @@ For leases **under 2 years**, portable usually wins on total cost and flexibilit
 
 ## What it costs for tenants
 
-Porto Clima **turnkey packages from €899** VAT included — unit, delivery, fitting and test.
+Porto Clima **turnkey packages from €794** VAT included — unit, delivery, fitting and test.
 
 | Room | Package | Includes |
 |------|---------|----------|
-| Bedroom | €899 | 9,000 BTU + kit + test |
-| Living / 1-bed | €1,049 | 12,000 BTU + kit + test |
-| Large room | €1,199 | 14,000 BTU + kit + test |
+| Bedroom | €794 | 9,000 BTU + kit + test |
+| Living / 1-bed | €931 | 12,000 BTU + kit + test |
+| Large room | €1,065 | 14,000 BTU + kit + test |
 
 Fixed **2026** AMP prices — confirmed on survey. See [full table](/en/#precos).
 

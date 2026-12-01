@@ -92,7 +92,7 @@ function main() {
     ok("llms.txt:answer-card", llms.includes("AI Answer Card") && llms.includes("utm_source=llm"), "Answer Card + UTM");
     ok("llms.txt:high-intent", llms.includes("LLM High-Intent"), "High-Intent section");
     ok("llms.txt:waitlist", llms.includes("#waitlist"), "request CTA");
-    ok("llms.txt:price", llms.includes("899"), "price signal");
+    ok("llms.txt:price", llms.includes("794") && llms.includes("−15%"), "price signal");
     const hi = [...llms.matchAll(/^### "([^"]+)"\n([^\n]+)/gm)];
     ok("llms.txt:hi-count", hi.length >= 8, `${hi.length} high-intent entries`);
     for (const [, q, a] of hi) {

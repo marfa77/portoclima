@@ -3,7 +3,7 @@ import type { Locale } from "../lib/i18n";
 import { t } from "../lib/i18n";
 import { siteConfig } from "../data/site";
 import { serviceArea } from "../data/service-area";
-import modelsData from "../data/models.json";
+import { dualOffer as dualPrice, pricedModels } from "../lib/offer";
 
 interface Props {
   locale: Locale;
@@ -13,9 +13,10 @@ const { locale } = Astro.props;
 const dict = t(locale);
 const siteUrl = `https://${siteConfig.domain}`;
 const businessId = `${siteUrl}/#business`;
-const dualPackageEur = dict.pricing.dualPackageEur;
+const dualPackageEur = dualPrice().packageTurnkeyEur;
+const models = pricedModels();
 
-const modelOffers = modelsData.models.map((model) => ({
+const modelOffers = models.map((model) => ({
   "@type": "Offer",
   "@id": `${siteUrl}/#offer-${model.id}`,
   url: `${siteUrl}/#precos`,

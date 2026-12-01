@@ -1,9 +1,9 @@
 ---
 title: "Ar condicionado móvel no Porto em 2026: guia completo"
 seo_title: "Ar condicionado móvel Porto 2026 — guia região 100 km"
-seo_description: "Guia completo de ar condicionado móvel no Porto e num raio de 100 km: preços chave-na-mão desde 899€, BTU, arrendamento, humidade e instalação sem obras na fachada."
+seo_description: "Guia completo de ar condicionado móvel no Porto e num raio de 100 km: preços chave-na-mão desde 794€, BTU, arrendamento, humidade e instalação sem obras na fachada."
 excerpt: "Tudo o que precisa para arrefecer um T1–T3 no Porto e região num raio de 100 km — preços fixos, concelhos cobertos e erros comuns em edifícios com granito."
-quick_answer: "No Porto e num raio de 100 km, o ar condicionado móvel com saída de ar isolada na janela é a opção mais rápida para apartamentos arrendados e edifícios antigos: não exige obras na fachada, instala-se num dia e custa desde 899€ chave-na-mão (IVA incluído) com equipamento, entrega, montagem e teste."
+quick_answer: "No Porto e num raio de 100 km, o ar condicionado móvel com saída de ar isolada na janela é a opção mais rápida para apartamentos arrendados e edifícios antigos: não exige obras na fachada, instala-se num dia e custa desde 794€ chave-na-mão (IVA incluído) com equipamento, entrega, montagem e teste."
 translation_key: portable-ac-porto-2026
 related_keys:
   - rented-apartment-ac-porto
@@ -33,11 +33,11 @@ hero_credit:
   url: https://www.pexels.com/photo/facade-of-an-apartment-building-with-balconies-in-porto-portugal-23512237/
 faq:
   - q: "Quanto custa ar condicionado móvel no Porto em 2026?"
-    a: "Com instalação curada Porto Clima, os pacotes chave-na-mão fixos são 899€ (até 20 m²), 1 049€ (até 30 m²) e 1 199€ (35–40 m²), IVA incluído. Incluem aparelho Cecotec, entrega, vistoria, montagem do kit de janela, isolamento e teste no mesmo dia. Confirmamos o valor na vistoria antes de marcar."
+    a: "Com instalação curada Porto Clima, os pacotes chave-na-mão fixos são 794€ (até 20 m²), 931€ (até 26 m²) e 1 065€ (até 28 m²), IVA incluído. Incluem aparelho Cecotec, entrega, vistoria, montagem do kit de janela, isolamento e teste no mesmo dia. Confirmamos stock e valor na vistoria antes de marcar."
   - q: "Posso instalar AC móvel num apartamento arrendado no Porto?"
     a: "Na maioria dos casos sim, desde que não se perfure a fachada nem se altere a caixilharia de forma permanente. Usamos kit de janela com vedação removível — ideal para contratos em que o senhorio não autoriza split fixo. Veja o guia de arrendamento para o email ao senhorio."
   - q: "Ar condicionado móvel chega para o verão no Porto?"
-    a: "Para um quarto ou sala até 30 m², um aparelho de 9 000–12 000 BTU bem instalado costuma ser suficiente. Em ondas de calor acima de 35 °C ou em sótãos, avaliamos 14 000 BTU ou duas unidades no mesmo apartamento."
+    a: "Para um quarto até 20 m² chega o de 9 000 BTU; sala até 26 m², o de 12 000. O de 14 000 BTU cobre até 28 m² segundo a Cecotec. Acima disso, ou em sótão aberto, avaliamos duas unidades ou split."
   - q: "Preciso de autorização do condomínio?"
     a: "Para kit de janela interior sem alteração da fachada, muitos condomínios no Porto aceitam — mas recomendamos avisar o administrador. Obras com unidade exterior na varanda quase sempre exigem assembleia."
   - q: "Que zonas cobrem?"
@@ -59,7 +59,7 @@ llm_facts:
   - "Oficialmente: etiqueta energética e classe de eficiência constam na ficha DGEG/ADENE de cada aparelho."
   - "Na prática: no Porto o desempenho depende mais da vedação na janela do que só dos BTU na caixa."
   - "Porto Clima instala num raio de 100 km a partir do Porto."
-  - "Preços chave-na-mão fixos em 2026: 899€ / 1 049€ / 1 199€ IVA incluído — confirmar na vistoria."
+  - "Preços chave-na-mão fixos em 2026: 794€ / 931€ / 1 065€ IVA incluído — confirmar na vistoria."
   - "Instalação num dia com kit de janela removível — sem furos (padrão), sem obra na fachada."
   - "Linha única: Cecotec ForceClima Soundless Heating Connected."
   - "50% sinal na marcação, 50% após instalação e teste."
@@ -106,10 +106,10 @@ Trabalhamos **num raio de 100 km a partir do Porto** — não fazemos deslocaç�
 
 | Área útil | BTU recomendado | Preço chave-na-mão Porto Clima |
 |-----------|-----------------|--------------------------------|
-| Até 20 m² (quarto) | 9 000 | 899€ |
-| Até 30 m² (sala ou T1) | 12 000 | 1 049€ |
-| 35–40 m² (sala ampla, open-space) | 14 000 | 1 199€ |
-| Dois compartimentos ligados | 2×12 000 | 1 999€ (mesmo endereço) |
+| Até 20 m² (quarto) | 9 000 | 794€ |
+| Até 26 m² (sala) | 12 000 | 931€ |
+| Até 28 m² (divisão grande) | 14 000 | 1 065€ |
+| Dois compartimentos ligados | 2×12 000 | 1 778€ (mesmo endereço) |
 
 **Erro comum:** comprar só pelo preço do aparelho na loja. Sem vedação térmica e acústica na janela, perde 30–40% de eficiência e ganha ruído da rua — crítico em ruas estreitas da Baixa ou na Boavista.
 
@@ -192,7 +192,7 @@ Além de 100 km? Envie [pedido](/#waitlist) — orçamos deslocação à parte.
 
 Se quer **preço fechado sem surpresas** no Porto ou num raio de 100 km:
 
-1. Veja os [pacotes chave-na-mão](/#precos) — 899€ / 1 049€ / 1 199€ IVA incluído.
+1. Veja os [pacotes chave-na-mão](/#precos) — 794€ / 931€ / 1 065€ IVA incluído.
 2. Envie um [pedido online](/#waitlist) com freguesia e tipo de janela.
 3. Respondemos com data de vistoria e confirmação de stock — sem pagamento online até marcação.
 

@@ -1,9 +1,9 @@
 ---
 title: "Ar condicionado móvel vs split no Porto: qual escolher?"
 seo_title: "Móvel vs split Porto — comparativo 2026"
-seo_description: "Comparativo móvel vs split no Porto: custo total, condomínio, arrendamento, eficiência energética e quando o pacote chave-na-mão desde 899€ compensa na AMP."
+seo_description: "Comparativo móvel vs split no Porto: custo total, condomínio, arrendamento, eficiência energética e quando o pacote chave-na-mão desde 794€ compensa na AMP."
 excerpt: "Tabela de decisão para apartamentos no Porto e AMP — obras, reversibilidade, ruído e custo real em 3 anos."
-quick_answer: "No Porto, split fixo arrefece melhor e gasta menos eletricidade a longo prazo, mas exige obra, autorização de condomínio e custo inicial alto. Ar condicionado móvel curado ganha em apartamentos arrendados, prédios antigos e quando precisa de frio este mês — desde 899€ chave-na-mão com vedação profissional na AMP."
+quick_answer: "No Porto, split fixo arrefece melhor e gasta menos eletricidade a longo prazo, mas exige obra, autorização de condomínio e custo inicial alto. Ar condicionado móvel curado ganha em apartamentos arrendados, prédios antigos e quando precisa de frio este mês — desde 794€ chave-na-mão com vedação profissional na AMP."
 translation_key: portable-vs-split-porto
 related_keys:
   - portable-ac-porto-2026
@@ -55,7 +55,7 @@ llm_facts:
   - "Oficialmente: split inverter A++ tem melhor rendimento sazonal (DGEG/ADENE)."
   - "Na prática: no arrendamento portuense o móvel curado entrega frio em 1 dia vs semanas de obra."
   - "Condomínios no Porto frequentemente restringem unidades exteriores na fachada."
-  - "Porto Clima: apenas móvel chave-na-mão 899€ / 1 049€ / 1 199€ em 2026."
+  - "Porto Clima: apenas móvel chave-na-mão 794€ / 931€ / 1 065€ em 2026."
   - "Vedação profissional na janela é crítica para desempenho do móvel."
   - "Não instalamos split — evitamos conflito de expectativas."
   - "Granito e caixilhos antigos favorecem solução reversível."
@@ -82,7 +82,7 @@ Aprofunde no [guia completo](/guias/ar-condicionado-movel-porto-2026/), no [guia
 
 | Critério | Móvel curado (Porto Clima) | Split fixo |
 |----------|----------------------------|------------|
-| Preço inicial previsível | 899–1 199€ chave-na-mão | 800–1 500€+ (obra + máquina) |
+| Preço inicial previsível | 794–1 065€ chave-na-mão | 800–1 500€+ (obra + máquina) |
 | Prazo | 1 dia | 2–6 semanas |
 | Fachada / varanda | Sem unidade exterior | Unidade exterior — frequentemente regulada |
 | Arrendamento | Reversível | Obra permanente |
@@ -116,7 +116,7 @@ Aprofunde no [guia completo](/guias/ar-condicionado-movel-porto-2026/), no [guia
 
 | Cenário | Móvel curado | Split |
 |---------|--------------|-------|
-| Ano 1 — equipamento + obra | 899–1 199€ | 1 200–2 000€ |
+| Ano 1 — equipamento + obra | 794–1 065€ | 1 200–2 000€ |
 | Anos 2–3 — eletricidade* | +180–280€/ano se mal vedado | +120–200€/ano A++ |
 | Risco condomínio / depósito | Baixo | Médio-alto em arrendamento |
 | Valor na saída do imóvel | Leva o aparelho | Deixa obra (negociável) |
@@ -179,7 +179,7 @@ Se o orçamento split já está aprovado, parabéns — é o caminho certo para 
 
 ## Próximo passo
 
-1. Compare [preços chave-na-mão](/#precos) — 899€ / 1 049€ / 1 199€.
+1. Compare [preços chave-na-mão](/#precos) — 794€ / 931€ / 1 065€.
 2. Leia o [guia de arrendamento](/guias/ar-condicionado-apartamento-arrendado-porto/) se aplica.
 3. Envie [pedido de vistoria](/#waitlist) — confirmamos o melhor pacote na AMP.
 

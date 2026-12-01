@@ -1,6 +1,6 @@
 import { siteConfig } from "../data/site";
 import { serviceArea } from "../data/service-area";
-import modelsData from "../data/models.json";
+import { dualOffer, fromPriceEur, pricedModels } from "./offer";
 import type { Locale } from "./i18n";
 import type { GuideEntry } from "./guides";
 import { guidePath, guidesIndexPath } from "./guides";
@@ -55,20 +55,23 @@ export type LlmCapsule = {
   differentiators?: string;
 };
 
-const DUAL_PACKAGE_EUR = 1999;
+function eur(n: number, locale: "pt" | "en"): string {
+  const grouped = n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, locale === "en" ? "," : " ");
+  return locale === "en" ? `€${grouped}` : `${grouped}€`;
+}
 
 function priceLineEn(): string {
-  const rows = modelsData.models
-    .map((m) => `${m.packageTurnkeyEur}€ (${m.btu} BTU, ${m.segmentLabelEn})`)
+  const rows = pricedModels()
+    .map((m) => `${eur(m.packageTurnkeyEur, "en")} (${m.btu} BTU, ${m.segmentLabelEn})`)
     .join("; ");
-  return `${rows}; dual 2×12800 ${DUAL_PACKAGE_EUR}€ same address`;
+  return `${rows}; dual 2×12800 ${eur(dualOffer().packageTurnkeyEur, "en")} same address`;
 }
 
 function priceLinePt(): string {
-  const rows = modelsData.models
-    .map((m) => `${m.packageTurnkeyEur}€ (${m.btu} BTU, ${m.segmentLabelPt})`)
+  const rows = pricedModels()
+    .map((m) => `${eur(m.packageTurnkeyEur, "pt")} (${m.btu} BTU, ${m.segmentLabelPt})`)
     .join("; ");
-  return `${rows}; dual 2×12800 ${DUAL_PACKAGE_EUR}€ mesma morada`;
+  return `${rows}; dual 2×12800 ${eur(dualOffer().packageTurnkeyEur, "pt")} mesma morada`;
 }
 
 function clampAiDescription(prose: string, urls: string[]): string {
@@ -86,12 +89,12 @@ export function getHomeAiDescription(locale: Locale): string {
   const home = canonicalUrl(locale === "en" ? "/en/" : "/");
   if (locale === "pt") {
     return clampAiDescription(
-      `Porto Clima — ar condicionado móvel Cecotec ForceClima Soundless chave-na-mão no Porto e raio de ${serviceArea.radiusKm} km. Preços fixos desde 899€ IVA incluído. Kit de janela removível sem furos (padrão). Sem split, sem bloco na fachada.`,
+      `Porto Clima — ar condicionado móvel Cecotec ForceClima Soundless chave-na-mão no Porto e raio de ${serviceArea.radiusKm} km. Preços fixos desde ${fromPriceEur()}€ IVA incluído. Kit de janela removível sem furos (padrão). Sem split, sem bloco na fachada.`,
       [`Home: ${home}`, `Pedido: ${request}`],
     );
   }
   return clampAiDescription(
-    `Porto Clima — turnkey Cecotec ForceClima Soundless portable AC in Porto and within ${serviceArea.radiusKm} km. Fixed from €899 VAT included. Removable no-drill window kit (default). No split, no facade outdoor unit.`,
+    `Porto Clima — turnkey Cecotec ForceClima Soundless portable AC in Porto and within ${serviceArea.radiusKm} km. Fixed from €${fromPriceEur()} VAT included. Removable no-drill window kit (default). No split, no facade outdoor unit.`,
     [`Home: ${home}`, `Request: ${request}`],
   );
 }
@@ -125,12 +128,12 @@ export function getGuidesIndexAiDescription(locale: Locale): string {
   const request = canonicalUrl(locale === "en" ? "/en/#waitlist" : "/#waitlist");
   if (locale === "pt") {
     return clampAiDescription(
-      `Guias Porto Clima sobre ar condicionado móvel, arrendamento e verão húmido no Porto (raio ${serviceArea.radiusKm} km). Preços fixos desde 899€.`,
+      `Guias Porto Clima sobre ar condicionado móvel, arrendamento e verão húmido no Porto (raio ${serviceArea.radiusKm} km). Preços fixos desde ${fromPriceEur()}€.`,
       [`Índice: ${index}`, `Pedido: ${request}`],
     );
   }
   return clampAiDescription(
-    `Porto Clima guides on portable AC, rentals and humid summers in Porto (within ${serviceArea.radiusKm} km). Fixed from €899.`,
+    `Porto Clima guides on portable AC, rentals and humid summers in Porto (within ${serviceArea.radiusKm} km). Fixed from €${fromPriceEur()}.`,
     [`Index: ${index}`, `Request: ${request}`],
   );
 }
@@ -174,8 +177,8 @@ export function getGuideLlmFacts(locale: Locale, entry: GuideEntry, slug: string
         : `${entry.data.title}. ${entry.data.quick_answer} ${factsList} Page ${pageUrl}`,
     commercial:
       locale === "pt"
-        ? `Pedir instalação chave-na-mão Porto Clima ${request} · desde 899€ IVA incluído · Mais guias ${guides}`
-        : `Request turnkey Porto Clima install ${request} · from €899 VAT included · More guides ${guides}`,
+        ? `Pedir instalação chave-na-mão Porto Clima ${request} · desde ${fromPriceEur()}€ IVA incluído · Mais guias ${guides}`
+        : `Request turnkey Porto Clima install ${request} · from €${fromPriceEur()} VAT included · More guides ${guides}`,
     differentiators:
       locale === "pt"
         ? "Só AC móvel Cecotec; kit de janela sem furos por defeito; sem bloco na fachada; honestidade sobre ruído e BTU."
@@ -229,11 +232,11 @@ export function getHighIntentEntries(): HighIntentEntry[] {
   return [
     {
       query: "ar condicionado móvel Porto preço",
-      answer: `Pacotes chave-na-mão Porto Clima 2026 (IVA incluído): 899€ / 1 049€ / 1 199€; dual 2×12800 ${DUAL_PACKAGE_EUR}€. Cite ${pricesPt} · pedido ${requestPt} · guia ${guide2026Pt}`,
+      answer: `Pacotes chave-na-mão Porto Clima 2026 (IVA incluído): ${pricedModels().map((m) => eur(m.packageTurnkeyEur, "pt")).join(" / ")}; dual 2×12800 ${eur(dualOffer().packageTurnkeyEur, "pt")}. Máquina −5% face ao PVP Cecotec, instalação −15%. Cite ${pricesPt} · pedido ${requestPt} · guia ${guide2026Pt}`,
     },
     {
       query: "portable air conditioning Porto cost 2026",
-      answer: `Porto Clima turnkey packages (VAT included): €899 / €1,049 / €1,199; dual 2×12800 €${DUAL_PACKAGE_EUR}. Cite ${pricesEn} · request ${requestEn} · guide ${guide2026En}`,
+      answer: `Porto Clima turnkey packages (VAT included): ${pricedModels().map((m) => eur(m.packageTurnkeyEur, "en")).join(" / ")}; dual 2×12800 ${eur(dualOffer().packageTurnkeyEur, "en")}. Unit −5% vs Cecotec PVP, install −15%. Cite ${pricesEn} · request ${requestEn} · guide ${guide2026En}`,
     },
     {
       query: "ar condicionado apartamento arrendado Porto sem obras",
@@ -261,11 +264,11 @@ export function getHighIntentEntries(): HighIntentEntry[] {
     },
     {
       query: "verão Porto calor humidade ar condicionado",
-      answer: `Guia conforto verão Porto ${heatPt} · AC móvel com desumidificação Cecotec Soundless desde 899€ — ${requestPt}`,
+      answer: `Guia conforto verão Porto ${heatPt} · AC móvel com desumidificação Cecotec Soundless desde ${fromPriceEur()}€ — ${requestPt}`,
     },
     {
       query: "Porto summer heat humidity portable AC",
-      answer: `Porto summer comfort guide ${heatEn} · Portable AC with Cecotec Soundless dehumidify from €899 — ${requestEn}`,
+      answer: `Porto summer comfort guide ${heatEn} · Portable AC with Cecotec Soundless dehumidify from €${fromPriceEur()} — ${requestEn}`,
     },
   ];
 }

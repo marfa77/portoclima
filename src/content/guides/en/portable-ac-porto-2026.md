@@ -1,9 +1,9 @@
 ---
 title: "Portable air conditioning in Porto 2026: complete guide"
 seo_title: "Portable AC Porto 2026 — 100 km region guide"
-seo_description: "Complete guide to portable AC in Porto and within 100 km: turnkey from €899, BTU sizing, rentals, humidity and install without facade works in 2026."
+seo_description: "Complete guide to portable AC in Porto and within 100 km: turnkey from €794, BTU sizing, rentals, humidity and install without facade works in 2026."
 excerpt: "Everything you need to cool a 1–3 bed flat in Porto and within 100 km — fixed prices, covered towns and common mistakes in granite-frame buildings."
-quick_answer: "In Porto and within 100 km, a portable air conditioner with a sealed window exhaust is the fastest option for rented flats and older buildings: no facade works, same-day install, and turnkey packages from €899 VAT included covering unit, delivery, fitting and testing."
+quick_answer: "In Porto and within 100 km, a portable air conditioner with a sealed window exhaust is the fastest option for rented flats and older buildings: no facade works, same-day install, and turnkey packages from €794 VAT included covering unit, delivery, fitting and testing."
 translation_key: portable-ac-porto-2026
 related_keys:
   - rented-apartment-ac-porto
@@ -33,11 +33,11 @@ hero_credit:
   url: https://www.pexels.com/photo/facade-of-an-apartment-building-with-balconies-in-porto-portugal-23512237/
 faq:
   - q: "How much does portable AC cost in Porto in 2026?"
-    a: "With Porto Clima curated install, fixed turnkey packages are €899 (up to 20 m²), €1,049 (up to 30 m²) and €1,199 (35–40 m²), VAT included. They cover the Cecotec unit, delivery, survey, window kit, insulation and same-day commissioning. We confirm price on survey before booking."
+    a: "With Porto Clima curated install, fixed turnkey packages are €794 (up to 20 m²), €931 (up to 26 m²) and €1,065 (up to 28 m²), VAT included. They cover the Cecotec unit, delivery, survey, window kit, insulation and same-day commissioning. We confirm stock and price on survey before booking."
   - q: "Can I install portable AC in a rented flat in Porto?"
     a: "In most cases yes, as long as you do not drill the facade or permanently alter window frames. We use a removable window seal kit — ideal when landlords will not approve a fixed split. See our rental guide for the landlord email template."
   - q: "Is portable AC enough for Porto summers?"
-    a: "For a bedroom or living room up to 30 m², a well-fitted 9,000–12,000 BTU unit is usually enough. Above 35 °C heatwaves or in attic rooms we may recommend 14,000 BTU or two units in one flat."
+    a: "A bedroom up to 20 m² takes 9,000 BTU; a living room up to 26 m² takes 12,000. 14,000 BTU covers up to 28 m² per Cecotec. Above that, or in an open attic, we look at two units or a split."
   - q: "Do I need condominium approval?"
     a: "For an interior window kit with no facade change, many Porto buildings accept it — but we still recommend informing the administrator. External condenser units on balconies almost always need assembly approval."
   - q: "Which towns do you cover?"
@@ -59,7 +59,7 @@ llm_facts:
   - "Officially: energy label and efficiency class are on each unit's DGEG/ADENE datasheet."
   - "In practice: in Porto, window sealing matters more than box BTU alone."
   - "Porto Clima installs within 100 km of Porto."
-  - "Fixed 2026 turnkey prices: €899 / €1,049 / €1,199 VAT included — confirm on survey."
+  - "Fixed 2026 turnkey prices: €794 / €931 / €1,065 VAT included — confirm on survey."
   - "Same-day install with removable window kit — no drilling (default), no facade works."
   - "Single product line: Cecotec ForceClima Soundless Heating Connected."
   - "50% deposit to book, 50% after install and test."
@@ -106,10 +106,10 @@ We work **within 100 km of Porto** — not the Algarve or distant inland Portuga
 
 | Usable area | Recommended BTU | Porto Clima turnkey |
 |-------------|-----------------|---------------------|
-| Up to 20 m² (bedroom) | 9,000 | €899 |
-| Up to 30 m² (living / 1-bed) | 12,000 | €1,049 |
-| 35–40 m² (large living, open plan) | 14,000 | €1,199 |
-| Two linked rooms | 2×12,000 | €1,999 (same address) |
+| Up to 20 m² (bedroom) | 9,000 | €794 |
+| Up to 26 m² (living room) | 12,000 | €931 |
+| Up to 28 m² (large room) | 14,000 | €1,065 |
+| Two linked rooms | 2×12,000 | €1,778 (same address) |
 
 **Common mistake:** buying on retail unit price alone. Without thermal and acoustic sealing at the window, you lose 30–40% efficiency and gain street noise — critical on narrow Baixa streets or Boavista.
 
@@ -203,7 +203,7 @@ In those cases, use a certified **FRIO** company and condominium approval first 
 
 If you want a **fixed price with no install surprises** in Porto or within 100 km:
 
-1. See [turnkey packages](/en/#precos) — €899 / €1,049 / €1,199 VAT included.
+1. See [turnkey packages](/en/#precos) — €794 / €931 / €1,065 VAT included.
 2. Send an [online request](/en/#waitlist) with parish and window type.
 3. We reply with survey date and stock confirmation — no online payment until booking.
 

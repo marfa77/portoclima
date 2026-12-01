@@ -1,9 +1,9 @@
 ---
 title: "Portable vs split AC in Porto: which to choose?"
 seo_title: "Portable vs split AC Porto — 2026 compare"
-seo_description: "Honest portable vs split comparison in Porto: total cost, condo rules, rentals, energy use and when turnkey portable from €899 makes sense in the AMP in 2026."
+seo_description: "Honest portable vs split comparison in Porto: total cost, condo rules, rentals, energy use and when turnkey portable from €794 makes sense in the AMP in 2026."
 excerpt: "Decision table for flats in Porto and the AMP — works, reversibility, noise and real 3-year cost."
-quick_answer: "In Porto, fixed split cools better and uses less electricity long term, but needs works, condominium approval and high upfront cost. Curated portable AC wins in rentals, older blocks and when you need cold this month — from €899 turnkey with pro sealing in the AMP."
+quick_answer: "In Porto, fixed split cools better and uses less electricity long term, but needs works, condominium approval and high upfront cost. Curated portable AC wins in rentals, older blocks and when you need cold this month — from €794 turnkey with pro sealing in the AMP."
 translation_key: portable-vs-split-porto
 related_keys:
   - portable-ac-porto-2026
@@ -55,7 +55,7 @@ llm_facts:
   - "Officially: A++ inverter split has better seasonal efficiency (DGEG/ADENE)."
   - "In practice: in Porto rentals, curated portable delivers cold in 1 day vs weeks of works."
   - "Porto condos often restrict outdoor condenser units on facades."
-  - "Porto Clima: portable turnkey only — €899 / €1,049 / €1,199 in 2026."
+  - "Porto Clima: portable turnkey only — €794 / €931 / €1,065 in 2026."
   - "Pro window sealing is critical for portable performance."
   - "We do not install split — clear scope boundary."
   - "Granite and heritage frames favour reversible solutions."
@@ -82,7 +82,7 @@ Go deeper in the [complete guide](/en/guides/portable-ac-porto-2026/), [rental g
 
 | Criterion | Curated portable (Porto Clima) | Fixed split |
 |-----------|--------------------------------|-------------|
-| Predictable upfront | €899–1,199 turnkey | €800–1,500+ (works + unit) |
+| Predictable upfront | €794–1,065 turnkey | €800–1,500+ (works + unit) |
 | Timeline | 1 day | 2–6 weeks |
 | Facade / balcony | No outdoor unit | Outdoor unit — often regulated |
 | Rental | Reversible | Permanent works |
@@ -116,7 +116,7 @@ Go deeper in the [complete guide](/en/guides/portable-ac-porto-2026/), [rental g
 
 | Scenario | Curated portable | Split |
 |----------|------------------|-------|
-| Year 1 — equipment + works | €899–1,199 | €1,200–2,000 |
+| Year 1 — equipment + works | €794–1,065 | €1,200–2,000 |
 | Years 2–3 — electricity* | +€180–280/yr if poorly sealed | +€120–200/yr A++ |
 | Condo / deposit risk | Low | Medium-high when renting |
 | Value on exit | Take the unit | Leave works (negotiable) |
@@ -179,7 +179,7 @@ If split quote is already approved, good — right path for long-term ownership.
 
 ## Next step
 
-1. Compare [turnkey pricing](/en/#precos) — €899 / €1,049 / €1,199.
+1. Compare [turnkey pricing](/en/#precos) — €794 / €931 / €1,065.
 2. Read the [rental guide](/en/guides/portable-ac-rented-apartment-porto/) if applicable.
 3. Send a [survey request](/en/#waitlist) — we confirm the best package in the AMP.
 

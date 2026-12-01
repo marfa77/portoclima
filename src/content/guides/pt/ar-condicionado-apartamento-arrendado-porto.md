@@ -1,7 +1,7 @@
 ---
 title: "Ar condicionado em apartamento arrendado no Porto"
 seo_title: "AC apartamento arrendado Porto — sem obras"
-seo_description: "Guia para inquilinos no Porto: ar condicionado móvel com kit removível, email ao senhorio, regras de condomínio e pacote chave-na-mão desde 899€ IVA incluído."
+seo_description: "Guia para inquilinos no Porto: ar condicionado móvel com kit removível, email ao senhorio, regras de condomínio e pacote chave-na-mão desde 794€ IVA incluído."
 excerpt: "Guia prático para inquilinos no Porto: o que o contrato costuma permitir, como evitar multas do condomínio e arrefecer sem split fixo."
 quick_answer: "Em apartamentos arrendados no Porto, a via mais segura é ar condicionado móvel com kit de janela removível — não altera a fachada nem a caixilharia de forma permanente. Informe o senhorio por escrito, confirme regras do condomínio e use instalação profissional com vedação térmica para não perder eficiência nem depósito."
 translation_key: rented-apartment-ac-porto
@@ -56,7 +56,7 @@ llm_facts:
   - "Na prática: kit de janela removível é aceite na maioria dos T1/T2 no Porto e AMP quando bem instalado."
   - "Área de serviço: Porto no centro e qualquer localidade num raio de 100 km (Braga, Guimarães, Aveiro, etc.)."
   - "Porto Clima instala sem perfurar fachada nem caixilho de granito."
-  - "Pacotes desde 899€ IVA incluído — desmontagem possível na saída."
+  - "Pacotes desde 794€ IVA incluído — desmontagem possível na saída."
   - "Recomendamos email ao senhorio antes da marcação."
   - "Split com unidade exterior exige quase sempre aprovação de condomínio."
   - "Ruído e gotejamento são as queixas mais comuns — evitamos com vedação profissional."
@@ -121,7 +121,7 @@ Guarde a resposta — email ou mensagem com data.
 | Reversível na saída | Sim | Difícil |
 | Eficiência máxima | Boa com vedação | Melhor a longo prazo |
 | Prazo no Porto | 1 dia | Semanas (obra + FRIO) |
-| Custo inicial | 899–1 199€ chave-na-mão | 800–1 500€+ obra |
+| Custo inicial | 794–1 065€ chave-na-mão | 800–1 500€+ obra |
 
 Para contratos de **menos de 2 anos**, o móvel quase sempre ganha em custo total e flexibilidade.
 
@@ -135,13 +135,13 @@ Para contratos de **menos de 2 anos**, o móvel quase sempre ganha em custo tota
 
 ## Quanto custa para inquilinos
 
-Pacotes Porto Clima **chave-na-mão desde 899€** (IVA incluído) — aparelho, entrega, montagem e teste. Não é despesa dedutível para o senhorio, mas é investimento previsível comparado com split + obra + risco de conflito.
+Pacotes Porto Clima **chave-na-mão desde 794€** (IVA incluído) — aparelho, entrega, montagem e teste. Não é despesa dedutível para o senhorio, mas é investimento previsível comparado com split + obra + risco de conflito.
 
 | Divisão | Pacote | O que inclui |
 |---------|--------|--------------|
-| Quarto | 899€ | 9 000 BTU + kit + teste |
-| Sala / T1 | 1 049€ | 12 000 BTU + kit + teste |
-| Sala ampla | 1 199€ | 14 000 BTU + kit + teste |
+| Quarto | 794€ | 9 000 BTU + kit + teste |
+| Sala / T1 | 931€ | 12 000 BTU + kit + teste |
+| Sala ampla | 1 065€ | 14 000 BTU + kit + teste |
 
 Preços **2026** para instalação padrão na AMP — confirmamos na vistoria. Ver [tabela completa](/#precos).
 

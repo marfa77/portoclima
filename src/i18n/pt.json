@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Porto Clima — Ar condicionado móvel no Porto e região (100 km)",
-    "description": "Ar condicionado móvel chave-na-mão no Porto e num raio de 100 km: preço fixo desde 899€, Cecotec com garantia, frio + desumidificação + calor, sem bloco na fachada. Instalação num dia."
+    "description": "Ar condicionado móvel chave-na-mão no Porto e num raio de 100 km: desde 794€, máquina −5% face à Cecotec e −15% na instalação. Frio, seco e calor, sem bloco na fachada."
   },
   "nav": {
     "models": "Modelos",
@@ -24,22 +24,22 @@
     "serviceArea": "Porto no centro — raio de 100 km",
     "serviceAreaDetail": "Porto, Grande Porto (Gaia, Matosinhos, Maia, Gondomar, Valongo, Vila do Conde, Póvoa), Braga, Guimarães, Famalicão, Barcelos, Aveiro, Viana do Castelo, Espinho, Feira, Penafiel, Marco de Canaveses e concelhos até 100 km do Porto",
     "title": "Ar condicionado móvel com instalação chave-na-mão no Porto",
-    "subtitle": "Vendemos e instalamos aparelhos Cecotec ForceClima — frio, desumidificação e bomba de calor num só equipamento. Preço fechado, garantia dupla, sem bloco na fachada.",
-    "highlights": "Desde 899€ IVA incl. · instalação num dia · kit de janela sem furos (padrão)",
-    "ctaModels": "Ver preços fixos",
-    "ctaWaitlist": "Pedir instalação",
+    "subtitle": "Três Cecotec ForceClima brancos — frio, seco e calor no mesmo aparelho. Preço fechado, sem bloco na fachada. Resposta em 24h úteis.",
+    "highlights": "Desde 794€ IVA incl. · −5% na máquina · −15% na instalação",
+    "ctaModels": "Ver os 3 preços",
+    "ctaWaitlist": "Pedir o meu pacote",
     "ctaEmail": "Email contacto@climaporto.pt",
-    "note": "899€ / 1 049€ / 1 199€ chave-na-mão · máquina + montagem + vedação"
+    "note": "794€ / 931€ / 1 065€ chave-na-mão · máquina −5% · instalação −15%"
   },
   "whyBest": {
-    "eyebrow": "A melhor opção no Porto",
-    "title": "Porque o nosso pacote ganha ao split, à loja e ao «compro e instalo sozinho»",
-    "subtitle": "Não vendemos a caixa mais barata. Vendemos conforto real o ano todo — com preço fechado, máquina fiável, garantia dupla e instalação que não depende de obras, condomínio ou bloco pendurado na varanda.",
+    "eyebrow": "Equilíbrio certo para o Porto",
+    "title": "Frio, seco e calor — um aparelho bonito, um preço fechado",
+    "subtitle": "Não é o split mais silencioso nem a caixa mais barata da loja. É a linha Cecotec do meio: desumidifica, arrefece e aquece, com instalação sem obra na fachada.",
     "seasons": [
       {
         "icon": "☀️",
         "title": "Verão",
-        "text": "Arrefecimento real em ondas de 35 °C — quarto a 22–24 °C com janela vedada, sem ruído da rua."
+        "text": "Arrefecimento real nas ondas de calor — janela vedada, sem bloco na fachada."
       },
       {
         "icon": "🍂",
@@ -61,7 +61,7 @@
       {
         "icon": "€",
         "title": "Preço transparente chave-na-mão",
-        "text": "899€, 1 049€ ou 1 199€ — máquina, entrega, vistoria, montagem e teste. Sem surpresas de obra nem orçamento que muda a meio."
+        "text": "794€, 931€ ou 1 065€ — máquina 5% abaixo da Cecotec, instalação com 15% de desconto, vistoria e teste incluídos."
       },
       {
         "icon": "✓",
@@ -80,8 +80,8 @@
       },
       {
         "icon": "🔇",
-        "title": "Série Soundless",
-        "text": "Prioridade ao sono — medimos ruído no local, não só o dB do folheto."
+        "title": "Linha do meio, bem feita",
+        "text": "Soundless não é silêncio. No modo alto ouve-se; no modo noite desce. Medimos o quarto antes de fechar."
       },
       {
         "icon": "◎",
@@ -99,7 +99,7 @@
     "title": "A nossa nicha — poucos SKU, mas os certos",
     "p1": "Só ar condicionado móvel monobloco — nada de split, nada de catálogo de quarenta marcas. Três potências Cecotec ForceClima Soundless Heating Connected, todas com bomba de calor, desumidificação e WiFi.",
     "p2": "Escolhemos um único fabricante com linha completa em cecotec.pt: preços PT transparentes, mesma garantia, mesma assistência. Mais simples do que juntar Ballu, Electrolux e Olimpia de grossistas diferentes.",
-    "p3": "Cada modelo cobre um tamanho real de divisão — até 20, 30 ou 35–40 m² — com honestidade sobre limites físicos dos portáteis. Medimos ruído no local; não repetimos dB de folheto.",
+    "p3": "Três tamanhos segundo a Cecotec: até 20, 26 e 28 m². Acima disso dizemos duas máquinas ou split — não esticamos a área do folheto.",
     "disclaimer": "3 modelos porque testámos a linha — não revendemos tudo o que aparece no marketplace."
   },
   "advantages": {
@@ -112,11 +112,11 @@
         "model": "ForceClima 9500 Soundless"
       },
       {
-        "room": "Sala · até 30 m²",
+        "room": "Sala · até 26 m²",
         "model": "ForceClima 12800 Soundless"
       },
       {
-        "room": "Divisão grande · até 40 m²",
+        "room": "Divisão grande · até 28 m²",
         "model": "ForceClima 14800 Soundless"
       }
     ],
@@ -124,7 +124,7 @@
     "lineupSubtitle": "Referência PVP máquina em",
     "priceFrom": "Chave-na-mão",
     "priceNote": "IVA incl.",
-    "cardCta": "Pedir este modelo",
+    "cardCta": "Quero este",
     "table": {
       "segment": "Segmento",
       "model": "Modelo",
@@ -132,17 +132,20 @@
       "featureList": "Bomba de calor · Desumidificação · WiFi",
       "turnkey": "Chave-na-mão"
     },
-    "honestCoverage": "Nota honesta — ForceClima 14800: a Cecotec indica 28 m²; recomendamos até 35–40 m² numa divisão fechada. Para salas abertas acima disso: split ou pacote de 2 unidades — nunca prometemos 50 m² com um monobloco.",
-    "stockNote": "Alguns SKU podem aparecer «Esgotado» em cecotec.pt — normal na linha. Confirmamos disponibilidade com fornecedor antes de cada instalação."
+    "honestCoverage": "Áreas da Cecotec: 20, 26 e 28 m². Sala aberta maior: pacote 2×12800 ou split. Não prometemos 40 m² com um monobloco.",
+    "stockNote": "Se a cecotec.pt mostrar «Esgotado», confirmamos stock antes do sinal. Não marca instalação de uma caixa que não existe."
   },
   "pricing": {
-    "eyebrow": "Preços transparentes",
-    "title": "Chave-na-mão — preço fixo por modelo",
-    "intro": "Não vendemos caixa da loja. Cada valor abaixo inclui equipamento Cecotec, entrega, visita técnica, montagem no mesmo dia, materiais, teste e garantia de instalação 12 meses.",
+    "eyebrow": "Escolha e peça",
+    "title": "Três preços fechados — clique no que cabe na divisão",
+    "intro": "O número grande é o pacote: máquina branca Cecotec (frio, seco e calor), entrega, vistoria, vedação da janela, teste no mesmo dia e 12 meses na instalação.",
     "vatNote": "IVA incluído · valores fixos para instalação standard num raio de 100 km do Porto",
     "turnkeyLabel": "instalação completa · IVA incluído",
     "machineRef": "Máquina",
-    "machineRefNote": "referência cecotec.pt",
+    "machineRefNote": "cecotec.pt",
+    "installRef": "Instalação",
+    "unitOff": "−5%",
+    "installOff": "−15% na instalação",
     "includes": [
       "Equipamento + entrega até morada",
       "Visita técnica (janela, ruído, humidade)",
@@ -150,12 +153,13 @@
       "Arranque e teste no mesmo dia",
       "Garantia Cecotec + 12 meses na instalação"
     ],
-    "cta": "Pedir este pacote",
-    "dualPackageEur": 1999,
+    "cta": "Pedir este — 24h",
+    "dualPackageEur": 1778,
     "table": {
       "package": "Pacote",
-      "machine": "Máquina (ref.)",
-      "service": "Instalação + serviço",
+      "machine": "Máquina −5%",
+      "service": "Instalação −15%",
+      "serviceValue": "Vedação, teste, 12 meses",
       "turnkey": "Total chave-na-mão",
       "dualRow": "2×12800 — mesma morada (open-space)"
     },
@@ -165,7 +169,7 @@
       "Pré-pagamento 50% na reserva · 50% após instalação e teste.",
       "Preços fixos da temporada 2026 — confirmados na vistoria antes de marcar."
     ],
-    "valueNote": "A máquina na loja (~400–600€) não inclui vistoria, vedação profissional nem 12 meses de garantia na instalação — sem isto, um portátil perde 30–40% de eficiência num T1 no Porto.",
+    "valueNote": "A máquina fica 5% abaixo do PVP atual em cecotec.pt (289€, 389€, 449€). A instalação — vistoria, vedação e teste — está com 15% de desconto sobre o preço anterior. O sinal só depois de confirmarmos stock.",
     "modelsLink": "Comparar modelos e especificações →"
   },
   "installation": {
@@ -238,7 +242,7 @@
       ["Permissão condomínio", "Geralmente não necessária", "Frequente — recusas acontecem"],
       ["Alteração fachada", "Não", "Sim (unidade exterior)"],
       ["Prazo instalação", "1 dia", "3–7 dias + trâmites"],
-      ["Ruído real", "48–50 dB (medido)", "20–25 dB"],
+      ["Ruído", "Ouve-se — medimos antes de fechar", "Mais baixo"],
       ["Mudança de casa", "Leva consigo", "Fica no imóvel"]
     ],
     "ctaPricing": "Ver preços chave-na-mão",
@@ -250,7 +254,7 @@
     "items": [
       {
         "q": "Quanto custa a instalação chave-na-mão?",
-        "a": "Desde 899€ IVA incluído (quarto até 20 m²), 1 049€ (sala até 30 m²) ou 1 199€ (divisão grande). Pacote de 2×12800 na mesma morada: 1 999€. Inclui máquina Cecotec, entrega, vistoria, montagem, teste e 12 meses de garantia na instalação — confirmamos na vistoria."
+        "a": "794€ (quarto até 20 m²), 931€ (sala até 26 m²) ou 1 065€ (até 28 m²), IVA incluído. Duas 12800 na mesma morada: 1 778€. A máquina fica 5% abaixo da Cecotec; a instalação tem 15% de desconto. O sinal só depois de confirmarmos stock e data."
       },
       {
         "q": "Posso instalar num apartamento arrendado sem bloco na fachada?",
@@ -262,11 +266,11 @@
       },
       {
         "q": "Porque só três modelos Cecotec?",
-        "a": "Linha completa ForceClima Soundless da Cecotec cobre quarto, sala e divisão grande — todos com bomba de calor e desumidificação. Um fabricante simplifica garantia, peças e preços PT em cecotec.pt."
+        "a": "Porque os três fazem o mesmo trabalho — frio, desumidificação e calor — em três tamanhos (20, 26 e 28 m²). Uma linha, uma garantia, um visual. Não é o topo do mercado; é o meio que se vende sem surpresas."
       },
       {
-        "q": "48 dB não é silencioso?",
-        "a": "Honestamente: portátil não compete com split no quarto. A série Soundless é a nossa aposta para dormir com o aparelho — medimos decibelímetro no local, não folheto."
+        "q": "Dá para dormir com ele ligado?",
+        "a": "No modo alto, não: a potência sonora oficial é 65 dB(A). O modo noite desce, e mesmo assim não é um split. Na vistoria medimos o quarto — se não servir para dormir, dizemos antes de marcar."
       },
       {
         "q": "Quando posso instalar?",
@@ -338,9 +342,9 @@
     "credit": "Site by webmorp.art"
   },
   "sticky": {
-    "text": "Ar condicionado móvel · desde 899€",
+    "text": "Frio, seco e calor · desde 794€",
     "priceCta": "Preços",
-    "cta": "Pedir instalação",
+    "cta": "Pedir pacote",
     "ctaEmail": "Email",
     "ariaLabel": "Ações rápidas"
   },

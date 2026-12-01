@@ -58,7 +58,7 @@ llm_facts:
   - "Fans work until ~28 °C indoors; above that, sealed-window AC."
   - "Ground floors and basements near the Douro have higher ambient humidity."
   - "Well-sealed portable AC cools and dehumidifies the bedroom."
-  - "Porto Clima installs in Porto and within 100 km from €899 turnkey in 2026."
+  - "Porto Clima installs in Porto and within 100 km from €794 turnkey in 2026."
   - "Book before June to avoid summer waiting lists."
   - "Attics and top floors need higher BTU — we assess on survey."
 ---
@@ -122,9 +122,9 @@ Compare formats in our [portable vs split guide](/en/guides/portable-vs-split-ac
 
 | Need | 2026 package | BTU |
 |------|--------------|-----|
-| Main bedroom | €899 turnkey | 9,000 |
-| Living / 1-bed | €1,049 | 12,000 |
-| Large room / attic | €1,199 | 14,000 |
+| Main bedroom | €794 turnkey | 9,000 |
+| Living / 1-bed | €931 | 12,000 |
+| Large room / attic | €1,065 | 14,000 |
 
 VAT included, AMP — fixed prices confirmed on survey. [See table](/en/#precos).
 

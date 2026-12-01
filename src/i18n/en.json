@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Porto Clima — Portable AC in Porto & region (100 km)",
-    "description": "Turnkey portable AC in Porto and within 100 km: fixed from €899, warranted Cecotec heat pump — cool, dehumidify and heat year-round, no outdoor unit on your facade. Same-day install."
+    "description": "Turnkey portable AC in Porto and within 100 km: from €794, unit −5% vs Cecotec and −15% on install. Cool, dry and heat, no outdoor block on the facade."
   },
   "nav": {
     "models": "Models",
@@ -24,22 +24,22 @@
     "serviceArea": "Porto at the centre — 100 km radius",
     "serviceAreaDetail": "Porto, Greater Porto (Gaia, Matosinhos, Maia, Gondomar, Valongo, Vila do Conde, Póvoa), Braga, Guimarães, Famalicão, Barcelos, Aveiro, Viana do Castelo, Espinho, Feira, Penafiel, Marco de Canaveses and towns within 100 km of Porto",
     "title": "Portable air conditioning with turnkey install in Porto",
-    "subtitle": "We sell and fit Cecotec ForceClima units — cooling, dehumidifying and heat pump in one. Fixed price, dual warranty, no outdoor block on your facade.",
-    "highlights": "From €899 VAT incl. · same-day install · no-drill window kit (default)",
-    "ctaModels": "See fixed prices",
-    "ctaWaitlist": "Request install",
+    "subtitle": "Three white Cecotec ForceClima units — cool, dry and heat in one. Fixed price, no outdoor block. Reply within 2 business days.",
+    "highlights": "From €794 VAT incl. · −5% on the unit · −15% on install",
+    "ctaModels": "See the 3 prices",
+    "ctaWaitlist": "Request my package",
     "ctaEmail": "Email contacto@climaporto.pt",
-    "note": "€899 / €1,049 / €1,199 turnkey · unit + fitting + window seal"
+    "note": "€794 / €931 / €1,065 turnkey · unit −5% · install −15%"
   },
   "whyBest": {
-    "eyebrow": "The best option in Porto",
-    "title": "Why our package beats split, retail and DIY",
-    "subtitle": "We do not sell the cheapest box. We sell year-round comfort — fixed price, reliable machines, dual warranty and install that does not depend on works, condo votes or a block on your balcony.",
+    "eyebrow": "The balanced Porto package",
+    "title": "Cool, dry and heat — one good-looking unit, one fixed price",
+    "subtitle": "Not the quietest split and not the cheapest box in the shop. The mid Cecotec line: it dehumidifies, cools and heats, fitted with no work on the facade.",
     "seasons": [
       {
         "icon": "☀️",
         "title": "Summer",
-        "text": "Real cooling in 35 °C heatwaves — bedroom at 22–24 °C with a sealed window, no street noise."
+        "text": "Real cooling in a heatwave — window sealed, no outdoor block on the facade."
       },
       {
         "icon": "🍂",
@@ -61,7 +61,7 @@
       {
         "icon": "€",
         "title": "Transparent turnkey price",
-        "text": "€899, €1,049 or €1,199 — unit, delivery, survey, fitting and test. No works surprises or shifting quotes."
+        "text": "€794, €931 or €1,065 — unit 5% below Cecotec, install 15% off, survey and test included."
       },
       {
         "icon": "✓",
@@ -80,8 +80,8 @@
       },
       {
         "icon": "🔇",
-        "title": "Soundless line",
-        "text": "Sleep-first — we measure noise on site, not just brochure dB."
+        "title": "Mid-range, well made",
+        "text": "Soundless is not silence. High speed is audible; night mode drops. We measure the room before you commit."
       },
       {
         "icon": "◎",
@@ -99,7 +99,7 @@
     "title": "Our niche — few SKUs, but the right ones",
     "p1": "Monobloc portable AC only — no splits, no forty-brand catalogue. Three Cecotec ForceClima Soundless Heating Connected sizes, all with heat pump, dehumidification and WiFi.",
     "p2": "We chose one manufacturer with a full line on cecotec.pt: transparent PT pricing, same warranty, same support. Simpler than mixing Ballu, Electrolux and Olimpia from different wholesalers.",
-    "p3": "Each model covers a real room size — up to 20, 30 or 35–40 m² — with honest limits on what a portable can do. We measure noise on site; we don't repeat brochure dB.",
+    "p3": "Three sizes as Cecotec states them: up to 20, 26 and 28 m². Above that we say two units or a split — we don't stretch the brochure area.",
     "disclaimer": "3 models because we tested the line — we don't resell everything on the marketplace."
   },
   "advantages": {
@@ -112,11 +112,11 @@
         "model": "ForceClima 9500 Soundless"
       },
       {
-        "room": "Living room · up to 30 m²",
+        "room": "Living room · up to 26 m²",
         "model": "ForceClima 12800 Soundless"
       },
       {
-        "room": "Large room · up to 40 m²",
+        "room": "Large room · up to 28 m²",
         "model": "ForceClima 14800 Soundless"
       }
     ],
@@ -124,7 +124,7 @@
     "lineupSubtitle": "Unit RRP reference at",
     "priceFrom": "Turnkey",
     "priceNote": "VAT incl.",
-    "cardCta": "Request this model",
+    "cardCta": "I want this",
     "table": {
       "segment": "Segment",
       "model": "Model",
@@ -132,17 +132,20 @@
       "featureList": "Heat pump · Dehumidify · WiFi",
       "turnkey": "Turnkey"
     },
-    "honestCoverage": "Honest note — ForceClima 14800: Cecotec lists 28 m²; we recommend up to 35–40 m² in one enclosed room. For larger open spaces: split or a 2-unit package — we never promise 50 m² from one monobloc.",
-    "stockNote": "Some SKUs may show «Esgotado» on cecotec.pt — normal for the line. We confirm supplier stock before each install."
+    "honestCoverage": "Cecotec areas: 20, 26 and 28 m². A larger open room: the 2×12800 package or a split. We don't promise 40 m² from one monobloc.",
+    "stockNote": "If cecotec.pt shows out of stock, we confirm a unit before any deposit. We don't book an install for a box that isn't there."
   },
   "pricing": {
-    "eyebrow": "Transparent pricing",
-    "title": "Turnkey — fixed price per model",
-    "intro": "We don't sell a box from the shop. Each price includes the Cecotec unit, delivery, site survey, same-day install, materials, testing and 12 months install warranty.",
+    "eyebrow": "Pick and request",
+    "title": "Three fixed prices — click the one that fits the room",
+    "intro": "The big number is the package: a white Cecotec (cool, dry and heat), delivery, survey, window seal, same-day test and 12 months on the install.",
     "vatNote": "VAT included · fixed prices for standard installs within 100 km of Porto",
     "turnkeyLabel": "full install · VAT included",
     "machineRef": "Unit",
-    "machineRefNote": "cecotec.pt RRP",
+    "machineRefNote": "cecotec.pt",
+    "installRef": "Install",
+    "unitOff": "−5%",
+    "installOff": "−15% on install",
     "includes": [
       "Unit + delivery to your address",
       "Site survey (window, noise, humidity)",
@@ -150,12 +153,13 @@
       "Commissioning and test same day",
       "Cecotec warranty + 12 months on our install"
     ],
-    "cta": "Request this package",
-    "dualPackageEur": 1999,
+    "cta": "Request this",
+    "dualPackageEur": 1778,
     "table": {
       "package": "Package",
-      "machine": "Unit (ref.)",
-      "service": "Install + service",
+      "machine": "Unit −5%",
+      "service": "Install −15%",
+      "serviceValue": "Seal, test, 12 months",
       "turnkey": "Turnkey total",
       "dualRow": "2×12800 — same address (open space)"
     },
@@ -165,7 +169,7 @@
       "50% deposit to book · 50% after install and test.",
       "Fixed 2026 season prices — confirmed on survey before booking."
     ],
-    "valueNote": "A shop unit (~€400–600) does not include survey, professional sealing or 12 months install warranty — without that, a portable loses 30–40% efficiency in a Porto flat.",
+    "valueNote": "The unit is 5% below the current cecotec.pt price (€289, €389, €449). Install — survey, sealing and test — is 15% off the previous labour price. Deposit only after we confirm stock.",
     "modelsLink": "Compare models and specifications →"
   },
   "installation": {
@@ -238,7 +242,7 @@
       ["Condo permission", "Usually not required", "Often required — rejections happen"],
       ["Facade change", "No", "Yes (outdoor unit)"],
       ["Install timeline", "1 day", "3–7 days + approvals"],
-      ["Real noise", "48–50 dB (measured)", "20–25 dB"],
+      ["Noise", "Audible — we measure before you commit", "Quieter"],
       ["When you move", "Take it with you", "Stays in the flat"]
     ],
     "ctaPricing": "See turnkey prices",
@@ -250,7 +254,7 @@
     "items": [
       {
         "q": "How much does turnkey install cost?",
-        "a": "From €899 VAT included (bedroom up to 20 m²), €1,049 (living room up to 30 m²) or €1,199 (large room). 2×12800 at the same address: €1,999. Includes Cecotec unit, delivery, survey, fitting, test and 12 months install warranty — confirmed on survey."
+        "a": "€794 (bedroom up to 20 m²), €931 (living room up to 26 m²) or €1,065 (up to 28 m²), VAT included. Two 12800 units at one address: €1,778. The unit is 5% below Cecotec; install is 15% off. Deposit only after we confirm stock and a date."
       },
       {
         "q": "Can I install in a rented flat without a facade block?",
@@ -262,11 +266,11 @@
       },
       {
         "q": "Why only three Cecotec models?",
-        "a": "Cecotec's ForceClima Soundless line covers bedroom, living room and large room — all with heat pump and dehumidification. One manufacturer simplifies warranty, parts and PT pricing on cecotec.pt."
+        "a": "Because all three do the same job — cool, dehumidify and heat — in three sizes (20, 26 and 28 m²). One line, one warranty, one look. Not the top of the market; the middle you can buy without surprises."
       },
       {
-        "q": "Isn't 48 dB loud?",
-        "a": "Honestly: portable won't beat split in a bedroom. The Soundless series is our bet for sleeping with the unit on — we measure with a decibel meter on site, not a brochure."
+        "q": "Can you sleep with it on?",
+        "a": "Not on high: official sound power is 65 dB(A). Night mode is lower, and it still isn't a split. We measure the bedroom on the survey — if it won't work for sleep, we say so before booking."
       },
       {
         "q": "When can you install?",
@@ -338,9 +342,9 @@
     "credit": "Site by webmorp.art"
   },
   "sticky": {
-    "text": "Portable AC · from €899",
+    "text": "Cool, dry and heat · from €794",
     "priceCta": "Pricing",
-    "cta": "Request install",
+    "cta": "Request package",
     "ctaEmail": "Email",
     "ariaLabel": "Quick actions"
   },
