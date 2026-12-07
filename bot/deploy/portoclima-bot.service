@@ -1,14 +1,16 @@
-# /etc/systemd/system/portoclima-bot.service
+# /etc/systemd/system/portoclima-bot.service — installed by deploy/deploy.sh
+# Same VPS as Emigro (37.27.0.210), isolated: own dir /opt/portoclima, own pinned Node in /opt/portoclima/node.
 [Unit]
-Description=Porto Clima Telegram intake bot
+Description=Porto Clima Telegram intake bot (long polling)
 After=network-online.target
 Wants=network-online.target
 
 [Service]
 Type=simple
-User=portoclima
+User=www-data
 WorkingDirectory=/opt/portoclima/bot
-ExecStart=/usr/bin/node --env-file=.env --experimental-strip-types --disable-warning=ExperimentalWarning src/main.ts
+EnvironmentFile=/opt/portoclima/bot/.env
+ExecStart=/opt/portoclima/node/bin/node --experimental-strip-types --disable-warning=ExperimentalWarning src/main.ts
 Restart=always
 RestartSec=5
 # Give in-flight replies time to finish on stop/restart

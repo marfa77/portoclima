@@ -431,7 +431,7 @@
           "GitHub Pages — static site hosting",
           "YouTube (nocookie embed) — manufacturer video only if you load the player",
           "Telegram — the messaging channel you chose to contact us",
-          "Cloudflare — hosting of the Telegram assistant and storage of requests",
+          "Our rented virtual server (VPS) — hosting of the Telegram assistant and storage of requests",
           "Anthropic (Claude) — AI model that writes the assistant's replies and reads the messages and photos in the conversation; it does not use the data to train models",
           "Telegram (private team group) — where the team receives requests"
         ],
@@ -447,10 +447,6 @@
           {
             "label": "Anthropic — Privacy",
             "url": "https://www.anthropic.com/legal/privacy"
-          },
-          {
-            "label": "Cloudflare — Privacy",
-            "url": "https://www.cloudflare.com/privacypolicy/"
           },
           {
             "label": "Telegram — Privacy",

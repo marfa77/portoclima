@@ -30,65 +30,51 @@ AI-ассистент в Telegram на Claude. Быстро принимает �
 
 ## Установка на VPS (один раз)
 
-Нужны Node.js **22.13 или новее** и ключ Anthropic API. Токен бота уже есть.
+Сервер тот же, что у Emigro: `root@37.27.0.210`, ключ `~/.ssh/id_ed25519_github`. Деплой как в emigro — с ноутбука через rsync скриптом `deploy/deploy.sh`.
 
-1. Node.js (если ещё нет или версия старше 22.13):
+Бот живёт отдельно от Emigro: каталог `/opt/portoclima`, своя Node `v22.23.5` в `/opt/portoclima/node` (скрипт ставит её сам), сервис `portoclima-bot` от `www-data`. Системная Node, `/opt/emigro` и ферма Threads не затрагиваются.
+
+1. С ноутбука, из корня репозитория `portoclima`:
 
    ```bash
-   curl -fsSL https://deb.nodesource.com/setup_22.x | sudo bash - && sudo apt-get install -y nodejs
+   bash bot/deploy/deploy.sh
    ```
 
-2. Код и зависимости:
+   Первый запуск зальёт код, поставит Node и зависимости, установит юнит и предупредит, что нет `.env`.
+
+2. На сервере создай `.env` (токен бота и ключ Anthropic — только здесь, не в git и не в чат):
 
    ```bash
-   sudo git clone https://github.com/marfa77/portoclima.git /opt/portoclima
-   ```
-
-   ```bash
-   cd /opt/portoclima/bot && sudo npm ci --omit=dev
-   ```
-
-3. Пользователь сервиса и настройки:
-
-   ```bash
-   sudo useradd --system --home /opt/portoclima portoclima
+   ssh -i ~/.ssh/id_ed25519_github root@37.27.0.210
    ```
 
    ```bash
-   sudo cp .env.example .env && sudo nano .env
+   cd /opt/portoclima/bot && cp .env.example .env && nano .env && chown www-data: .env && chmod 600 .env
    ```
 
    Заполни `TELEGRAM_BOT_TOKEN` и `ANTHROPIC_API_KEY`, остальное можно оставить по умолчанию.
 
+3. Описание и команды бота (PT, EN, RU), один раз:
+
    ```bash
-   sudo mkdir -p data && sudo chown -R portoclima: /opt/portoclima/bot/data /opt/portoclima/bot/.env && sudo chmod 600 .env
+   cd /opt/portoclima/bot && PATH=/opt/portoclima/node/bin:$PATH npm run setup
    ```
 
-4. Описание и команды бота (PT, EN, RU):
+4. Запуск и лог:
 
    ```bash
-   sudo -u portoclima npm run setup
-   ```
-
-5. Запуск как сервис:
-
-   ```bash
-   sudo cp deploy/portoclima-bot.service /etc/systemd/system/ && sudo systemctl daemon-reload && sudo systemctl enable --now portoclima-bot
-   ```
-
-   ```bash
-   sudo journalctl -u portoclima-bot -f
+   systemctl restart portoclima-bot && journalctl -u portoclima-bot -f
    ```
 
    В логе появится `@<бот> is running`. Напиши боту — он ответит.
 
-6. Группа команды: создай Telegram-группу, добавь туда бота и отправь в группе `/chatid`. Бот ответит `TEAM_CHAT_ID=-100…`. Впиши это значение в `.env` и перезапусти сервис:
+5. Группа команды: создай Telegram-группу, добавь туда бота и отправь в группе `/chatid`. Бот ответит `TEAM_CHAT_ID=-100…`. Впиши это значение в `.env` и перезапусти сервис:
 
    ```bash
-   sudo systemctl restart portoclima-bot
+   systemctl restart portoclima-bot
    ```
 
-7. Сайт: в `src/data/site.ts` впиши `telegramBot: "<username без @>"`. После деплоя сайта появятся все кнопки Telegram.
+6. Сайт: в `src/data/site.ts` впиши `telegramBot: "<username без @>"`. После деплоя сайта появятся все кнопки Telegram.
 
 ## Заявки
 
@@ -96,7 +82,7 @@ AI-ассистент в Telegram на Claude. Быстро принимает �
 - Выгрузка в CSV (открывается в Excel или Google Sheets):
 
   ```bash
-  cd /opt/portoclima/bot && sudo -u portoclima npm run --silent leads > ~/leads.csv
+  cd /opt/portoclima/bot && PATH=/opt/portoclima/node/bin:$PATH npm run --silent leads > ~/leads.csv
   ```
 
   Для JSON добавь `-- --json`.
@@ -105,8 +91,10 @@ AI-ассистент в Telegram на Claude. Быстро принимает �
 
 ## Обновление
 
+С ноутбука, тем же скриптом (`.env` и `data/` на сервере не трогаются):
+
 ```bash
-cd /opt/portoclima && sudo git pull && cd bot && sudo npm ci --omit=dev && sudo systemctl restart portoclima-bot
+bash bot/deploy/deploy.sh
 ```
 
 При остановке бот дожидается ответов, которые уже в работе (до 60 с).
