@@ -19,7 +19,7 @@ export const siteConfig = {
    * Telegram intake bot username (without @) — the main contact channel.
    * Leave empty to hide Telegram buttons (the form keeps working).
    */
-  telegramBot: "",
+  telegramBot: "handyporto_bot",
   /** Plausible — leave empty to disable until domain is live */
   plausibleDomain: "climaporto.pt",
   /** GA4 — optional fallback; leave empty to use Plausible only */
