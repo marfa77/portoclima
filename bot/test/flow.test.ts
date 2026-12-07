@@ -14,6 +14,7 @@ const config: Config = {
   teamLanguage: "ru",
   leadsWebhookUrl: "",
   dbPath: ":memory:",
+  anthropicBaseUrl: "",
 };
 
 function fakeTelegram() {

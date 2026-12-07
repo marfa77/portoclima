@@ -128,8 +128,11 @@ export async function runAgent(opts: {
   model: string;
   history: Msg[];
   onTool: (call: ToolCall) => Promise<ToolOutcome>;
+  /** Official API accepts fallbacks: "default". OpenRouter rejects that field. */
+  allowFallbacks?: boolean;
 }): Promise<AgentResult> {
   const { client, model, onTool } = opts;
+  const allowFallbacks = opts.allowFallbacks !== false;
   const messages: Msg[] = [...opts.history];
   const appended: Msg[] = [];
   const replies: string[] = [];
@@ -147,8 +150,10 @@ export async function runAgent(opts: {
       output_config: { effort: "low" },
       thinking: { type: "adaptive", block_binding: { prefix_mismatch_behavior: "drop_block" } },
       // On a safety-classifier decline, the API re-runs the turn on a fallback model.
-      fallbacks: "default",
-      betas: ["server-side-fallback-2026-07-01", "thinking-binding-controls-2026-08-01"],
+      ...(allowFallbacks ? { fallbacks: "default" as const } : {}),
+      betas: allowFallbacks
+        ? ["server-side-fallback-2026-07-01", "thinking-binding-controls-2026-08-01"]
+        : ["thinking-binding-controls-2026-08-01"],
     });
 
     stopReason = response.stop_reason;

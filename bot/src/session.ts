@@ -94,7 +94,12 @@ export class ChatManager {
     this.config = config;
     this.store = store;
     this.tg = tg;
-    this.client = client ?? new Anthropic({ apiKey: config.anthropicApiKey || undefined });
+    this.client =
+      client ??
+      new Anthropic({
+        apiKey: config.anthropicApiKey || undefined,
+        baseURL: config.anthropicBaseUrl || undefined,
+      });
     this.ctx = { config, store, tg };
   }
 
@@ -233,6 +238,7 @@ export class ChatManager {
       model: this.config.model,
       history: conv.history,
       onTool,
+      allowFallbacks: !this.config.anthropicBaseUrl.includes("openrouter.ai"),
     });
 
     conv.history.push(...result.appended);
@@ -311,12 +317,24 @@ export class ChatManager {
         try {
           const { bytes, path } = await this.tg.downloadFile(fileId);
           const mime = m.document?.mime_type ?? (path.endsWith(".png") ? "image/png" : "image/jpeg");
-          const uploaded = await client.files.upload({
-            file: await toFile(new Uint8Array(bytes), path.split("/").pop() || "photo.jpg", { type: mime }),
-            expires_in_seconds: FILE_TTL_SECONDS,
-          });
-          // Referenced by file_id so the exact same bytes are replayed on every later request.
-          blocks.push({ type: "image", source: { type: "file", file_id: uploaded.id } });
+          if (this.config.anthropicBaseUrl.includes("openrouter.ai")) {
+            // OpenRouter does not serve Anthropic Files API image ids.
+            blocks.push({
+              type: "image",
+              source: {
+                type: "base64",
+                media_type: mime === "image/png" || mime === "image/gif" || mime === "image/webp" ? mime : "image/jpeg",
+                data: Buffer.from(new Uint8Array(bytes)).toString("base64"),
+              },
+            });
+          } else {
+            const uploaded = await client.files.upload({
+              file: await toFile(new Uint8Array(bytes), path.split("/").pop() || "photo.jpg", { type: mime }),
+              expires_in_seconds: FILE_TTL_SECONDS,
+            });
+            // Referenced by file_id so the exact same bytes are replayed on every later request.
+            blocks.push({ type: "image", source: { type: "file", file_id: uploaded.id } });
+          }
         } catch (err) {
           console.error("photo upload failed", err);
           blocks.push({ type: "text", text: "[the customer sent a photo that could not be opened; it was kept for the team]" });
