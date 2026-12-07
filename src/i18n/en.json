@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Porto Clima — Portable AC in Porto & region (100 km)",
-    "description": "Turnkey portable AC in Porto and within 100 km: from €794, unit −5% vs Cecotec and −15% on install. Cool, dry and heat, no outdoor block on the facade."
+    "title": "Porto Clima — Handyman in Porto & region: repairs, assembly and air conditioning",
+    "description": "Handyman services in Porto and within 100 km: small repairs, furniture assembly, wall mounting, light plumbing and electrical, painting. Send a photo on Telegram and get a quote. We also install portable air conditioning."
   },
   "nav": {
     "models": "Models",
@@ -237,13 +237,37 @@
   "comparison": {
     "title": "Portable (us) vs split — honest",
     "subtitle": "We won't hide it: split is quieter. But in Greater Porto, condo permits and historic facades matter.",
-    "headers": ["", "Portable (Porto Clima)", "Split"],
+    "headers": [
+      "",
+      "Portable (Porto Clima)",
+      "Split"
+    ],
     "rows": [
-      ["Condo permission", "Usually not required", "Often required — rejections happen"],
-      ["Facade change", "No", "Yes (outdoor unit)"],
-      ["Install timeline", "1 day", "3–7 days + approvals"],
-      ["Noise", "Audible — we measure before you commit", "Quieter"],
-      ["When you move", "Take it with you", "Stays in the flat"]
+      [
+        "Condo permission",
+        "Usually not required",
+        "Often required — rejections happen"
+      ],
+      [
+        "Facade change",
+        "No",
+        "Yes (outdoor unit)"
+      ],
+      [
+        "Install timeline",
+        "1 day",
+        "3–7 days + approvals"
+      ],
+      [
+        "Noise",
+        "Audible — we measure before you commit",
+        "Quieter"
+      ],
+      [
+        "When you move",
+        "Take it with you",
+        "Stays in the flat"
+      ]
     ],
     "ctaPricing": "See turnkey prices",
     "ctaRequest": "Request install",
@@ -305,7 +329,7 @@
     "successEmail": "Urgent? Email contacto@climaporto.pt",
     "consentBefore": "I have read and accept the",
     "consentLink": "Privacy Policy",
-    "consentAfter": "and authorise processing of my data to respond to my install request.",
+    "consentAfter": "and authorise processing of my data to respond to my request.",
     "privacy": "No spam. You can request deletion anytime — see Privacy."
   },
   "guides": {
@@ -338,7 +362,7 @@
     "guides": "Guides",
     "privacy": "Privacy",
     "email": "contacto@climaporto.pt",
-    "legal": "Company being registered — we'll publish NIF after ENI filing. We accept requests and reply within 2 business days.",
+    "legal": "Company being registered — we'll publish the NIF after ENI filing.",
     "credit": "Site by webmorp.art"
   },
   "sticky": {
@@ -357,9 +381,9 @@
   "privacy": {
     "eyebrow": "GDPR",
     "metaTitle": "Privacy Policy — Porto Clima",
-    "metaDescription": "How Porto Clima handles your personal data: request form, Plausible analytics, GDPR rights and contact.",
+    "metaDescription": "How Porto Clima handles your personal data: request form, Telegram assistant, Plausible analytics, GDPR rights and contact.",
     "title": "Privacy Policy",
-    "updated": "Last updated: 10 July 2026",
+    "updated": "Last updated: 7 December 2026",
     "intro": "Porto Clima (climaporto.pt) complies with the EU General Data Protection Regulation (GDPR). This policy explains what data we collect, why, and your rights.",
     "sections": [
       {
@@ -374,44 +398,71 @@
       {
         "id": "dados",
         "title": "2. Data we collect",
-        "paragraphs": ["Through the install request form we may collect:"],
+        "paragraphs": [
+          "Through the request form or the Telegram assistant we may collect:"
+        ],
         "list": [
           "Name",
           "Email address",
           "Mobile phone number",
           "Municipality or town (within 100 km of Porto)",
           "Optional message",
-          "Page language and UTM parameters (campaign source), when present"
+          "Page language and UTM parameters (campaign source), when present",
+          "On Telegram: your Telegram name and username, the messages and photos you send, and where you came from (for example, which website button you clicked)"
         ]
       },
       {
         "id": "finalidade",
         "title": "3. Purpose and legal basis",
         "paragraphs": [
-          "We process data to reply to your request, suggest price and model, schedule a survey and install, and improve our service.",
+          "We process data to reply to your request, prepare a quote, schedule the job or install, and improve our service.",
           "Legal basis: your consent (Art. 6(1)(a) GDPR) when submitting the form; and legitimate interest in responding to commercial enquiries (Art. 6(1)(f))."
         ]
       },
       {
         "id": "subcontratantes",
         "title": "4. Processors",
-        "paragraphs": ["We may use providers that process data on our behalf:"],
+        "paragraphs": [
+          "We may use providers that process data on our behalf:"
+        ],
         "list": [
           "Formspree — form delivery to our inbox",
           "Plausible Analytics — visit statistics without marketing cookies (standard setup)",
           "GitHub Pages — static site hosting",
-          "YouTube (nocookie embed) — manufacturer video only if you load the player"
+          "YouTube (nocookie embed) — manufacturer video only if you load the player",
+          "Telegram — the messaging channel you chose to contact us",
+          "Cloudflare — hosting of the Telegram assistant and storage of requests",
+          "Anthropic (Claude) — AI model that writes the assistant's replies and reads the messages and photos in the conversation; it does not use the data to train models",
+          "Telegram (private team group) — where the team receives requests"
         ],
         "links": [
-          { "label": "Formspree — Privacy", "url": "https://formspree.io/legal/privacy-policy/" },
-          { "label": "Plausible — Data policy", "url": "https://plausible.io/data-policy" }
+          {
+            "label": "Formspree — Privacy",
+            "url": "https://formspree.io/legal/privacy-policy/"
+          },
+          {
+            "label": "Plausible — Data policy",
+            "url": "https://plausible.io/data-policy"
+          },
+          {
+            "label": "Anthropic — Privacy",
+            "url": "https://www.anthropic.com/legal/privacy"
+          },
+          {
+            "label": "Cloudflare — Privacy",
+            "url": "https://www.cloudflare.com/privacypolicy/"
+          },
+          {
+            "label": "Telegram — Privacy",
+            "url": "https://telegram.org/privacy"
+          }
         ]
       },
       {
         "id": "conservacao",
         "title": "5. Retention",
         "paragraphs": [
-          "Install requests: up to 24 months after last contact, unless law requires longer retention.",
+          "Requests (form or Telegram): up to 24 months after last contact, unless law requires longer retention. Photos sent to the assistant stay available to the AI model for at most 30 days.",
           "Aggregated analytics: per Plausible policy (no individual marketing profiles).",
           "You may request earlier deletion — see section 6."
         ]
@@ -419,7 +470,9 @@
       {
         "id": "direitos",
         "title": "6. Your rights",
-        "paragraphs": ["Under GDPR you may request:"],
+        "paragraphs": [
+          "Under GDPR you may request:"
+        ],
         "list": [
           "Access to your data",
           "Correction of inaccurate data",
@@ -429,7 +482,10 @@
           "Withdraw consent at any time (without affecting prior lawful processing)"
         ],
         "links": [
-          { "label": "CNPD — Portuguese Data Protection Authority", "url": "https://www.cnpd.pt" }
+          {
+            "label": "CNPD — Portuguese Data Protection Authority",
+            "url": "https://www.cnpd.pt"
+          }
         ]
       },
       {
@@ -459,5 +515,173 @@
         ]
       }
     ]
+  },
+  "acMeta": {
+    "title": "Porto Clima — Portable AC in Porto & region (100 km)",
+    "description": "Turnkey portable AC in Porto and within 100 km: from €794, unit −5% vs Cecotec and −15% on install. Cool, dry and heat, no outdoor block on the facade."
+  },
+  "navHome": {
+    "tagline": "Handyman · Air conditioning",
+    "services": "Services",
+    "how": "How it works",
+    "ac": "Air conditioning",
+    "faq": "FAQ",
+    "guides": "Guides",
+    "request": "Request",
+    "telegram": "Telegram"
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Handyman · Porto & region within 100 km",
+      "title": "Small jobs around the home, sorted without the hassle",
+      "subtitle": "Repairs, furniture assembly, wall mounting, light plumbing and electrical, painting. Message us on Telegram and send a photo — the team replies with a quote.",
+      "ctaTelegram": "Message on Telegram",
+      "ctaForm": "Leave a request on the site",
+      "note": "English, Português, русский, українська… the assistant replies in your language. Free, no-obligation quote.",
+      "chatTitle": "Porto Clima",
+      "chatSub": "assistant · replies in seconds",
+      "chat": [
+        {
+          "from": "me",
+          "text": "Hi! I need an IKEA PAX wardrobe assembled and a 55\" TV mounted in the living room."
+        },
+        {
+          "from": "bot",
+          "text": "Hi! We can do both 👍 Could you send a photo of the TV wall? Is it brick or drywall?"
+        },
+        {
+          "from": "me",
+          "text": "📷 Photo · It's brick."
+        },
+        {
+          "from": "bot",
+          "text": "Great. Which area are you in, and what's your name and phone number?"
+        },
+        {
+          "from": "me",
+          "text": "Tom, Foz, 912 345 678"
+        },
+        {
+          "from": "bot",
+          "text": "Request saved ✅ The team will send a quote within 1 business day. Thanks, Tom!"
+        }
+      ]
+    },
+    "services": {
+      "eyebrow": "What we do",
+      "title": "One handyman for the list of small jobs",
+      "subtitle": "We bring the tools and standard fixings. If a job needs a licence we don't hold, we say so straight away.",
+      "items": [
+        {
+          "icon": "🔧",
+          "title": "Small repairs",
+          "text": "Doors, hinges, locks, handles, drawers, roller blinds, sealing."
+        },
+        {
+          "icon": "🪑",
+          "title": "Furniture assembly",
+          "text": "IKEA, Leroy Merlin, Conforama — wardrobes, beds, dressers, kitchen units."
+        },
+        {
+          "icon": "📺",
+          "title": "Wall mounting",
+          "text": "TVs, shelves, mirrors, curtain rails, pictures — on brick, granite or drywall."
+        },
+        {
+          "icon": "🚰",
+          "title": "Light plumbing",
+          "text": "Taps, showers, siphons, toilet cisterns, small leaks, appliance hook-up."
+        },
+        {
+          "icon": "💡",
+          "title": "Light electrical",
+          "text": "Sockets, switches, light fittings and ceiling fans. No fuse-board work."
+        },
+        {
+          "icon": "🎨",
+          "title": "Painting & touch-ups",
+          "text": "Walls and ceilings, filler, holes and cracks, small drywall repairs."
+        },
+        {
+          "icon": "🔑",
+          "title": "Rentals & holiday lets",
+          "text": "Fix lists before check-in or after check-out, tenant move-in and move-out."
+        },
+        {
+          "icon": "❄️",
+          "title": "Portable air conditioning",
+          "text": "Turnkey install, no outdoor unit on the facade — from €794.",
+          "link": true
+        }
+      ]
+    },
+    "how": {
+      "eyebrow": "How it works",
+      "title": "From request to job done in three steps",
+      "steps": [
+        {
+          "title": "Message us on Telegram",
+          "text": "Describe the job and send a photo or two. The assistant asks the right questions and saves your request."
+        },
+        {
+          "title": "Get a quote",
+          "text": "The team reviews the details and replies with a price and a date within 1 business day."
+        },
+        {
+          "title": "Job done",
+          "text": "We come on the agreed day with tools and standard materials. No surprises on price."
+        }
+      ]
+    },
+    "ac": {
+      "eyebrow": "Second line",
+      "title": "Portable air conditioning, installed turnkey",
+      "text": "Three Cecotec ForceClima units — cool, dehumidify and heat. No-drill window kit, nothing hung on the facade. Fixed price, VAT included.",
+      "price": "€794 / €931 / €1,065",
+      "cta": "See air conditioning"
+    },
+    "telegram": {
+      "title": "Fastest: Telegram",
+      "text": "Write in your language, send photos — your request is saved in 2 minutes.",
+      "cta": "Open the bot"
+    },
+    "faq": {
+      "title": "FAQ",
+      "items": [
+        {
+          "q": "How much does it cost?",
+          "a": "It depends on the job. We send a quote once we've seen the description and photos — no obligation. Portable AC has fixed prices: €794, €931 or €1,065 turnkey."
+        },
+        {
+          "q": "Which area do you cover?",
+          "a": "Porto and any town within 100 km: Gaia, Matosinhos, Maia, Gondomar, Valongo, Vila do Conde, Póvoa, Espinho, Braga, Guimarães, Aveiro, Viana do Castelo and more."
+        },
+        {
+          "q": "Which languages can I write in?",
+          "a": "Any. The Telegram assistant replies in English, Portuguese, Russian, Ukrainian, Spanish, French… and the team gets your request already summarised."
+        },
+        {
+          "q": "How fast do you reply?",
+          "a": "The assistant replies straight away and saves your request. The team sends a quote within 1 business day."
+        },
+        {
+          "q": "What don't you do?",
+          "a": "Gas, structural work, fuse boards, work at height on facades and full renovations. If in doubt, ask — we'll tell you honestly."
+        }
+      ]
+    },
+    "form": {
+      "title": "Prefer a form?",
+      "subtitle": "Leave your request here — describe the job in the notes. We reply by email or phone within 1 business day.",
+      "district": "Town / neighbourhood",
+      "message": "What needs doing?",
+      "subject": "Porto Clima — handyman request"
+    }
+  },
+  "footerHome": {
+    "tagline": "Handyman & portable AC · Porto & 100 km region",
+    "ac": "Portable air conditioning",
+    "services": "Services",
+    "telegram": "Telegram"
   }
 }

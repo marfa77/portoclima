@@ -18,6 +18,8 @@ interface Props {
   alternateEn?: string;
   /** When false, skip LocalBusiness JSON-LD (use on index/list pages with their own schema) */
   includeJsonLd?: boolean;
+  /** Which business graph to emit: handyman home or the AC landing */
+  jsonLd?: "home" | "ac";
   /** Preload homepage hero — only for landing pages */
   preloadHero?: boolean;
   /** Override default home AEO description */
@@ -37,6 +39,7 @@ const {
   alternatePt = "/",
   alternateEn = "/en/",
   includeJsonLd = true,
+  jsonLd = "home",
   preloadHero = true,
   includeLlmCapsule = true,
   aiCategory = "porto-clima-service",
@@ -121,7 +124,7 @@ const llmDifferentiators =
       </>
     )}
 
-    {includeJsonLd && <JsonLd locale={locale} />}
+    {includeJsonLd && <JsonLd locale={locale} variant={jsonLd} />}
   </head>
   <body class="antialiased body-mobile-pad">
     {includeLlmCapsule && (
@@ -141,6 +144,13 @@ const llmDifferentiators =
         ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach((k) => {
           const v = params.get(k);
           if (v) sessionStorage.setItem(k, v);
+        });
+        // Demand test: count clicks on Telegram CTAs per placement
+        document.addEventListener("click", function (e) {
+          const el = e.target instanceof Element ? e.target.closest("[data-tg-cta]") : null;
+          if (el && typeof window.plausible === "function") {
+            window.plausible("Telegram Click", { props: { placement: el.getAttribute("data-tg-cta") } });
+          }
         });
       })();
     </script>

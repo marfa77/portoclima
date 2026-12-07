@@ -1,13 +1,18 @@
-# Porto Clima — landing (Porto mobile AC)
+# Porto Clima — handyman + portable AC (Porto & 100 km)
 
-Turnkey portable AC installs in Porto and within 100 km. Static Astro → GitHub Pages → climaporto.pt.
+Main line: handyman services in Porto and the region (home page `/`, `/en/`).
+Second line: turnkey portable AC installs (`/ar-condicionado/`, `/en/air-conditioning/`).
+Main contact channel: the Telegram intake bot in [`bot/`](bot/README.md) (Cloudflare Worker + Claude); the Formspree form stays as a fallback.
+
+Static Astro → GitHub Pages → climaporto.pt.
 
 ## Stack
 
 - Astro 7 + Tailwind 4
 - i18n: `/` PT · `/en/` EN (`src/i18n/*.json`)
 - Model data: `src/data/models.json`
-- Formspree install request form + email CTA (`contacto@climaporto.pt`)
+- Telegram intake bot (`bot/`) — set `telegramBot` in `src/data/site.ts` to show the Telegram buttons
+- Formspree request form + email CTA (`contacto@climaporto.pt`)
 - WhatsApp CTA gated behind `whatsappEnabled` in `src/data/site.ts` (off until real number)
 - Plausible (config in `src/data/site.ts`)
 
@@ -47,4 +52,4 @@ Workflow: `.github/workflows/deploy.yml`
 
 ## Analytics
 
-Plausible events: `Request Submit`
+Plausible events: `Request Submit`, `Telegram Click` (prop `placement`: hero, sticky, header, form, footer…)

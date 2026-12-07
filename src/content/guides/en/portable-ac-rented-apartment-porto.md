@@ -143,7 +143,7 @@ Porto Clima **turnkey packages from €794** VAT included — unit, delivery, fi
 | Living / 1-bed | €931 | 12,000 BTU + kit + test |
 | Large room | €1,065 | 14,000 BTU + kit + test |
 
-Fixed **2026** AMP prices — confirmed on survey. See [full table](/en/#precos).
+Fixed **2026** AMP prices — confirmed on survey. See [full table](/en/air-conditioning/#precos).
 
 ## Summer in a rental
 
@@ -182,7 +182,7 @@ This checklist avoids the most common deposit disputes we see in Matosinhos and 
 ## Next step
 
 1. Email the landlord (template above).
-2. Send a [survey request](/en/#waitlist) with AMP address and window type.
+2. Send a [survey request](/en/air-conditioning/#waitlist) with AMP address and window type.
 3. Note if the landlord already replied — it helps us plan install.
 
 50% deposit to book, 50% after test. No online payment on first contact.

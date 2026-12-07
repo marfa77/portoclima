@@ -175,7 +175,7 @@ For heatwave context, see our [Porto summer guide](/en/guides/porto-summer-heat-
 | **Aveiro / central coast** | Atlantic humidity — prioritise dehumidify |
 | **Espinho, Vila do Conde, Póvoa, Viana** | Coastal margin — bedroom dehumidify |
 
-Beyond 100 km? Send a [request](/en/#waitlist) — we quote travel separately.
+Beyond 100 km? Send a [request](/en/air-conditioning/#waitlist) — we quote travel separately.
 
 ## 2026 booking calendar
 
@@ -203,8 +203,8 @@ In those cases, use a certified **FRIO** company and condominium approval first 
 
 If you want a **fixed price with no install surprises** in Porto or within 100 km:
 
-1. See [turnkey packages](/en/#precos) — €794 / €931 / €1,065 VAT included.
-2. Send an [online request](/en/#waitlist) with parish and window type.
+1. See [turnkey packages](/en/air-conditioning/#precos) — €794 / €931 / €1,065 VAT included.
+2. Send an [online request](/en/air-conditioning/#waitlist) with parish and window type.
 3. We reply with survey date and stock confirmation — no online payment until booking.
 
 First **20 requests** this season: priority and these fixed prices before update.

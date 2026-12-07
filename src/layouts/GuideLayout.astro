@@ -1,7 +1,7 @@
 ---
 import "../styles/global.css";
 import type { Locale } from "../lib/i18n";
-import { localePath, t } from "../lib/i18n";
+import { localePath, t, acPath } from "../lib/i18n";
 import { siteConfig } from "../data/site";
 import { serviceArea } from "../data/service-area";
 import GuideJsonLd from "../components/GuideJsonLd.astro";
@@ -184,7 +184,7 @@ const enHref = locale === "en" ? canonical.href : alternatePath ? new URL(altern
               ))}
             </ul>
             <a
-              href={`${localePath(locale)}#waitlist`}
+              href={`${acPath(locale)}#waitlist`}
               class="mt-6 inline-flex rounded-full bg-terracotta px-6 py-3 text-sm font-semibold text-white hover:bg-terracotta-dark"
             >
               {dict.guides.cta}

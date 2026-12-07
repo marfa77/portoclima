@@ -1,6 +1,6 @@
 ---
 import type { Locale } from "../lib/i18n";
-import { t, localePath } from "../lib/i18n";
+import { t, localePath, acPath } from "../lib/i18n";
 import { siteConfig } from "../data/site";
 
 interface Props {
@@ -21,7 +21,7 @@ const mailto = `mailto:${siteConfig.contactEmail}`;
       <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-terracotta text-xs font-bold text-white">1</span>
       <span>
         {dict.guides.funnelStep1}
-        <a href={`${prefix}/#precos`} class="ml-1 font-medium text-azulejo hover:underline">
+        <a href={`${acPath(locale)}#precos`} class="ml-1 font-medium text-azulejo hover:underline">
           {dict.guides.funnelPricingLink}
         </a>
       </span>
@@ -30,7 +30,7 @@ const mailto = `mailto:${siteConfig.contactEmail}`;
       <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-terracotta text-xs font-bold text-white">2</span>
       <span>
         {dict.guides.funnelStep2}
-        <a href={`${localePath(locale)}#waitlist`} class="ml-1 font-medium text-azulejo hover:underline">
+        <a href={`${acPath(locale)}#waitlist`} class="ml-1 font-medium text-azulejo hover:underline">
           {dict.guides.funnelRequestLink}
         </a>
       </span>
@@ -39,7 +39,7 @@ const mailto = `mailto:${siteConfig.contactEmail}`;
       <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-terracotta text-xs font-bold text-white">3</span>
       <span>
         {dict.guides.funnelStep3}
-        <a href={`${localePath(locale)}#waitlist`} class="ml-1 font-medium text-azulejo hover:underline">
+        <a href={`${acPath(locale)}#waitlist`} class="ml-1 font-medium text-azulejo hover:underline">
           {dict.guides.funnelRequestFinal}
         </a>
         {" "}
@@ -52,13 +52,13 @@ const mailto = `mailto:${siteConfig.contactEmail}`;
   </ol>
   <div class="mt-6 flex flex-wrap gap-3">
     <a
-      href={`${prefix}/#precos`}
+      href={`${acPath(locale)}#precos`}
       class="inline-flex rounded-full border border-azulejo/40 px-5 py-2.5 text-sm font-semibold text-azulejo hover:bg-azulejo/5"
     >
       {dict.guides.funnelPricingCta}
     </a>
     <a
-      href={`${localePath(locale)}#waitlist`}
+      href={`${acPath(locale)}#waitlist`}
       class="inline-flex rounded-full bg-terracotta px-5 py-2.5 text-sm font-semibold text-white hover:bg-terracotta-dark"
     >
       {dict.guides.funnelRequestCta}

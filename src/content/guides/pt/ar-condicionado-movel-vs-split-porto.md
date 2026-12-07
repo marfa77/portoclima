@@ -179,9 +179,9 @@ Se o orçamento split já está aprovado, parabéns — é o caminho certo para 
 
 ## Próximo passo
 
-1. Compare [preços chave-na-mão](/#precos) — 794€ / 931€ / 1 065€.
+1. Compare [preços chave-na-mão](/ar-condicionado/#precos) — 794€ / 931€ / 1 065€.
 2. Leia o [guia de arrendamento](/guias/ar-condicionado-apartamento-arrendado-porto/) se aplica.
-3. Envie [pedido de vistoria](/#waitlist) — confirmamos o melhor pacote na AMP.
+3. Envie [pedido de vistoria](/ar-condicionado/#waitlist) — confirmamos o melhor pacote na AMP.
 
 Preços fixos **2026** — confirmados na vistoria antes do sinal.
 

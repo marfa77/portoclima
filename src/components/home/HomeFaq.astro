@@ -1,0 +1,28 @@
+---
+import type { Locale } from "../../lib/i18n";
+import { t } from "../../lib/i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const faq = t(locale).home.faq;
+---
+
+<section id="faq" class="border-t border-stone-200/80 bg-white px-4 py-16 sm:px-6 sm:py-20">
+  <div class="mx-auto max-w-3xl">
+    <h2 class="font-display text-3xl font-semibold text-ink sm:text-4xl">{faq.title}</h2>
+    <div class="mt-8 divide-y divide-stone-200">
+      {faq.items.map((item) => (
+        <details class="group py-4">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-ink">
+            {item.q}
+            <span class="text-azulejo transition group-open:rotate-45" aria-hidden="true">+</span>
+          </summary>
+          <p class="mt-3 text-sm leading-relaxed text-ink-muted">{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

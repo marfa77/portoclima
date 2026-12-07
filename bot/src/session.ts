@@ -1,0 +1,369 @@
+import { DurableObject } from "cloudflare:workers";
+import Anthropic, { toFile } from "@anthropic-ai/sdk";
+import { DEFAULT_MODEL, type Env } from "./env.ts";
+import { runAgent, type Msg, type ToolCall, type ToolOutcome } from "./agent.ts";
+import { emptyLead, normalizePhone, storeLead, SERVICE_CATEGORIES, type Lead, type ServiceCategory } from "./leads.ts";
+import { Telegram, displayName, largestPhoto, splitForTelegram, type TgMessage } from "./telegram.ts";
+import { fixedText } from "./i18n.ts";
+
+/** Wait this long after the last message before answering, so albums and bursts become one turn. */
+const DEBOUNCE_MS = 2500;
+/** After this much silence a new message starts a fresh conversation (the old lead stays stored). */
+const CONVERSATION_TTL_MS = 14 * 24 * 3600 * 1000;
+/** Simple compaction thresholds for the stored history. */
+const MAX_HISTORY_MESSAGES = 80;
+const MAX_HISTORY_BYTES = 900_000;
+/** Uploaded photos expire from the Files API after the conversation can no longer use them. */
+const FILE_TTL_SECONDS = 30 * 24 * 3600;
+
+interface Profile {
+  userId: number;
+  chatId: number;
+  username?: string;
+  name: string;
+  languageCode?: string;
+  source: string;
+}
+
+interface Conversation {
+  startedAt: number;
+  lastActivity: number;
+  history: Msg[];
+  photos: string[];
+  /** How many of `photos` were already posted to the team chat */
+  photosSentToTeam: number;
+  lead: Lead | null;
+  closed: boolean;
+  /** A reply keyboard (phone button) is currently shown to the customer */
+  keyboardShown: boolean;
+}
+
+function freshConversation(): Conversation {
+  const now = Date.now();
+  return {
+    startedAt: now,
+    lastActivity: now,
+    history: [],
+    photos: [],
+    photosSentToTeam: 0,
+    lead: null,
+    closed: false,
+    keyboardShown: false,
+  };
+}
+
+function lisbonTime(date = new Date()): string {
+  return new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/Lisbon",
+    weekday: "short",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(date);
+}
+
+/** One Durable Object per Telegram chat: serialises messages and keeps the conversation. */
+export class ChatSession extends DurableObject<Env> {
+  private tg: Telegram;
+
+  constructor(ctx: DurableObjectState, env: Env) {
+    super(ctx, env);
+    this.tg = new Telegram(env.TELEGRAM_BOT_TOKEN);
+  }
+
+  /** Called by the Worker for every private-chat message. Returns immediately. */
+  async enqueue(message: TgMessage, updateId: number): Promise<void> {
+    const seen = (await this.ctx.storage.get<number[]>("seen")) ?? [];
+    if (seen.includes(updateId)) return; // Telegram redelivery
+    await this.ctx.storage.put("seen", [...seen.slice(-49), updateId]);
+
+    const pending = (await this.ctx.storage.get<TgMessage[]>("pending")) ?? [];
+    pending.push(message);
+    await this.ctx.storage.put("pending", pending);
+    await this.ctx.storage.setAlarm(Date.now() + DEBOUNCE_MS);
+  }
+
+  async alarm(): Promise<void> {
+    const pending = (await this.ctx.storage.get<TgMessage[]>("pending")) ?? [];
+    if (!pending.length) return;
+    await this.ctx.storage.delete("pending");
+    try {
+      await this.handleTurn(pending);
+    } catch (err) {
+      // Never rethrow: a retried alarm would find the queue already drained.
+      console.error("turn failed", err);
+      const first = pending[0];
+      await this.tg
+        .sendMessage(first.chat.id, fixedText("error", first.from?.language_code))
+        .catch(() => undefined);
+    }
+  }
+
+  private async handleTurn(messages: TgMessage[]): Promise<void> {
+    const first = messages[0];
+    const chatId = first.chat.id;
+    const from = first.from;
+
+    let profile = await this.ctx.storage.get<Profile>("profile");
+    let conv = (await this.ctx.storage.get<Conversation>("conv")) ?? freshConversation();
+
+    // Commands: /start [payload] and /new
+    let startPayload: string | null = null;
+    for (const m of messages) {
+      const text = m.text?.trim() ?? "";
+      const match = text.match(/^\/(start|new)(?:@\w+)?(?:\s+(\S+))?/);
+      if (!match) continue;
+      if (match[1] === "new") conv = freshConversation();
+      startPayload = match[2] ?? startPayload ?? "";
+    }
+
+    if (Date.now() - conv.lastActivity > CONVERSATION_TTL_MS) conv = freshConversation();
+
+    profile = {
+      userId: from?.id ?? chatId,
+      chatId,
+      username: from?.username,
+      name: displayName(from),
+      languageCode: from?.language_code,
+      source: startPayload || profile?.source || "direct",
+    };
+    await this.ctx.storage.put("profile", profile);
+
+    void this.tg.sendChatAction(chatId);
+
+    const client = new Anthropic({ apiKey: this.env.ANTHROPIC_API_KEY });
+    const content = await this.buildUserContent(client, messages, conv, profile, startPayload !== null);
+
+    // Simple compaction: when the history gets big, restart it from a summary of what we know.
+    const historyBytes = JSON.stringify(conv.history).length;
+    if (conv.history.length > MAX_HISTORY_MESSAGES || historyBytes > MAX_HISTORY_BYTES) {
+      const summary = conv.lead
+        ? `Saved request so far: ${JSON.stringify({ ...conv.lead, photos: conv.lead.photos.length })}`
+        : "No request saved yet.";
+      content.unshift({
+        type: "text",
+        text: `[context] Earlier messages of this conversation were archived. ${summary}`,
+      });
+      conv.history = [];
+    }
+
+    if (conv.closed) {
+      conv.closed = false; // customer came back: help again
+    }
+    conv.history.push({ role: "user", content });
+    conv.lastActivity = Date.now();
+    await this.ctx.storage.put("conv", conv);
+
+    let showPhoneButton = false;
+    const onTool = async (call: ToolCall): Promise<ToolOutcome> => {
+      switch (call.name) {
+        case "save_lead":
+          return this.saveLead(call.input, conv, profile!);
+        case "show_phone_button":
+          showPhoneButton = true;
+          return { content: "ok — the button will be attached to your next message" };
+        case "close_conversation":
+          conv.closed = true;
+          if (conv.lead) {
+            conv.lead.status = "closed";
+            await storeLead(this.env, conv.lead, "closed", { notify: false });
+          }
+          return { content: "ok — conversation closed" };
+        default:
+          return { content: `Unknown tool ${call.name}`, isError: true };
+      }
+    };
+
+    const result = await runAgent({
+      client,
+      model: this.env.MODEL || DEFAULT_MODEL,
+      history: conv.history,
+      onTool,
+    });
+
+    conv.history.push(...result.appended);
+    conv.lastActivity = Date.now();
+
+    const replies = result.replies.length
+      ? result.replies
+      : [fixedText(result.stopReason === "refusal" ? "refusal" : "error", profile.languageCode)];
+
+    for (let i = 0; i < replies.length; i++) {
+      const isLast = i === replies.length - 1;
+      let markup: Record<string, unknown> | undefined;
+      if (isLast && showPhoneButton) {
+        markup = {
+          keyboard: [[{ text: fixedText("sharePhone", profile.languageCode), request_contact: true }]],
+          resize_keyboard: true,
+          one_time_keyboard: true,
+        };
+        conv.keyboardShown = true;
+      } else if (isLast && conv.keyboardShown) {
+        markup = { remove_keyboard: true };
+        conv.keyboardShown = false;
+      }
+      const parts = splitForTelegram(replies[i]);
+      for (const [j, part] of parts.entries()) {
+        const last = j === parts.length - 1;
+        await this.tg.sendMessage(chatId, part, last && markup ? { reply_markup: markup } : {});
+      }
+    }
+
+    await this.ctx.storage.put("conv", conv);
+  }
+
+  private async buildUserContent(
+    client: Anthropic,
+    messages: TgMessage[],
+    conv: Conversation,
+    profile: Profile,
+    isStart: boolean,
+  ): Promise<Anthropic.Beta.BetaContentBlockParam[]> {
+    const teamLanguage = this.env.TEAM_LANGUAGE ?? "ru";
+    const contextBits = [
+      `time in Lisbon: ${lisbonTime()}`,
+      `team language for save_lead descriptions: ${teamLanguage}`,
+    ];
+    if (conv.history.length === 0) {
+      contextBits.push(
+        `customer Telegram name: ${profile.name || "unknown"}`,
+        profile.username ? `username: @${profile.username}` : "no username",
+        `Telegram app language: ${profile.languageCode ?? "unknown"}`,
+        `came from: ${profile.source}`,
+      );
+    }
+    if (conv.closed) contextBits.push("the previous intake was closed; the customer wrote again");
+    if (conv.lead) contextBits.push(`saved request id: ${conv.lead.id}`);
+
+    const blocks: Anthropic.Beta.BetaContentBlockParam[] = [
+      { type: "text", text: `[context ${contextBits.join("; ")}]` },
+    ];
+
+    for (const m of messages) {
+      const text = (m.text ?? "").trim();
+      if (/^\/(start|new)\b/.test(text)) {
+        blocks.push({
+          type: "text",
+          text: isStart && conv.history.length === 0
+            ? "[the customer opened the bot — greet them briefly and ask how we can help]"
+            : "[the customer pressed /start again]",
+        });
+        continue;
+      }
+
+      if (m.photo?.length || (m.document && m.document.mime_type?.startsWith("image/"))) {
+        const fileId = m.photo?.length ? largestPhoto(m.photo).file_id : m.document!.file_id;
+        conv.photos.push(fileId);
+        try {
+          const { bytes, path } = await this.tg.downloadFile(fileId);
+          const mime = m.document?.mime_type ?? (path.endsWith(".png") ? "image/png" : "image/jpeg");
+          const uploaded = await client.files.upload({
+            file: await toFile(new Uint8Array(bytes), path.split("/").pop() || "photo.jpg", { type: mime }),
+            expires_in_seconds: FILE_TTL_SECONDS,
+          });
+          // Referenced by file_id so the exact same bytes are replayed on every later request.
+          blocks.push({ type: "image", source: { type: "file", file_id: uploaded.id } });
+        } catch (err) {
+          console.error("photo upload failed", err);
+          blocks.push({ type: "text", text: "[the customer sent a photo that could not be opened; it was kept for the team]" });
+        }
+        if (m.caption) blocks.push({ type: "text", text: m.caption });
+        continue;
+      }
+
+      if (m.contact) {
+        blocks.push({ type: "text", text: `[the customer shared a phone number: ${m.contact.phone_number}]` });
+      } else if (m.location) {
+        const { latitude, longitude } = m.location;
+        blocks.push({
+          type: "text",
+          text: `[the customer shared a location: ${latitude.toFixed(5)}, ${longitude.toFixed(5)} — https://maps.google.com/?q=${latitude},${longitude}]`,
+        });
+      } else if (m.voice || m.video_note) {
+        blocks.push({
+          type: "text",
+          text: "[the customer sent a voice/video message; you cannot listen to it — kindly ask them to type the main points]",
+        });
+      } else if (m.video) {
+        blocks.push({ type: "text", text: "[the customer sent a video; you cannot watch it — ask for a photo or a short description instead]" });
+      } else if (m.document) {
+        blocks.push({ type: "text", text: `[the customer sent a file: ${m.document.file_name ?? "document"}]` });
+      } else if (m.sticker) {
+        blocks.push({ type: "text", text: `[sticker ${m.sticker.emoji ?? ""}]` });
+      } else if (text) {
+        blocks.push({ type: "text", text });
+      }
+    }
+    return blocks;
+  }
+
+  private async saveLead(input: Record<string, unknown>, conv: Conversation, profile: Profile): Promise<ToolOutcome> {
+    const str = (k: string) => (typeof input[k] === "string" ? (input[k] as string).trim() : "");
+
+    const description = str("description");
+    if (!description && !conv.lead?.description) {
+      return { content: "Not saved: the job description is empty. Ask what needs to be done.", isError: true };
+    }
+
+    const rawPhone = str("phone");
+    const phone = rawPhone ? normalizePhone(rawPhone) : "";
+    if (rawPhone && !phone) {
+      return {
+        content: `Not saved: "${rawPhone}" does not look like a phone number. Ask the customer to check it.`,
+        isError: true,
+      };
+    }
+
+    const category = str("category");
+    const urgency = str("urgency");
+    const lead =
+      conv.lead ??
+      emptyLead({
+        channel: "telegram",
+        source: profile.source,
+        telegram: { userId: profile.userId, username: profile.username, chatId: profile.chatId },
+      });
+
+    const set = <K extends keyof Lead>(key: K, value: Lead[K]) => {
+      if (value) lead[key] = value;
+    };
+    set("description", description);
+    set("location", str("location"));
+    set("name", str("customer_name") || (lead.name ? "" : profile.name));
+    set("phone", phone);
+    set("preferredTime", str("preferred_time"));
+    set("language", str("customer_language") || profile.languageCode || "");
+    set("teamSummary", str("team_summary"));
+    if ((SERVICE_CATEGORIES as readonly string[]).includes(category)) lead.category = category as ServiceCategory;
+    if (urgency === "urgent" || urgency === "normal" || urgency === "flexible") lead.urgency = urgency;
+    lead.photos = [...conv.photos];
+
+    const event = lead.teamMessageId ? "updated" : "new";
+    lead.status = event;
+    await storeLead(this.env, lead, event);
+    conv.lead = lead;
+
+    // Post photos the team has not seen yet, threaded under the lead card.
+    if (this.env.TEAM_CHAT_ID && conv.photos.length > conv.photosSentToTeam) {
+      try {
+        await this.tg.sendPhotos(
+          this.env.TEAM_CHAT_ID,
+          conv.photos.slice(conv.photosSentToTeam),
+          lead.id,
+          lead.teamMessageId,
+        );
+        conv.photosSentToTeam = conv.photos.length;
+      } catch (err) {
+        console.error("team photos failed", err);
+      }
+    }
+    await this.ctx.storage.put("conv", conv);
+
+    const missing = [!lead.phone && "phone", !lead.location && "location", !lead.name && "name"].filter(Boolean);
+    return {
+      content: `ok — request ${lead.id} saved${missing.length ? `; still missing: ${missing.join(", ")}` : ""}`,
+    };
+  }
+}

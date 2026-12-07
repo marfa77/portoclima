@@ -126,7 +126,7 @@ Compare formats in our [portable vs split guide](/en/guides/portable-vs-split-ac
 | Living / 1-bed | €931 | 12,000 |
 | Large room / attic | €1,065 | 14,000 |
 
-VAT included, AMP — fixed prices confirmed on survey. [See table](/en/#precos).
+VAT included, AMP — fixed prices confirmed on survey. [See table](/en/air-conditioning/#precos).
 
 ## Checklist before the first heatwave
 
@@ -164,8 +164,8 @@ If noise is your main pain (not heat), also consider secondary glazing — but t
 
 If nights already feel sticky:
 
-1. Check [turnkey pricing](/en/#precos).
-2. Send a [request](/en/#waitlist) with parish, floor and m².
+1. Check [turnkey pricing](/en/air-conditioning/#precos).
+2. Send a [request](/en/air-conditioning/#waitlist) with parish, floor and m².
 3. We reply within 2 business days with fixed 2026 season prices.
 
 Same-day install after survey — stock confirmed before deposit.

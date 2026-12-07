@@ -1,0 +1,86 @@
+---
+import type { Locale } from "../../lib/i18n";
+import { t } from "../../lib/i18n";
+import { requestPath, telegramUrl } from "../../lib/contact";
+import { serviceArea } from "../../data/service-area";
+import TelegramIcon from "../TelegramIcon.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const h = t(locale).home.hero;
+const tg = telegramUrl(locale, "hero");
+const area = locale === "pt" ? serviceArea.detailPt : serviceArea.detailEn;
+---
+
+<section class="hero-grain relative overflow-hidden px-4 pb-14 pt-8 sm:px-6 sm:pb-24 sm:pt-14">
+  <div class="mx-auto grid max-w-5xl items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+    <div class="relative z-10">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-azulejo sm:text-sm">{h.eyebrow}</p>
+      <h1 class="font-display mt-3 max-w-2xl text-[2rem] font-semibold leading-[1.1] text-ink sm:text-5xl lg:text-[3.3rem]">
+        {h.title}
+      </h1>
+      <p class="mt-5 max-w-xl text-base leading-relaxed text-ink-muted sm:text-lg">{h.subtitle}</p>
+
+      <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        {tg && (
+          <a
+            href={tg}
+            class="tap-target inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#229ED9] px-7 py-3.5 text-base font-semibold text-white shadow-lg shadow-[#229ED9]/25 transition hover:bg-[#1c8cc2]"
+            data-tg-cta="hero"
+          >
+            <TelegramIcon />
+            {h.ctaTelegram}
+          </a>
+        )}
+        <a
+          href={requestPath(locale)}
+          class:list={[
+            "tap-target inline-flex min-h-12 items-center justify-center rounded-full px-7 py-3.5 text-base font-semibold transition",
+            tg
+              ? "border border-ink/15 bg-white/60 text-ink hover:border-azulejo hover:text-azulejo"
+              : "bg-terracotta text-white shadow-lg shadow-terracotta/20 hover:bg-terracotta-dark",
+          ]}
+        >
+          {h.ctaForm}
+        </a>
+      </div>
+      <p class="mt-4 max-w-xl text-sm text-ink-muted">{h.note}</p>
+      <details class="mt-4 max-w-xl">
+        <summary class="cursor-pointer text-xs font-semibold text-ink-muted">
+          {locale === "pt" ? serviceArea.labelPt : serviceArea.labelEn}
+        </summary>
+        <p class="mt-2 text-xs leading-relaxed text-ink-muted">{area}</p>
+      </details>
+    </div>
+
+    <div class="relative z-10 mx-auto w-full max-w-sm" aria-hidden="true">
+      <div class="card-shadow overflow-hidden rounded-[2rem] border border-stone-200/80 bg-white">
+        <div class="flex items-center gap-3 border-b border-stone-200/80 bg-cream/70 px-4 py-3">
+          <span class="flex h-10 w-10 items-center justify-center rounded-full bg-azulejo font-display text-lg font-semibold text-white">P</span>
+          <span class="min-w-0">
+            <span class="block text-sm font-semibold text-ink">{h.chatTitle}</span>
+            <span class="block text-xs text-azulejo">{h.chatSub}</span>
+          </span>
+        </div>
+        <div class="space-y-2.5 bg-[#eef3f6] px-3 py-4 text-[13.5px] leading-snug">
+          {h.chat.map((m) => (
+            <div class:list={["flex", m.from === "me" ? "justify-end" : "justify-start"]}>
+              <p
+                class:list={[
+                  "max-w-[84%] rounded-2xl px-3.5 py-2 shadow-sm",
+                  m.from === "me" ? "rounded-br-md bg-[#dcf2ff] text-ink" : "rounded-bl-md bg-white text-ink",
+                ]}
+              >
+                {m.text}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pointer-events-none absolute -right-24 top-6 h-80 w-80 rounded-full bg-azulejo/10 blur-3xl" aria-hidden="true"></div>
+</section>

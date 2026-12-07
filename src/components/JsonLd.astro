@@ -1,17 +1,20 @@
 ---
 import type { Locale } from "../lib/i18n";
-import { t } from "../lib/i18n";
+import { t, acPath, localePath } from "../lib/i18n";
 import { siteConfig } from "../data/site";
 import { serviceArea } from "../data/service-area";
 import { dualOffer as dualPrice, pricedModels } from "../lib/offer";
 
 interface Props {
   locale: Locale;
+  variant?: "home" | "ac";
 }
 
-const { locale } = Astro.props;
+const { locale, variant = "home" } = Astro.props;
 const dict = t(locale);
 const siteUrl = `https://${siteConfig.domain}`;
+const acUrl = `${siteUrl}${acPath(locale)}`;
+const homeUrl = `${siteUrl}${localePath(locale)}`;
 const businessId = `${siteUrl}/#business`;
 const dualPackageEur = dualPrice().packageTurnkeyEur;
 const models = pricedModels();
@@ -19,7 +22,7 @@ const models = pricedModels();
 const modelOffers = models.map((model) => ({
   "@type": "Offer",
   "@id": `${siteUrl}/#offer-${model.id}`,
-  url: `${siteUrl}/#precos`,
+  url: `${acUrl}#precos`,
   priceCurrency: "EUR",
   price: model.packageTurnkeyEur,
   availability: "https://schema.org/PreOrder",
@@ -36,7 +39,7 @@ const modelOffers = models.map((model) => ({
 const dualOffer = {
   "@type": "Offer",
   "@id": `${siteUrl}/#offer-dual-12800`,
-  url: `${siteUrl}/#precos`,
+  url: `${acUrl}#precos`,
   priceCurrency: "EUR",
   price: dualPackageEur,
   availability: "https://schema.org/PreOrder",
@@ -59,65 +62,110 @@ const howToSteps = dict.installation.steps.map((step, i) => ({
   name: step.title,
   text: step.text,
 }));
+
+const areaServed = [
+  { "@type": "City", name: "Porto", containedInPlace: { "@type": "Country", name: "Portugal" } },
+  {
+    "@type": "GeoCircle",
+    geoMidpoint: {
+      "@type": "GeoCoordinates",
+      latitude: serviceArea.center.lat,
+      longitude: serviceArea.center.lng,
+    },
+    geoRadius: String(serviceArea.radiusMeters),
+    description:
+      locale === "pt"
+        ? `Raio de ${serviceArea.radiusKm} km a partir do Porto`
+        : `${serviceArea.radiusKm} km radius from Porto`,
+  },
+];
+
+const business = {
+  "@type": ["HomeAndConstructionBusiness", "HVACBusiness"],
+  "@id": businessId,
+  name: siteConfig.brand,
+  description: dict.meta.description,
+  url: `${siteUrl}/`,
+  email: siteConfig.contactEmail,
+  areaServed,
+  priceRange: "€€",
+  knowsLanguage: ["pt", "en", "ru", "uk", "es", "fr"],
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    description: locale === "pt"
+      ? `Mediante marcação — ${serviceArea.shortPt}`
+      : `By appointment — ${serviceArea.shortEn}`,
+  },
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: locale === "pt" ? "Serviços faz-tudo e ar condicionado" : "Handyman and air-conditioning services",
+    itemListElement: dict.home.services.items.map((item) => ({
+      "@type": "Offer",
+      url: "link" in item && item.link ? acUrl : `${homeUrl}#servicos`,
+      itemOffered: {
+        "@type": "Service",
+        name: item.title,
+        description: item.text,
+        provider: { "@id": businessId },
+        areaServed: serviceArea.labelEn,
+      },
+    })),
+  },
+  ...(variant === "ac" ? { makesOffer: modelOffers.concat(dualOffer).map((o) => ({ "@id": o["@id"] })) } : {}),
+};
+
+const org = {
+  "@type": "Organization",
+  "@id": `${siteUrl}/#org`,
+  name: siteConfig.brand,
+  url: `${siteUrl}/`,
+  email: siteConfig.contactEmail,
+};
+
+const graph =
+  variant === "home"
+    ? [
+        business,
+        org,
+        {
+          "@type": "FAQPage",
+          mainEntity: dict.home.faq.items.map((item) => ({
+            "@type": "Question",
+            name: item.q,
+            acceptedAnswer: { "@type": "Answer", text: item.a },
+          })),
+        },
+        {
+          "@type": "HowTo",
+          name: dict.home.how.title,
+          step: dict.home.how.steps.map((step, i) => ({
+            "@type": "HowToStep",
+            position: i + 1,
+            name: step.title,
+            text: step.text,
+          })),
+        },
+      ]
+    : [
+        business,
+        org,
+        ...modelOffers,
+        dualOffer,
+        {
+          "@type": "FAQPage",
+          mainEntity: dict.faq.items.map((item) => ({
+            "@type": "Question",
+            name: item.q,
+            acceptedAnswer: { "@type": "Answer", text: item.a },
+          })),
+        },
+        {
+          "@type": "HowTo",
+          name: dict.installation.title,
+          description: dict.installation.subtitle,
+          step: howToSteps,
+        },
+      ];
 ---
 
-<script type="application/ld+json" set:html={JSON.stringify({
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "LocalBusiness",
-      "@id": businessId,
-      name: siteConfig.brand,
-      description: dict.meta.description,
-      url: `${siteUrl}/`,
-      email: siteConfig.contactEmail,
-      areaServed: [
-        { "@type": "City", name: "Porto", containedInPlace: { "@type": "Country", name: "Portugal" } },
-        {
-          "@type": "GeoCircle",
-          geoMidpoint: {
-            "@type": "GeoCoordinates",
-            latitude: serviceArea.center.lat,
-            longitude: serviceArea.center.lng,
-          },
-          geoRadius: String(serviceArea.radiusMeters),
-          description:
-            locale === "pt"
-              ? `Raio de ${serviceArea.radiusKm} km a partir do Porto`
-              : `${serviceArea.radiusKm} km radius from Porto`,
-        },
-      ],
-      priceRange: "€€",
-      openingHoursSpecification: {
-        "@type": "OpeningHoursSpecification",
-        description: locale === "pt"
-          ? `Mediante marcação — ${serviceArea.shortPt}`
-          : `By appointment — ${serviceArea.shortEn}`,
-      },
-      makesOffer: modelOffers.concat(dualOffer).map((o) => ({ "@id": o["@id"] })),
-    },
-    {
-      "@type": "Organization",
-      "@id": `${siteUrl}/#org`,
-      name: siteConfig.brand,
-      url: `${siteUrl}/`,
-      email: siteConfig.contactEmail,
-    },
-    ...modelOffers,
-    dualOffer,
-    {
-      "@type": "FAQPage",
-      mainEntity: dict.faq.items.map((item) => ({
-        "@type": "Question",
-        name: item.q,
-        acceptedAnswer: { "@type": "Answer", text: item.a },
-      })),
-    },
-    {
-      "@type": "HowTo",
-      name: dict.installation.title,
-      description: dict.installation.subtitle,
-      step: howToSteps,
-    },
-  ],
-})} />
+<script type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", "@graph": graph })} />

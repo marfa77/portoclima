@@ -15,6 +15,11 @@ export const siteConfig = {
   whatsapp: "351900000000",
   /** Set to true when whatsapp is a real E.164 number (not placeholder) */
   whatsappEnabled: false,
+  /**
+   * Telegram intake bot username (without @) — the main contact channel.
+   * Leave empty to hide Telegram buttons (the form keeps working).
+   */
+  telegramBot: "",
   /** Plausible — leave empty to disable until domain is live */
   plausibleDomain: "climaporto.pt",
   /** GA4 — optional fallback; leave empty to use Plausible only */

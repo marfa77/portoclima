@@ -1,0 +1,29 @@
+name = "portoclima-bot"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Knowledge base is bundled as text
+rules = [{ type = "Text", globs = ["**/*.md"], fallthrough = true }]
+
+[vars]
+TEAM_LANGUAGE = "ru"
+# Telegram id of the team group that receives lead cards (add the bot to the group, see README)
+TEAM_CHAT_ID = ""
+MODEL = "claude-opus-5-5"
+
+[[durable_objects.bindings]]
+name = "CHAT"
+class_name = "ChatSession"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ChatSession"]
+
+[[kv_namespaces]]
+binding = "LEADS"
+# Create with: npx wrangler kv namespace create LEADS — then paste the id here
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+[observability]
+enabled = true

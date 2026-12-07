@@ -1,0 +1,32 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Header from "../../../components/Header.astro";
+import Landing from "../../../components/Landing.astro";
+import Footer from "../../../components/Footer.astro";
+import StickyBar from "../../../components/StickyBar.astro";
+import { t } from "../../../lib/i18n";
+import { getAcAiDescription, getAcLlmFacts } from "../../../lib/aeo";
+
+const locale = "en";
+const dict = t(locale);
+const capsule = getAcLlmFacts(locale);
+---
+
+<BaseLayout
+  locale={locale}
+  title={dict.acMeta.title}
+  description={dict.acMeta.description}
+  alternatePt="/ar-condicionado/"
+  alternateEn="/en/air-conditioning/"
+  jsonLd="ac"
+  aiDescription={getAcAiDescription(locale)}
+  llmFacts={capsule.facts}
+  llmCommercial={capsule.commercial}
+  llmDifferentiators={capsule.differentiators}
+  aiCategory="porto-clima-portable-ac"
+>
+  <Header slot="header" locale={locale} altHref="/ar-condicionado/" />
+  <Landing locale={locale} />
+  <Footer slot="footer" locale={locale} />
+  <StickyBar slot="sticky" locale={locale} variant="ac" />
+</BaseLayout>

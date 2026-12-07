@@ -1,6 +1,6 @@
 ---
 import type { Locale } from "../lib/i18n";
-import { t } from "../lib/i18n";
+import { t, acPath } from "../lib/i18n";
 import modelsData from "../data/models.json";
 import { formatEur, pricedModels } from "../lib/offer";
 
@@ -72,13 +72,13 @@ const fmt = (n: number) => formatEur(n, locale);
               </ul>
               <p class="mt-4 text-sm text-ink-muted">
                 {a.priceFrom}{" "}
-                <a href={`${prefix}/#precos`} class="font-semibold text-terracotta hover:underline">
+                <a href={`${acPath(locale)}#precos`} class="font-semibold text-terracotta hover:underline">
                   {fmt(model.packageTurnkeyEur)}
                 </a>
                 <span class="text-xs"> · {a.priceNote}</span>
               </p>
               <a
-                href={`${prefix}/#waitlist`}
+                href={`${acPath(locale)}#waitlist`}
                 class="tap-target mt-4 inline-flex min-h-11 justify-center rounded-full border border-azulejo/30 px-4 py-3 text-sm font-semibold text-azulejo active:bg-azulejo/5"
               >
                 {a.cardCta}
@@ -110,7 +110,7 @@ const fmt = (n: number) => formatEur(n, locale);
                 <td class="px-4 py-4 text-ink-muted">{model.btu.toLocaleString(locale === "pt" ? "pt-PT" : "en-GB")}</td>
                 <td class="px-4 py-4 text-xs text-ink-muted">{a.table.featureList}</td>
                 <td class="px-4 py-4 font-semibold text-terracotta">
-                  <a href={`${prefix}/#precos`} class="hover:underline">
+                  <a href={`${acPath(locale)}#precos`} class="hover:underline">
                     {fmt(model.packageTurnkeyEur)}
                   </a>
                 </td>

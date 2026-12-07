@@ -1,9 +1,10 @@
 ---
 import type { Locale } from "../lib/i18n";
-import { t, localePath } from "../lib/i18n";
+import { t, localePath, acPath } from "../lib/i18n";
 import { siteConfig } from "../data/site";
 import { guidesIndexPath } from "../lib/guides";
 import { privacyPath } from "../lib/legal";
+import { requestPath, telegramUrl } from "../lib/contact";
 
 interface Props {
   locale: Locale;
@@ -11,57 +12,38 @@ interface Props {
 
 const { locale } = Astro.props;
 const dict = t(locale);
-const prefix = locale === "en" ? "/en" : "";
+const f = dict.footerHome;
 const showWhatsApp = siteConfig.whatsappEnabled;
 const wa = `https://wa.me/${siteConfig.whatsapp}`;
 const mailto = `mailto:${siteConfig.contactEmail}`;
+const tg = telegramUrl(locale, "footer");
+const linkClass = "text-azulejo hover:underline";
 ---
 
 <footer class="border-t border-stone-200 bg-white px-4 py-12 sm:px-6">
   <div class="mx-auto flex max-w-5xl flex-col gap-6 sm:flex-row sm:justify-between">
     <div>
-      <p class="font-display text-lg font-semibold text-ink">Porto Clima</p>
-      <p class="mt-1 text-sm text-ink-muted">{dict.footer.tagline}</p>
+      <p class="font-display text-lg font-semibold text-ink">{siteConfig.brand}</p>
+      <p class="mt-1 text-sm text-ink-muted">{f.tagline}</p>
       <p class="mt-4 max-w-sm text-xs text-ink-muted">{dict.footer.legal}</p>
     </div>
     <div class="text-sm">
       <p class="font-medium text-ink">{dict.footer.contact}</p>
       <ul class="mt-2 space-y-2">
-        <li>
-          <a href={mailto} class="text-azulejo hover:underline">
-            {dict.footer.email}
-          </a>
-        </li>
-        <li>
-          <a href={`${localePath(locale)}#waitlist`} class="text-azulejo hover:underline">
-            {dict.footer.request}
-          </a>
-        </li>
-        <li>
-          <a href={`${prefix}/#precos`} class="text-azulejo hover:underline">
-            {dict.footer.pricing}
-          </a>
-        </li>
-        <li>
-          <a href={`${prefix}/#modelos`} class="text-azulejo hover:underline">
-            {dict.footer.models}
-          </a>
-        </li>
-        <li>
-          <a href={guidesIndexPath(locale)} class="text-azulejo hover:underline">
-            {dict.footer.guides}
-          </a>
-        </li>
-        <li>
-          <a href={privacyPath(locale)} class="text-azulejo hover:underline">
-            {dict.footer.privacy}
-          </a>
-        </li>
+        {tg && (
+          <li>
+            <a href={tg} class={linkClass} data-tg-cta="footer">{f.telegram}</a>
+          </li>
+        )}
+        <li><a href={mailto} class={linkClass}>{dict.footer.email}</a></li>
+        <li><a href={requestPath(locale)} class={linkClass}>{dict.footer.request}</a></li>
+        <li><a href={`${localePath(locale)}#servicos`} class={linkClass}>{f.services}</a></li>
+        <li><a href={acPath(locale)} class={linkClass}>{f.ac}</a></li>
+        <li><a href={guidesIndexPath(locale)} class={linkClass}>{dict.footer.guides}</a></li>
+        <li><a href={privacyPath(locale)} class={linkClass}>{dict.footer.privacy}</a></li>
         {showWhatsApp && (
           <li>
-            <a href={wa} class="text-azulejo hover:underline" target="_blank" rel="noopener">
-              WhatsApp
-            </a>
+            <a href={wa} class={linkClass} target="_blank" rel="noopener">WhatsApp</a>
           </li>
         )}
       </ul>

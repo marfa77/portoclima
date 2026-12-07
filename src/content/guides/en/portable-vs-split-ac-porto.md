@@ -179,9 +179,9 @@ If split quote is already approved, good — right path for long-term ownership.
 
 ## Next step
 
-1. Compare [turnkey pricing](/en/#precos) — €794 / €931 / €1,065.
+1. Compare [turnkey pricing](/en/air-conditioning/#precos) — €794 / €931 / €1,065.
 2. Read the [rental guide](/en/guides/portable-ac-rented-apartment-porto/) if applicable.
-3. Send a [survey request](/en/#waitlist) — we confirm the best package in the AMP.
+3. Send a [survey request](/en/air-conditioning/#waitlist) — we confirm the best package in the AMP.
 
 Fixed **2026** prices — confirmed on survey before deposit.
 

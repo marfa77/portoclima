@@ -1,6 +1,6 @@
 ---
 import type { Locale } from "../lib/i18n";
-import { t } from "../lib/i18n";
+import { t, acPath } from "../lib/i18n";
 import { siteConfig } from "../data/site";
 import attribution from "../../public/images/attribution.json";
 
@@ -33,7 +33,7 @@ const mailto = `mailto:${siteConfig.contactEmail}`;
       </p>
       <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
         <a
-          href={`${prefix}/#precos`}
+          href={`${acPath(locale)}#precos`}
           class="tap-target inline-flex min-h-12 items-center justify-center rounded-full bg-terracotta px-8 py-3.5 text-center text-base font-semibold text-white shadow-lg shadow-terracotta/20 transition active:bg-terracotta-dark"
         >
           {dict.hero.ctaModels}
@@ -41,7 +41,7 @@ const mailto = `mailto:${siteConfig.contactEmail}`;
         {
           showWhatsApp ? (
             <a
-              href={`${prefix}/#waitlist`}
+              href={`${acPath(locale)}#waitlist`}
               class="tap-target inline-flex min-h-12 items-center justify-center rounded-full border border-ink/15 bg-white/60 px-8 py-3.5 text-base font-semibold text-ink backdrop-blur transition active:border-azulejo active:text-azulejo"
             >
               {dict.hero.ctaWaitlist}
@@ -58,7 +58,7 @@ const mailto = `mailto:${siteConfig.contactEmail}`;
         {
           !showWhatsApp && (
             <a
-              href={`${prefix}/#waitlist`}
+              href={`${acPath(locale)}#waitlist`}
               class="tap-target inline-flex min-h-12 items-center justify-center rounded-full border border-azulejo/25 px-8 py-3.5 text-base font-semibold text-azulejo transition active:bg-azulejo/5"
             >
               {dict.hero.ctaWaitlist}

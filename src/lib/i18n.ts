@@ -22,3 +22,9 @@ export function localePath(locale: Locale, hash = ""): string {
 export function alternateLocale(locale: Locale): Locale {
   return locale === "pt" ? "en" : "pt";
 }
+
+/** Air-conditioning landing (second business line) */
+export function acPath(locale: Locale, hash = ""): string {
+  const base = locale === "en" ? "/en/air-conditioning/" : "/ar-condicionado/";
+  return `${base}${hash}`;
+}

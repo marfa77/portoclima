@@ -175,7 +175,7 @@ Para entender picos de temperatura e noites abafadas, veja o [guia de verão no 
 | **Aveiro / costa centro** | Humidade atlântica — priorizar desumidificação |
 | **Espinho, Vila do Conde, Póvoa, Viana** | Margem costeira — desumidificação no quarto |
 
-Além de 100 km? Envie [pedido](/#waitlist) — orçamos deslocação à parte.
+Além de 100 km? Envie [pedido](/ar-condicionado/#waitlist) — orçamos deslocação à parte.
 
 ## Calendário: quando marcar em 2026
 
@@ -192,8 +192,8 @@ Além de 100 km? Envie [pedido](/#waitlist) — orçamos deslocação à parte.
 
 Se quer **preço fechado sem surpresas** no Porto ou num raio de 100 km:
 
-1. Veja os [pacotes chave-na-mão](/#precos) — 794€ / 931€ / 1 065€ IVA incluído.
-2. Envie um [pedido online](/#waitlist) com freguesia e tipo de janela.
+1. Veja os [pacotes chave-na-mão](/ar-condicionado/#precos) — 794€ / 931€ / 1 065€ IVA incluído.
+2. Envie um [pedido online](/ar-condicionado/#waitlist) com freguesia e tipo de janela.
 3. Respondemos com data de vistoria e confirmação de stock — sem pagamento online até marcação.
 
 Primeiros **20 pedidos** da temporada: prioridade e estes preços fixos antes de atualização.

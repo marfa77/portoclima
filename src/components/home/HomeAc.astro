@@ -1,0 +1,30 @@
+---
+import type { Locale } from "../../lib/i18n";
+import { t, acPath } from "../../lib/i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ac = t(locale).home.ac;
+---
+
+<section class="border-t border-stone-200/80 px-4 py-16 sm:px-6 sm:py-20">
+  <div class="mx-auto grid max-w-5xl items-center gap-8 rounded-3xl bg-azulejo p-7 text-white sm:p-10 md:grid-cols-[1.4fr_1fr]">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-white/70">{ac.eyebrow}</p>
+      <h2 class="font-display mt-2 text-3xl font-semibold sm:text-4xl">{ac.title}</h2>
+      <p class="mt-3 max-w-xl text-white/85">{ac.text}</p>
+    </div>
+    <div class="flex flex-col items-start gap-4 md:items-end">
+      <p class="font-display text-2xl font-semibold sm:text-3xl">{ac.price}</p>
+      <a
+        href={acPath(locale)}
+        class="tap-target inline-flex items-center justify-center rounded-full bg-white px-7 py-3.5 font-semibold text-azulejo transition hover:bg-cream"
+      >
+        {ac.cta} →
+      </a>
+    </div>
+  </div>
+</section>

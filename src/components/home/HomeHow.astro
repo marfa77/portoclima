@@ -1,0 +1,27 @@
+---
+import type { Locale } from "../../lib/i18n";
+import { t } from "../../lib/i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const how = t(locale).home.how;
+---
+
+<section id="como" class="border-t border-stone-200/80 bg-white px-4 py-16 sm:px-6 sm:py-20">
+  <div class="mx-auto max-w-5xl">
+    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-azulejo">{how.eyebrow}</p>
+    <h2 class="font-display mt-2 max-w-2xl text-3xl font-semibold text-ink sm:text-4xl">{how.title}</h2>
+    <ol class="mt-10 grid gap-6 md:grid-cols-3">
+      {how.steps.map((step, i) => (
+        <li class="relative rounded-2xl border border-stone-200/80 bg-cream/50 p-6">
+          <span class="flex h-9 w-9 items-center justify-center rounded-full bg-terracotta text-sm font-bold text-white">{i + 1}</span>
+          <h3 class="mt-4 text-lg font-semibold text-ink">{step.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-muted">{step.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

@@ -1,6 +1,6 @@
 ---
 import type { Locale } from "../lib/i18n";
-import { t, localePath } from "../lib/i18n";
+import { t, localePath, acPath } from "../lib/i18n";
 
 interface Props {
   locale: Locale;
@@ -47,13 +47,13 @@ const prefix = locale === "en" ? "/en" : "";
 
     <div class="mt-10 flex flex-wrap gap-3">
       <a
-        href={`${prefix}/#precos`}
+        href={`${acPath(locale)}#precos`}
         class="inline-flex rounded-full bg-terracotta px-6 py-3 text-sm font-semibold text-white hover:bg-terracotta-dark"
       >
         {c.ctaPricing}
       </a>
       <a
-        href={`${localePath(locale)}#waitlist`}
+        href={`${acPath(locale)}#waitlist`}
         class="inline-flex rounded-full border border-cream/30 px-6 py-3 text-sm font-semibold text-cream hover:border-cream"
       >
         {c.ctaRequest}

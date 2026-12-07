@@ -1,0 +1,22 @@
+---
+import type { Locale } from "../../lib/i18n";
+import HomeHero from "./HomeHero.astro";
+import HomeServices from "./HomeServices.astro";
+import HomeHow from "./HomeHow.astro";
+import HomeAc from "./HomeAc.astro";
+import HomeFaq from "./HomeFaq.astro";
+import WaitlistForm from "../WaitlistForm.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<HomeHero locale={locale} />
+<HomeServices locale={locale} />
+<HomeHow locale={locale} />
+<HomeAc locale={locale} />
+<HomeFaq locale={locale} />
+<WaitlistForm locale={locale} variant="home" />

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Porto Clima — Ar condicionado móvel no Porto e região (100 km)",
-    "description": "Ar condicionado móvel chave-na-mão no Porto e num raio de 100 km: desde 794€, máquina −5% face à Cecotec e −15% na instalação. Frio, seco e calor, sem bloco na fachada."
+    "title": "Porto Clima — Faz-tudo no Porto e região: reparações, montagem e ar condicionado",
+    "description": "Faz-tudo no Porto e até 100 km: pequenas reparações, montagem de móveis, fixação na parede, canalização e eletricidade ligeiras, pintura. Envie uma foto no Telegram e receba orçamento. Também instalamos ar condicionado móvel."
   },
   "nav": {
     "models": "Modelos",
@@ -237,13 +237,37 @@
   "comparison": {
     "title": "Móvel (nós) vs split — honesto",
     "subtitle": "Não escondemos: split é mais silencioso. Mas no Grande Porto, permissões de condomínio e fachada histórica contam.",
-    "headers": ["", "Móvel (Porto Clima)", "Split"],
+    "headers": [
+      "",
+      "Móvel (Porto Clima)",
+      "Split"
+    ],
     "rows": [
-      ["Permissão condomínio", "Geralmente não necessária", "Frequente — recusas acontecem"],
-      ["Alteração fachada", "Não", "Sim (unidade exterior)"],
-      ["Prazo instalação", "1 dia", "3–7 dias + trâmites"],
-      ["Ruído", "Ouve-se — medimos antes de fechar", "Mais baixo"],
-      ["Mudança de casa", "Leva consigo", "Fica no imóvel"]
+      [
+        "Permissão condomínio",
+        "Geralmente não necessária",
+        "Frequente — recusas acontecem"
+      ],
+      [
+        "Alteração fachada",
+        "Não",
+        "Sim (unidade exterior)"
+      ],
+      [
+        "Prazo instalação",
+        "1 dia",
+        "3–7 dias + trâmites"
+      ],
+      [
+        "Ruído",
+        "Ouve-se — medimos antes de fechar",
+        "Mais baixo"
+      ],
+      [
+        "Mudança de casa",
+        "Leva consigo",
+        "Fica no imóvel"
+      ]
     ],
     "ctaPricing": "Ver preços chave-na-mão",
     "ctaRequest": "Pedir instalação",
@@ -305,7 +329,7 @@
     "successEmail": "Urgente? Escreva para contacto@climaporto.pt",
     "consentBefore": "Li e aceito a",
     "consentLink": "Política de Privacidade",
-    "consentAfter": "e autorizo o tratamento dos meus dados para responder ao pedido de instalação.",
+    "consentAfter": "e autorizo o tratamento dos meus dados para responder ao meu pedido.",
     "privacy": "Sem spam. Pode pedir eliminação dos dados a qualquer momento — ver Privacidade."
   },
   "guides": {
@@ -338,7 +362,7 @@
     "guides": "Guias",
     "privacy": "Privacidade",
     "email": "contacto@climaporto.pt",
-    "legal": "Empresa em constituição — publicaremos NIF após registo ENI. Aceitamos pedidos e respondemos em até 24h úteis.",
+    "legal": "Empresa em constituição — publicaremos o NIF após o registo ENI.",
     "credit": "Site by webmorp.art"
   },
   "sticky": {
@@ -357,9 +381,9 @@
   "privacy": {
     "eyebrow": "RGPD",
     "metaTitle": "Política de Privacidade — Porto Clima",
-    "metaDescription": "Como o Porto Clima trata os seus dados pessoais: formulário de pedido, analytics Plausible, direitos RGPD e contacto.",
+    "metaDescription": "Como o Porto Clima trata os seus dados pessoais: formulário de pedido, assistente no Telegram, analytics Plausible, direitos RGPD e contacto.",
     "title": "Política de Privacidade",
-    "updated": "Última atualização: 10 de julho de 2026",
+    "updated": "Última atualização: 7 de dezembro de 2026",
     "intro": "O Porto Clima (climaporto.pt) respeita o Regulamento Geral de Proteção de Dados (RGPD). Esta política explica que dados recolhemos, porquê e quais os seus direitos.",
     "sections": [
       {
@@ -374,44 +398,71 @@
       {
         "id": "dados",
         "title": "2. Dados que recolhemos",
-        "paragraphs": ["Através do formulário de pedido de instalação podemos recolher:"],
+        "paragraphs": [
+          "Através do formulário de pedido ou do assistente no Telegram podemos recolher:"
+        ],
         "list": [
           "Nome",
           "Endereço de email",
           "Número de telemóvel",
           "Concelho ou localidade (até 100 km do Porto)",
           "Mensagem opcional",
-          "Idioma da página e parâmetros UTM (origem da campanha), quando existirem"
+          "Idioma da página e parâmetros UTM (origem da campanha), quando existirem",
+          "No Telegram: o seu nome e nome de utilizador do Telegram, as mensagens e fotos que enviar e a origem do contacto (por exemplo, o botão do site em que clicou)"
         ]
       },
       {
         "id": "finalidade",
         "title": "3. Finalidade e base legal",
         "paragraphs": [
-          "Tratamos os dados para responder ao seu pedido, indicar preço e modelo, marcar vistoria e instalação, e melhorar o nosso serviço.",
+          "Tratamos os dados para responder ao seu pedido, preparar orçamento, marcar o trabalho ou a instalação, e melhorar o nosso serviço.",
           "Base legal: o seu consentimento (art. 6.º, n.º 1, al. a) RGPD) ao enviar o formulário; e interesse legítimo em responder a pedidos comerciais (art. 6.º, n.º 1, al. f))."
         ]
       },
       {
         "id": "subcontratantes",
         "title": "4. Subcontratantes",
-        "paragraphs": ["Podemos usar prestadores que tratam dados em nosso nome:"],
+        "paragraphs": [
+          "Podemos usar prestadores que tratam dados em nosso nome:"
+        ],
         "list": [
           "Formspree — receção e encaminhamento do formulário para o nosso email",
           "Plausible Analytics — estatísticas de visitas sem cookies de marketing (configuração standard)",
           "GitHub Pages — alojamento do site estático",
-          "YouTube (embed nocookie) — vídeo do fabricante apenas se carregar o player"
+          "YouTube (embed nocookie) — vídeo do fabricante apenas se carregar o player",
+          "Telegram — canal de mensagens que escolheu para nos contactar",
+          "Cloudflare — alojamento do assistente do Telegram e armazenamento dos pedidos",
+          "Anthropic (Claude) — modelo de IA que gera as respostas do assistente e lê as mensagens e fotos da conversa; não usa os dados para treinar modelos",
+          "Telegram (grupo privado da equipa) — receção dos pedidos pela equipa"
         ],
         "links": [
-          { "label": "Formspree — Privacy", "url": "https://formspree.io/legal/privacy-policy/" },
-          { "label": "Plausible — Data policy", "url": "https://plausible.io/data-policy" }
+          {
+            "label": "Formspree — Privacy",
+            "url": "https://formspree.io/legal/privacy-policy/"
+          },
+          {
+            "label": "Plausible — Data policy",
+            "url": "https://plausible.io/data-policy"
+          },
+          {
+            "label": "Anthropic — Privacy",
+            "url": "https://www.anthropic.com/legal/privacy"
+          },
+          {
+            "label": "Cloudflare — Privacy",
+            "url": "https://www.cloudflare.com/privacypolicy/"
+          },
+          {
+            "label": "Telegram — Privacy",
+            "url": "https://telegram.org/privacy"
+          }
         ]
       },
       {
         "id": "conservacao",
         "title": "5. Prazo de conservação",
         "paragraphs": [
-          "Pedidos de instalação: até 24 meses após o último contacto, salvo obrigação legal de conservar mais tempo.",
+          "Pedidos (formulário ou Telegram): até 24 meses após o último contacto, salvo obrigação legal de conservar mais tempo. As fotos enviadas ao assistente ficam disponíveis para o modelo de IA no máximo 30 dias.",
           "Dados de analytics agregados: conforme política do Plausible (sem perfis individuais de marketing).",
           "Pode pedir eliminação antecipada — ver secção 6."
         ]
@@ -419,7 +470,9 @@
       {
         "id": "direitos",
         "title": "6. Os seus direitos",
-        "paragraphs": ["Nos termos do RGPD, pode solicitar:"],
+        "paragraphs": [
+          "Nos termos do RGPD, pode solicitar:"
+        ],
         "list": [
           "Acesso aos seus dados",
           "Retificação de dados incorretos",
@@ -429,7 +482,10 @@
           "Retirar o consentimento a qualquer momento (sem afetar tratamentos já realizados)"
         ],
         "links": [
-          { "label": "CNPD — Comissão Nacional de Proteção de Dados", "url": "https://www.cnpd.pt" }
+          {
+            "label": "CNPD — Comissão Nacional de Proteção de Dados",
+            "url": "https://www.cnpd.pt"
+          }
         ]
       },
       {
@@ -459,5 +515,173 @@
         ]
       }
     ]
+  },
+  "acMeta": {
+    "title": "Porto Clima — Ar condicionado móvel no Porto e região (100 km)",
+    "description": "Ar condicionado móvel chave-na-mão no Porto e num raio de 100 km: desde 794€, máquina −5% face à Cecotec e −15% na instalação. Frio, seco e calor, sem bloco na fachada."
+  },
+  "navHome": {
+    "tagline": "Faz-tudo · Ar condicionado",
+    "services": "Serviços",
+    "how": "Como funciona",
+    "ac": "Ar condicionado",
+    "faq": "FAQ",
+    "guides": "Guias",
+    "request": "Pedido",
+    "telegram": "Telegram"
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Faz-tudo · Porto e região até 100 km",
+      "title": "Pequenos trabalhos em casa, resolvidos sem complicação",
+      "subtitle": "Reparações, montagem de móveis, fixação na parede, canalização e eletricidade ligeiras, pintura. Escreva no Telegram e envie uma foto — a equipa responde com orçamento.",
+      "ctaTelegram": "Escrever no Telegram",
+      "ctaForm": "Deixar pedido no site",
+      "note": "Português, English, русский, українська… o assistente responde na sua língua. Orçamento sem compromisso.",
+      "chatTitle": "Porto Clima",
+      "chatSub": "assistente · responde em segundos",
+      "chat": [
+        {
+          "from": "me",
+          "text": "Olá! Preciso de montar um roupeiro IKEA PAX e pendurar uma TV de 55\" na sala."
+        },
+        {
+          "from": "bot",
+          "text": "Olá! Tratamos das duas coisas 👍 Consegue enviar uma foto da parede da TV? É tijolo ou pladur?"
+        },
+        {
+          "from": "me",
+          "text": "📷 Foto · É tijolo."
+        },
+        {
+          "from": "bot",
+          "text": "Perfeito. Em que zona fica e qual é o seu nome e telefone?"
+        },
+        {
+          "from": "me",
+          "text": "Ana, Bonfim, 912 345 678"
+        },
+        {
+          "from": "bot",
+          "text": "Pedido guardado ✅ A equipa envia o orçamento em até 1 dia útil. Obrigado, Ana!"
+        }
+      ]
+    },
+    "services": {
+      "eyebrow": "O que fazemos",
+      "title": "Um faz-tudo para a lista de pequenos trabalhos",
+      "subtitle": "Trazemos ferramentas e fixações. Se o trabalho precisar de licença que não temos, dizemos logo.",
+      "items": [
+        {
+          "icon": "🔧",
+          "title": "Pequenas reparações",
+          "text": "Portas, dobradiças, fechaduras, puxadores, gavetas, estores, silicone."
+        },
+        {
+          "icon": "🪑",
+          "title": "Montagem de móveis",
+          "text": "IKEA, Leroy Merlin, Conforama — roupeiros, camas, cómodas, cozinhas."
+        },
+        {
+          "icon": "📺",
+          "title": "Fixação na parede",
+          "text": "TV, prateleiras, espelhos, varões de cortinado, quadros — em tijolo, granito ou pladur."
+        },
+        {
+          "icon": "🚰",
+          "title": "Canalização ligeira",
+          "text": "Torneiras, chuveiros, sifões, autoclismos, pequenas fugas, ligar máquinas."
+        },
+        {
+          "icon": "💡",
+          "title": "Eletricidade ligeira",
+          "text": "Tomadas, interruptores, candeeiros e ventoinhas de teto. Sem obras no quadro."
+        },
+        {
+          "icon": "🎨",
+          "title": "Pintura e retoques",
+          "text": "Paredes e tetos, massas, buracos e fissuras, pequenas reparações de pladur."
+        },
+        {
+          "icon": "🔑",
+          "title": "Arrendamento e AL",
+          "text": "Lista de reparações antes do check-in ou depois do check-out, entrada e saída de inquilinos."
+        },
+        {
+          "icon": "❄️",
+          "title": "Ar condicionado móvel",
+          "text": "Instalação chave-na-mão, sem bloco na fachada — desde 794€.",
+          "link": true
+        }
+      ]
+    },
+    "how": {
+      "eyebrow": "Como funciona",
+      "title": "Do pedido ao trabalho feito em três passos",
+      "steps": [
+        {
+          "title": "Escreva no Telegram",
+          "text": "Descreva o trabalho e envie uma ou duas fotos. O assistente faz as perguntas certas e guarda o pedido."
+        },
+        {
+          "title": "Receba o orçamento",
+          "text": "A equipa vê os detalhes e responde com preço e data em até 1 dia útil."
+        },
+        {
+          "title": "Trabalho feito",
+          "text": "Vamos no dia combinado, com ferramentas e material base. Sem surpresas no preço."
+        }
+      ]
+    },
+    "ac": {
+      "eyebrow": "Segunda linha",
+      "title": "Ar condicionado móvel com instalação chave-na-mão",
+      "text": "Três Cecotec ForceClima — frio, desumidificação e calor. Kit de janela sem furos, nada pendurado na fachada. Preço fechado, IVA incluído.",
+      "price": "794€ / 931€ / 1 065€",
+      "cta": "Ver ar condicionado"
+    },
+    "telegram": {
+      "title": "O mais rápido: Telegram",
+      "text": "Escreva na sua língua, envie fotos — o pedido fica guardado em 2 minutos.",
+      "cta": "Abrir o bot"
+    },
+    "faq": {
+      "title": "Perguntas frequentes",
+      "items": [
+        {
+          "q": "Quanto custa?",
+          "a": "Depende do trabalho. Enviamos um orçamento depois de ver a descrição e as fotos — sem compromisso. Para ar condicionado móvel há preços fixos: 794€, 931€ ou 1 065€ chave-na-mão."
+        },
+        {
+          "q": "Que zona cobrem?",
+          "a": "Porto e qualquer concelho até 100 km: Gaia, Matosinhos, Maia, Gondomar, Valongo, Vila do Conde, Póvoa, Espinho, Braga, Guimarães, Aveiro, Viana do Castelo e outros."
+        },
+        {
+          "q": "Em que línguas posso escrever?",
+          "a": "Em qualquer uma. O assistente no Telegram responde em português, inglês, russo, ucraniano, espanhol, francês… e a equipa recebe o pedido já resumido."
+        },
+        {
+          "q": "Quanto tempo demoram a responder?",
+          "a": "O assistente responde de imediato e guarda o pedido. A equipa envia orçamento em até 1 dia útil."
+        },
+        {
+          "q": "O que não fazem?",
+          "a": "Gás, obras estruturais, quadros elétricos, trabalhos em altura na fachada e remodelações completas. Se tiver dúvidas, pergunte — dizemos com honestidade."
+        }
+      ]
+    },
+    "form": {
+      "title": "Prefere o formulário?",
+      "subtitle": "Deixe o pedido aqui — descreva o trabalho nas notas. Respondemos por email ou telefone em até 1 dia útil.",
+      "district": "Concelho / freguesia",
+      "message": "O que precisa de ser feito?",
+      "subject": "Porto Clima — pedido faz-tudo"
+    }
+  },
+  "footerHome": {
+    "tagline": "Faz-tudo e ar condicionado móvel · Porto e região 100 km",
+    "ac": "Ar condicionado móvel",
+    "services": "Serviços",
+    "telegram": "Telegram"
   }
 }

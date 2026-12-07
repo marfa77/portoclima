@@ -1,6 +1,8 @@
 ---
 import type { Locale } from "../lib/i18n";
-import { t, localePath } from "../lib/i18n";
+import { t, localePath, acPath } from "../lib/i18n";
+import { requestPath, telegramUrl } from "../lib/contact";
+import TelegramIcon from "./TelegramIcon.astro";
 
 interface Props {
   locale: Locale;
@@ -8,17 +10,17 @@ interface Props {
 
 const { locale } = Astro.props;
 const dict = t(locale);
-const prefix = locale === "en" ? "/en" : "";
+const nav = dict.navHome;
+const home = localePath(locale);
+const tg = telegramUrl(locale, "menu");
 
 const links = [
-  { href: `${prefix}/#precos`, label: dict.nav.pricing, primary: false },
-  { href: `${prefix}/#modelos`, label: dict.nav.models, primary: false },
-  { href: `${prefix}/#porque`, label: dict.nav.why, primary: false },
-  { href: `${prefix}/#install`, label: dict.nav.install, primary: false },
-  { href: `${prefix}/#compare`, label: dict.nav.compare, primary: false },
-  { href: `${prefix}/#faq`, label: dict.nav.faq, primary: false },
-  { href: locale === "pt" ? "/guias/" : "/en/guides/", label: dict.nav.guides, primary: false },
-  { href: `${prefix}/#waitlist`, label: dict.nav.waitlist, primary: true },
+  { href: `${home}#servicos`, label: nav.services, primary: false },
+  { href: `${home}#como`, label: nav.how, primary: false },
+  { href: acPath(locale), label: nav.ac, primary: false },
+  { href: `${home}#faq`, label: nav.faq, primary: false },
+  { href: locale === "pt" ? "/guias/" : "/en/guides/", label: nav.guides, primary: false },
+  { href: requestPath(locale), label: nav.request, primary: true },
 ];
 ---
 
@@ -55,7 +57,7 @@ const links = [
       <a href={localePath(locale)} class="flex flex-col gap-0.5">
         <img src="/logo.svg" alt="Porto Clima" width="168" height="32" class="h-8 w-auto" />
         <span class="text-[10px] font-semibold uppercase tracking-[0.14em] text-azulejo">
-          {dict.nav.tagline}
+          {nav.tagline}
         </span>
       </a>
       <button
@@ -90,19 +92,26 @@ const links = [
     </ul>
 
     <div class="border-t border-stone-200/80 px-4 py-4">
+      {tg && (
+        <a
+          href={tg}
+          class="tap-target mb-3 flex w-full items-center justify-center gap-2 rounded-full bg-[#229ED9] py-3.5 text-base font-semibold text-white"
+          data-mobile-nav-link
+          data-tg-cta="menu"
+        >
+          <TelegramIcon />
+          {dict.home.hero.ctaTelegram}
+        </a>
+      )}
       <a
-        href={`${prefix}/#precos`}
-        class="tap-target mb-3 flex w-full items-center justify-center rounded-full border border-azulejo/25 bg-white py-3.5 text-base font-semibold text-azulejo"
+        href={requestPath(locale)}
+        class:list={[
+          "tap-target flex w-full items-center justify-center rounded-full py-3.5 text-base font-semibold",
+          tg ? "border border-azulejo/25 bg-white text-azulejo" : "bg-terracotta text-white shadow-lg shadow-terracotta/20",
+        ]}
         data-mobile-nav-link
       >
-        {dict.sticky.priceCta}
-      </a>
-      <a
-        href={`${prefix}/#waitlist`}
-        class="tap-target flex w-full items-center justify-center rounded-full bg-terracotta py-3.5 text-base font-semibold text-white shadow-lg shadow-terracotta/20"
-        data-mobile-nav-link
-      >
-        {dict.sticky.cta}
+        {dict.home.hero.ctaForm}
       </a>
     </div>
   </nav>

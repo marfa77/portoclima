@@ -126,7 +126,7 @@ Compare formatos no [guia móvel vs split](/guias/ar-condicionado-movel-vs-split
 | Sala / T1 | 931€ | 12 000 |
 | Sala ampla / sótão | 1 065€ | 14 000 |
 
-IVA incluído, AMP — preços fixos confirmados na vistoria. [Ver tabela](/#precos).
+IVA incluído, AMP — preços fixos confirmados na vistoria. [Ver tabela](/ar-condicionado/#precos).
 
 ## Checklist antes da primeira onda de calor
 
@@ -164,8 +164,8 @@ Se o problema principal é ruído (não calor), considere vidro duplo — mas is
 
 Se as noites já estão abafadas:
 
-1. Consulte [preços chave-na-mão](/#precos).
-2. Envie [pedido](/#waitlist) com freguesia, andar e m².
+1. Consulte [preços chave-na-mão](/ar-condicionado/#precos).
+2. Envie [pedido](/ar-condicionado/#waitlist) com freguesia, andar e m².
 3. Respondemos em até 24 horas úteis com preços fixos da temporada 2026.
 
 Instalação no mesmo dia após vistoria — stock confirmado antes do sinal.

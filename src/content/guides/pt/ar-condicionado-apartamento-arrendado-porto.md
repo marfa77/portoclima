@@ -143,7 +143,7 @@ Pacotes Porto Clima **chave-na-mão desde 794€** (IVA incluído) — aparelho,
 | Sala / T1 | 931€ | 12 000 BTU + kit + teste |
 | Sala ampla | 1 065€ | 14 000 BTU + kit + teste |
 
-Preços **2026** para instalação padrão na AMP — confirmamos na vistoria. Ver [tabela completa](/#precos).
+Preços **2026** para instalação padrão na AMP — confirmamos na vistoria. Ver [tabela completa](/ar-condicionado/#precos).
 
 ## Verão no arrendamento
 
@@ -170,7 +170,7 @@ Se o vizinho do andar de baixo reclama de gotejamento, a mangueira de condensaç
 ## Próximo passo
 
 1. Envie email ao senhorio (modelo acima).
-2. Faça [pedido de vistoria](/#waitlist) com morada na AMP e tipo de janela.
+2. Faça [pedido de vistoria](/ar-condicionado/#waitlist) com morada na AMP e tipo de janela.
 3. Indique se já tem resposta do senhorio — ajuda-nos a planear a instalação.
 
 50% sinal na marcação, 50% após teste. Sem pagamento online no primeiro contacto.
