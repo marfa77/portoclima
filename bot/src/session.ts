@@ -16,6 +16,8 @@ import { fixedText, LANGUAGE_ASK, languageKeyboard, parseLanguageChoice, type Ch
 
 /** Wait this long after the last message before answering, so albums and bursts become one turn. */
 const DEBOUNCE_MS = 2500;
+/** Customer-visible replies. After this the bot stops and hands the chat to the team. */
+const MAX_AGENT_TURNS = 8;
 /** After this much silence a new message starts a fresh conversation (the old lead stays stored). */
 const CONVERSATION_TTL_MS = 14 * 24 * 3600 * 1000;
 /** Simple compaction thresholds for the stored history. */
@@ -45,6 +47,8 @@ interface Conversation {
   chosenLanguage: ChosenLanguage | "";
   /** What they sent before picking a language — handed to the agent afterwards. */
   pendingBeforeLanguage: TgMessage[];
+  /** How many times the agent has replied in this conversation. */
+  agentTurns: number;
   closed: boolean;
   /** A reply keyboard (phone button) is currently shown to the customer */
   keyboardShown: boolean;
@@ -61,9 +65,16 @@ function freshConversation(): Conversation {
     lead: null,
     chosenLanguage: "",
     pendingBeforeLanguage: [],
+    agentTurns: 0,
     closed: false,
     keyboardShown: false,
   };
+}
+
+function isLeadDetail(message: TgMessage): boolean {
+  if (message.contact || message.photo?.length || message.location) return true;
+  if (message.document?.mime_type?.startsWith("image/")) return true;
+  return Boolean(normalizePhone(message.text ?? ""));
 }
 
 function isBareStart(message: TgMessage): boolean {
@@ -190,6 +201,7 @@ export class ChatManager {
     if (Date.now() - conv.lastActivity > CONVERSATION_TTL_MS) conv = freshConversation();
     conv.chosenLanguage ??= "";
     conv.pendingBeforeLanguage ??= [];
+    conv.agentTurns ??= 0;
 
     profile = {
       userId: from?.id ?? chatId,
@@ -220,10 +232,35 @@ export class ChatManager {
       }
     }
 
+    const lang = conv.chosenLanguage || profile.languageCode;
+    if (conv.closed && !messages.some(isLeadDetail)) {
+      await this.replyFixed(chatId, conv, "handoffAgain", lang);
+      conv.lastActivity = Date.now();
+      save();
+      return;
+    }
+    if (conv.agentTurns >= MAX_AGENT_TURNS) {
+      await this.replyFixed(chatId, conv, "handoff", lang);
+      conv.closed = true;
+      conv.lastActivity = Date.now();
+      save();
+      return;
+    }
+
     void this.tg.sendChatAction(chatId);
 
+    const updatingClosedRequest = conv.closed;
+    if (conv.closed) conv.closed = false;
+
     const client = this.client;
-    const content = await this.buildUserContent(client, messages, conv, profile, startPayload !== null);
+    const content = await this.buildUserContent(
+      client,
+      messages,
+      conv,
+      profile,
+      startPayload !== null,
+      updatingClosedRequest,
+    );
 
     // Simple compaction: when the history gets big, restart it from a summary of what we know.
     const historyBytes = JSON.stringify(conv.history).length;
@@ -238,9 +275,6 @@ export class ChatManager {
       conv.history = [];
     }
 
-    if (conv.closed) {
-      conv.closed = false; // customer came back: help again
-    }
     conv.history.push({ role: "user", content });
     conv.lastActivity = Date.now();
     save();
@@ -265,6 +299,7 @@ export class ChatManager {
       }
     };
 
+    conv.agentTurns += 1;
     const result = await runAgent({
       client,
       model: this.config.model,
@@ -310,6 +345,7 @@ export class ChatManager {
     conv: Conversation,
     profile: Profile,
     isStart: boolean,
+    updatingClosedRequest = false,
   ): Promise<Anthropic.Beta.BetaContentBlockParam[]> {
     const teamLanguage = this.config.teamLanguage;
     const contextBits = [
@@ -325,7 +361,14 @@ export class ChatManager {
       );
     }
     if (conv.chosenLanguage) contextBits.push(`chosen language: ${conv.chosenLanguage}`);
-    if (conv.closed) contextBits.push("the previous intake was closed; the customer wrote again");
+    contextBits.push(
+      `agent replies so far: ${conv.agentTurns}. At most two short tips in the whole chat, then the team takes over. From reply 5, finish: save what you can and close. Do not open a new topic.`,
+    );
+    if (updatingClosedRequest) {
+      contextBits.push(
+        "the intake is already closed. Only save a new phone, photo, place or time. Do not answer questions. Then call close_conversation.",
+      );
+    }
     if (conv.lead) contextBits.push(`saved request id: ${conv.lead.id}`);
 
     const blocks: Anthropic.Beta.BetaContentBlockParam[] = [
@@ -400,6 +443,17 @@ export class ChatManager {
       }
     }
     return blocks;
+  }
+
+  private async replyFixed(
+    chatId: number,
+    conv: Conversation,
+    key: "handoff" | "handoffAgain",
+    lang?: string,
+  ): Promise<void> {
+    const extra = conv.keyboardShown ? { reply_markup: { remove_keyboard: true } } : {};
+    conv.keyboardShown = false;
+    await this.tg.sendMessage(chatId, fixedText(key, lang), extra);
   }
 
   private async saveLead(

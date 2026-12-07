@@ -151,5 +151,48 @@ test("intake flow: photo → phone button → contact → lead saved, team notif
   const r2 = JSON.stringify(requests[1].messages);
   const r3 = JSON.stringify((requests[2].messages as unknown[]).slice(0, (requests[1].messages as unknown[]).length));
   assert.equal(r3, r2);
+
+  const calls = requests.length;
+  chats.enqueue(msg(6, { text: "e que mais posso ver no Porto?" }), 1006);
+  await wait(2800);
+  await chats.drain();
+  assert.equal(requests.length, calls, "a closed chat does not call the model for more questions");
+  const again = sent.filter((s) => s.chatId === 42).at(-1)!;
+  assert.match(again.text, /não continuo/);
+
+  chats.enqueue(msg(7, { text: "+351911000111" }), 1007);
+  await wait(2800);
+  await chats.drain();
+  assert.equal(requests.length, calls + 1, "a phone after close can still update the request");
+  store.close();
+});
+
+test("stops answering after a handful of replies, even if the chat was never closed", async () => {
+  const store = new Store(":memory:");
+  const { tg, sent } = fakeTelegram();
+  const reply = [{ type: "text", text: "Diga o que precisa em casa.", citations: null }] as Anthropic.Beta.BetaMessage["content"];
+  const { client, requests } = fakeClaude(Array.from({ length: 8 }, () => reply));
+  const chats = new ChatManager(config, store, tg, client);
+
+  chats.enqueue(msg(1, { text: "quero um conselho" }), 2001);
+  await wait(2800);
+  await chats.drain();
+  chats.enqueue(msg(2, { text: "English" }), 2002);
+  await wait(2800);
+  await chats.drain();
+
+  for (let n = 0; n < 7; n++) {
+    chats.enqueue(msg(10 + n, { text: `and another question ${n}` }), 2010 + n);
+    await wait(2800);
+    await chats.drain();
+  }
+  assert.equal(requests.length, 8);
+
+  chats.enqueue(msg(30, { text: "tell me more about the weather" }), 2030);
+  await wait(2800);
+  await chats.drain();
+  assert.equal(requests.length, 8, "the ninth reply is a fixed handoff, not the model");
+  const last = sent.filter((s) => s.chatId === 42).at(-1)!;
+  assert.match(last.text, /stop here/);
   store.close();
 });

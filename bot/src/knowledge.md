@@ -1,6 +1,6 @@
 # Porto Clima — knowledge base for the intake agent
 
-Keep this file in sync with the website (climaporto.pt). The agent answers only from it.
+Keep this file in sync with the website (climaporto.pt). The agent may use it for at most two short tips, then the team takes over. It does not keep advising.
 
 ## Who we are
 
