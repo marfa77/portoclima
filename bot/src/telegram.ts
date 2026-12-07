@@ -48,11 +48,12 @@ export class Telegram {
     this.token = token;
   }
 
-  async call<T = unknown>(method: string, body: Record<string, unknown>): Promise<T> {
+  async call<T = unknown>(method: string, body: Record<string, unknown>, signal?: AbortSignal): Promise<T> {
     const res = await fetch(`https://api.telegram.org/bot${this.token}/${method}`, {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify(body),
+      signal,
     });
     const json = (await res.json()) as { ok: boolean; result?: T; description?: string };
     if (!json.ok) throw new Error(`Telegram ${method} failed: ${json.description ?? res.status}`);

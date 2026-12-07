@@ -1,8 +1,16 @@
-import { DurableObject } from "cloudflare:workers";
 import Anthropic, { toFile } from "@anthropic-ai/sdk";
-import { DEFAULT_MODEL, type Env } from "./env.ts";
+import type { Config } from "./config.ts";
+import type { Store } from "./db.ts";
 import { runAgent, type Msg, type ToolCall, type ToolOutcome } from "./agent.ts";
-import { emptyLead, normalizePhone, storeLead, SERVICE_CATEGORIES, type Lead, type ServiceCategory } from "./leads.ts";
+import {
+  emptyLead,
+  normalizePhone,
+  storeLead,
+  SERVICE_CATEGORIES,
+  type Lead,
+  type LeadContext,
+  type ServiceCategory,
+} from "./leads.ts";
 import { Telegram, displayName, largestPhoto, splitForTelegram, type TgMessage } from "./telegram.ts";
 import { fixedText } from "./i18n.ts";
 
@@ -64,41 +72,84 @@ function lisbonTime(date = new Date()): string {
   }).format(date);
 }
 
-/** One Durable Object per Telegram chat: serialises messages and keeps the conversation. */
-export class ChatSession extends DurableObject<Env> {
+interface ChatState {
+  profile?: Profile;
+  conv?: Conversation;
+}
+
+/**
+ * Serialises work per chat: messages are queued in SQLite, answered after a short pause
+ * (albums and bursts become one turn), and never two turns of the same chat at once.
+ */
+export class ChatManager {
   private tg: Telegram;
+  private client: Anthropic;
+  private timers = new Map<number, NodeJS.Timeout>();
+  private running = new Map<number, Promise<void>>();
+  private ctx: LeadContext;
+  private config: Config;
+  private store: Store;
 
-  constructor(ctx: DurableObjectState, env: Env) {
-    super(ctx, env);
-    this.tg = new Telegram(env.TELEGRAM_BOT_TOKEN);
+  constructor(config: Config, store: Store, tg: Telegram, client?: Anthropic) {
+    this.config = config;
+    this.store = store;
+    this.tg = tg;
+    this.client = client ?? new Anthropic({ apiKey: config.anthropicApiKey || undefined });
+    this.ctx = { config, store, tg };
   }
 
-  /** Called by the Worker for every private-chat message. Returns immediately. */
-  async enqueue(message: TgMessage, updateId: number): Promise<void> {
-    const seen = (await this.ctx.storage.get<number[]>("seen")) ?? [];
-    if (seen.includes(updateId)) return; // Telegram redelivery
-    await this.ctx.storage.put("seen", [...seen.slice(-49), updateId]);
-
-    const pending = (await this.ctx.storage.get<TgMessage[]>("pending")) ?? [];
-    pending.push(message);
-    await this.ctx.storage.put("pending", pending);
-    await this.ctx.storage.setAlarm(Date.now() + DEBOUNCE_MS);
+  /** Queue a private-chat message. Returns immediately. */
+  enqueue(message: TgMessage, updateId: number): void {
+    if (!this.store.addPending(updateId, message)) return; // redelivery
+    this.schedule(message.chat.id);
   }
 
-  async alarm(): Promise<void> {
-    const pending = (await this.ctx.storage.get<TgMessage[]>("pending")) ?? [];
+  /** After a restart: answer whatever was queued but not yet handled. */
+  resumePending(): void {
+    for (const chatId of this.store.pendingChatIds()) this.schedule(chatId);
+  }
+
+  /** Resolves when every running turn has finished (for graceful shutdown). */
+  async drain(): Promise<void> {
+    for (const t of this.timers.values()) clearTimeout(t);
+    this.timers.clear();
+    await Promise.allSettled([...this.running.values()]);
+  }
+
+  private schedule(chatId: number): void {
+    clearTimeout(this.timers.get(chatId));
+    this.timers.set(
+      chatId,
+      setTimeout(() => {
+        this.timers.delete(chatId);
+        const previous = this.running.get(chatId) ?? Promise.resolve();
+        const next = previous.then(() => this.process(chatId));
+        this.running.set(chatId, next);
+        void next.finally(() => {
+          if (this.running.get(chatId) === next) this.running.delete(chatId);
+        });
+      }, DEBOUNCE_MS),
+    );
+  }
+
+  private async process(chatId: number): Promise<void> {
+    const pending = this.store.takePending(chatId);
     if (!pending.length) return;
-    await this.ctx.storage.delete("pending");
     try {
       await this.handleTurn(pending);
     } catch (err) {
-      // Never rethrow: a retried alarm would find the queue already drained.
-      console.error("turn failed", err);
+      console.error("turn failed", chatId, err);
       const first = pending[0];
-      await this.tg
-        .sendMessage(first.chat.id, fixedText("error", first.from?.language_code))
-        .catch(() => undefined);
+      await this.tg.sendMessage(chatId, fixedText("error", first.from?.language_code)).catch(() => undefined);
     }
+  }
+
+  private loadState(chatId: number): ChatState {
+    return this.store.getChat<ChatState>(chatId) ?? {};
+  }
+
+  private saveState(chatId: number, state: ChatState): void {
+    this.store.putChat(chatId, state);
   }
 
   private async handleTurn(messages: TgMessage[]): Promise<void> {
@@ -106,8 +157,10 @@ export class ChatSession extends DurableObject<Env> {
     const chatId = first.chat.id;
     const from = first.from;
 
-    let profile = await this.ctx.storage.get<Profile>("profile");
-    let conv = (await this.ctx.storage.get<Conversation>("conv")) ?? freshConversation();
+    const state = this.loadState(chatId);
+    let profile = state.profile;
+    let conv = state.conv ?? freshConversation();
+    const save = () => this.saveState(chatId, { profile, conv });
 
     // Commands: /start [payload] and /new
     let startPayload: string | null = null;
@@ -129,11 +182,10 @@ export class ChatSession extends DurableObject<Env> {
       languageCode: from?.language_code,
       source: startPayload || profile?.source || "direct",
     };
-    await this.ctx.storage.put("profile", profile);
 
     void this.tg.sendChatAction(chatId);
 
-    const client = new Anthropic({ apiKey: this.env.ANTHROPIC_API_KEY });
+    const client = this.client;
     const content = await this.buildUserContent(client, messages, conv, profile, startPayload !== null);
 
     // Simple compaction: when the history gets big, restart it from a summary of what we know.
@@ -154,13 +206,13 @@ export class ChatSession extends DurableObject<Env> {
     }
     conv.history.push({ role: "user", content });
     conv.lastActivity = Date.now();
-    await this.ctx.storage.put("conv", conv);
+    save();
 
     let showPhoneButton = false;
     const onTool = async (call: ToolCall): Promise<ToolOutcome> => {
       switch (call.name) {
         case "save_lead":
-          return this.saveLead(call.input, conv, profile!);
+          return this.saveLead(call.input, conv, profile!, save);
         case "show_phone_button":
           showPhoneButton = true;
           return { content: "ok — the button will be attached to your next message" };
@@ -168,7 +220,7 @@ export class ChatSession extends DurableObject<Env> {
           conv.closed = true;
           if (conv.lead) {
             conv.lead.status = "closed";
-            await storeLead(this.env, conv.lead, "closed", { notify: false });
+            await storeLead(this.ctx, conv.lead, "closed", { notify: false });
           }
           return { content: "ok — conversation closed" };
         default:
@@ -178,7 +230,7 @@ export class ChatSession extends DurableObject<Env> {
 
     const result = await runAgent({
       client,
-      model: this.env.MODEL || DEFAULT_MODEL,
+      model: this.config.model,
       history: conv.history,
       onTool,
     });
@@ -211,7 +263,7 @@ export class ChatSession extends DurableObject<Env> {
       }
     }
 
-    await this.ctx.storage.put("conv", conv);
+    save();
   }
 
   private async buildUserContent(
@@ -221,7 +273,7 @@ export class ChatSession extends DurableObject<Env> {
     profile: Profile,
     isStart: boolean,
   ): Promise<Anthropic.Beta.BetaContentBlockParam[]> {
-    const teamLanguage = this.env.TEAM_LANGUAGE ?? "ru";
+    const teamLanguage = this.config.teamLanguage;
     const contextBits = [
       `time in Lisbon: ${lisbonTime()}`,
       `team language for save_lead descriptions: ${teamLanguage}`,
@@ -299,7 +351,12 @@ export class ChatSession extends DurableObject<Env> {
     return blocks;
   }
 
-  private async saveLead(input: Record<string, unknown>, conv: Conversation, profile: Profile): Promise<ToolOutcome> {
+  private async saveLead(
+    input: Record<string, unknown>,
+    conv: Conversation,
+    profile: Profile,
+    save: () => void,
+  ): Promise<ToolOutcome> {
     const str = (k: string) => (typeof input[k] === "string" ? (input[k] as string).trim() : "");
 
     const description = str("description");
@@ -342,14 +399,14 @@ export class ChatSession extends DurableObject<Env> {
 
     const event = lead.teamMessageId ? "updated" : "new";
     lead.status = event;
-    await storeLead(this.env, lead, event);
+    await storeLead(this.ctx, lead, event);
     conv.lead = lead;
 
     // Post photos the team has not seen yet, threaded under the lead card.
-    if (this.env.TEAM_CHAT_ID && conv.photos.length > conv.photosSentToTeam) {
+    if (this.config.teamChatId && conv.photos.length > conv.photosSentToTeam) {
       try {
         await this.tg.sendPhotos(
-          this.env.TEAM_CHAT_ID,
+          this.config.teamChatId,
           conv.photos.slice(conv.photosSentToTeam),
           lead.id,
           lead.teamMessageId,
@@ -359,7 +416,7 @@ export class ChatSession extends DurableObject<Env> {
         console.error("team photos failed", err);
       }
     }
-    await this.ctx.storage.put("conv", conv);
+    save();
 
     const missing = [!lead.phone && "phone", !lead.location && "location", !lead.name && "name"].filter(Boolean);
     return {

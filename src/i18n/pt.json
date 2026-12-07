@@ -565,7 +565,8 @@
           "from": "bot",
           "text": "Pedido guardado ✅ A equipa envia o orçamento em até 1 dia útil. Obrigado, Ana!"
         }
-      ]
+      ],
+      "brandLine": "Porto Clima — o bom clima da sua casa: arranjamos o que está estragado e, se for preciso, instalamos o ar condicionado."
     },
     "services": {
       "eyebrow": "O que fazemos",
@@ -679,7 +680,7 @@
     }
   },
   "footerHome": {
-    "tagline": "Faz-tudo e ar condicionado móvel · Porto e região 100 km",
+    "tagline": "O bom clima da sua casa · faz-tudo e ar condicionado · Porto e região 100 km",
     "ac": "Ar condicionado móvel",
     "services": "Serviços",
     "telegram": "Telegram"

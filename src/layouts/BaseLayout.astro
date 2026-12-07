@@ -18,6 +18,8 @@ interface Props {
   alternateEn?: string;
   /** When false, skip LocalBusiness JSON-LD (use on index/list pages with their own schema) */
   includeJsonLd?: boolean;
+  /** Social preview image (default: handyman home card for the locale) */
+  ogImage?: string;
   /** Which business graph to emit: handyman home or the AC landing */
   jsonLd?: "home" | "ac";
   /** Preload homepage hero — only for landing pages */
@@ -40,6 +42,7 @@ const {
   alternateEn = "/en/",
   includeJsonLd = true,
   jsonLd = "home",
+  ogImage = locale === "pt" ? "/images/og-home-pt.webp" : "/images/og-home-en.webp",
   preloadHero = true,
   includeLlmCapsule = true,
   aiCategory = "porto-clima-service",
@@ -85,10 +88,10 @@ const llmDifferentiators =
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDesc} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL("/images/og.webp", Astro.site)} />
+    <meta property="og:image" content={new URL(ogImage, Astro.site)} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta name="twitter:image" content={new URL("/images/og.webp", Astro.site)} />
+    <meta name="twitter:image" content={new URL(ogImage, Astro.site)} />
     <meta property="og:locale" content={locale === "pt" ? "pt_PT" : "en_GB"} />
     <meta name="twitter:card" content="summary_large_image" />
 

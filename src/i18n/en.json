@@ -565,7 +565,8 @@
           "from": "bot",
           "text": "Request saved ✅ The team will send a quote within 1 business day. Thanks, Tom!"
         }
-      ]
+      ],
+      "brandLine": "Porto Clima — a better climate at home: we fix what's broken and, when you need it, install the air conditioning."
     },
     "services": {
       "eyebrow": "What we do",
@@ -679,7 +680,7 @@
     }
   },
   "footerHome": {
-    "tagline": "Handyman & portable AC · Porto & 100 km region",
+    "tagline": "A better climate at home · handyman & air conditioning · Porto & 100 km region",
     "ac": "Portable air conditioning",
     "services": "Services",
     "telegram": "Telegram"

@@ -2,7 +2,7 @@
 
 Main line: handyman services in Porto and the region (home page `/`, `/en/`).
 Second line: turnkey portable AC installs (`/ar-condicionado/`, `/en/air-conditioning/`).
-Main contact channel: the Telegram intake bot in [`bot/`](bot/README.md) (Cloudflare Worker + Claude); the Formspree form stays as a fallback.
+Main contact channel: the Telegram intake bot in [`bot/`](bot/README.md) (Node on the VPS + Claude, long polling); the Formspree form stays as a fallback.
 
 Static Astro → GitHub Pages → climaporto.pt.
 

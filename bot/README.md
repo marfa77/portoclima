@@ -1,103 +1,121 @@
 # Porto Clima — Telegram-бот приёма заявок
 
-AI-ассистент в Telegram на Claude: быстро принимает заявку на «мастера на час» или кондиционер, отвечает на языке клиента, уточняет то, что нужно для расчёта, собирает **имя, телефон, описание, район, удобное время и фото**, сохраняет заявку и вежливо закрывает диалог.
+AI-ассистент в Telegram на Claude. Быстро принимает заявку на «мастера на час» или кондиционер, отвечает на языке клиента и уточняет то, что нужно для расчёта. Собирает **имя, телефон, описание, район, удобное время и фото**, сохраняет заявку и вежливо закрывает диалог.
 
-Задача сейчас — проверить спрос, поэтому живого оператора в чате нет: команда получает карточку заявки в свою Telegram-группу и дальше общается с клиентом сама.
+Живого оператора в чате нет, пока проверяем спрос. Команда получает карточку заявки с фото в свою Telegram-группу и дальше общается с клиентом сама.
 
-## Как это устроено
+## Как устроено
 
 ```
-Клиент ─► Telegram ─► Cloudflare Worker (/telegram)
-                          │
-                          ▼
-                 Durable Object на каждый чат
-                 (история, фото, очередь сообщений)
-                          │
-              Claude API (claude-opus-5-5, effort low)
-              инструменты: save_lead · show_phone_button · close_conversation
-                          │
-          ┌───────────────┼──────────────────┐
-          ▼               ▼                  ▼
-  карточка в группе   KV LEADS (все    LEADS_WEBHOOK_URL
-  команды + фото      заявки, CSV)     (по желанию: Google Sheets и т.п.)
+Клиент ─► Telegram ◄── long polling ── node src/main.ts  (VPS, systemd)
+                                          │
+                              очередь на каждый чат + SQLite (data/bot.sqlite)
+                                          │
+                         Claude API (claude-opus-5-5, effort low)
+                 инструменты: save_lead · show_phone_button · close_conversation
+                                          │
+                     ┌────────────────────┼─────────────────────┐
+                     ▼                    ▼                     ▼
+           карточка + фото в       таблица leads         LEADS_WEBHOOK_URL
+           группу команды          (npm run leads → CSV)  (по желанию)
 ```
 
-- Сообщения, пришедшие подряд (например, альбом фото), бот склеивает в один ход: ждёт 2,5 с тишины.
-- Фото загружаются в Claude Files API, поэтому ассистент их видит и задаёт точные вопросы; в группу команды уходят оригиналы.
-- История диалога только дописывается, чтобы работали preserved thinking и кэш промпта. После 14 дней тишины начинается новый диалог; старая заявка остаётся в хранилище.
+- Long polling: бот сам забирает сообщения у Telegram, поэтому домен, HTTPS и открытые порты не нужны.
+- Сообщения, пришедшие подряд (альбом фото, несколько строк), бот ждёт 2,5 с и обрабатывает одним ходом. Два ответа одному чату одновременно не уходят.
+- Очередь хранится в SQLite. Сообщения, которые не успели обработаться до перезапуска, бот догоняет после старта.
+- Фото загружаются в Claude Files API, поэтому ассистент их видит и задаёт точные вопросы. В группу команды уходят оригиналы.
+- История диалога только дописывается, чтобы работали preserved thinking и кэш промпта. После 14 дней тишины начинается новый диалог; старая заявка остаётся в базе.
 - Источник клиента берётся из `/start` payload: кнопки сайта шлют `site_pt_hero`, `site_en_form` и т.п. Он попадает в заявку, и по нему видно, какая кнопка приводит людей.
 - Тексты ассистента: `src/agent.ts` (промпт и инструменты) и `src/knowledge.md` (база знаний: услуги, зона, цены AC). Если меняется сайт, правим и `knowledge.md`.
 
-## Запуск (один раз, примерно 15 минут)
+## Установка на VPS (один раз)
 
-Нужны: аккаунт Cloudflare (хватит бесплатного плана), ключ Anthropic API, токен бота от @BotFather.
+Нужны Node.js **22.13 или новее** и ключ Anthropic API. Токен бота уже есть.
 
-```bash
-cd bot
-npm install
-npx wrangler login
-```
-
-1. Хранилище заявок:
+1. Node.js (если ещё нет или версия старше 22.13):
 
    ```bash
-   npx wrangler kv namespace create LEADS
+   curl -fsSL https://deb.nodesource.com/setup_22.x | sudo bash - && sudo apt-get install -y nodejs
    ```
 
-   Вставь полученный `id` в `wrangler.toml` вместо `REPLACE_WITH_KV_NAMESPACE_ID`.
-
-2. Секреты (каждая команда спросит значение):
+2. Код и зависимости:
 
    ```bash
-   npx wrangler secret put TELEGRAM_BOT_TOKEN
+   sudo git clone https://github.com/marfa77/portoclima.git /opt/portoclima
    ```
 
    ```bash
-   npx wrangler secret put ANTHROPIC_API_KEY
+   cd /opt/portoclima/bot && sudo npm ci --omit=dev
+   ```
+
+3. Пользователь сервиса и настройки:
+
+   ```bash
+   sudo useradd --system --home /opt/portoclima portoclima
    ```
 
    ```bash
-   npx wrangler secret put TELEGRAM_WEBHOOK_SECRET
+   sudo cp .env.example .env && sudo nano .env
+   ```
+
+   Заполни `TELEGRAM_BOT_TOKEN` и `ANTHROPIC_API_KEY`, остальное можно оставить по умолчанию.
+
+   ```bash
+   sudo mkdir -p data && sudo chown -R portoclima: /opt/portoclima/bot/data /opt/portoclima/bot/.env && sudo chmod 600 .env
+   ```
+
+4. Описание и команды бота (PT, EN, RU):
+
+   ```bash
+   sudo -u portoclima npm run setup
+   ```
+
+5. Запуск как сервис:
+
+   ```bash
+   sudo cp deploy/portoclima-bot.service /etc/systemd/system/ && sudo systemctl daemon-reload && sudo systemctl enable --now portoclima-bot
    ```
 
    ```bash
-   npx wrangler secret put ADMIN_TOKEN
+   sudo journalctl -u portoclima-bot -f
    ```
 
-   Для `TELEGRAM_WEBHOOK_SECRET` и `ADMIN_TOKEN` подойдёт любая длинная случайная строка, например из `openssl rand -hex 32`.
-   По желанию: `LEADS_WEBHOOK_URL`, если каждую заявку нужно дублировать JSON-запросом в Google Sheets, Make или Zapier.
+   В логе появится `@<бот> is running`. Напиши боту — он ответит.
 
-3. Деплой:
+6. Группа команды: создай Telegram-группу, добавь туда бота и отправь в группе `/chatid`. Бот ответит `TEAM_CHAT_ID=-100…`. Впиши это значение в `.env` и перезапусти сервис:
 
    ```bash
-   npx wrangler deploy
+   sudo systemctl restart portoclima-bot
    ```
 
-   Wrangler выдаст адрес вида `https://portoclima-bot.<account>.workers.dev`.
-
-4. Подключить вебхук и описание бота (PT, EN, RU):
-
-   ```bash
-   TELEGRAM_BOT_TOKEN=... TELEGRAM_WEBHOOK_SECRET=... WORKER_URL=https://portoclima-bot.<account>.workers.dev npm run set-webhook
-   ```
-
-5. Группа команды: создай Telegram-группу, добавь туда бота и отправь в группе `/chatid`. Бот ответит `TEAM_CHAT_ID = -100…`. Впиши это значение в `wrangler.toml` (`TEAM_CHAT_ID`) и повтори `npx wrangler deploy`.
-
-6. Сайт: в `../src/data/site.ts` впиши `telegramBot: "<username бота без @>"`. После деплоя сайта появятся все кнопки Telegram.
+7. Сайт: в `src/data/site.ts` впиши `telegramBot: "<username без @>"`. После деплоя сайта появятся все кнопки Telegram.
 
 ## Заявки
 
 - Каждая новая заявка приходит карточкой в группу команды; фото идут ответом на карточку, уточнения — тоже ответами.
-- Выгрузка всех заявок в CSV (открывается в Excel или Google Sheets):
+- Выгрузка в CSV (открывается в Excel или Google Sheets):
 
   ```bash
-  curl -H "Authorization: Bearer $ADMIN_TOKEN" "https://portoclima-bot.<account>.workers.dev/leads?format=csv" -o leads.csv
+  cd /opt/portoclima/bot && sudo -u portoclima npm run --silent leads > ~/leads.csv
   ```
 
-- Без `?format=csv` отдаётся JSON.
-- Клики по Telegram-кнопкам сайта считаются в Plausible событием `Telegram Click` (свойство `placement`). Сравнив клики с заявками, получаем конверсию для проверки спроса.
+  Для JSON добавь `-- --json`.
+- Клики по Telegram-кнопкам сайта считаются в Plausible событием `Telegram Click` (свойство `placement`). Сравнив клики с заявками, получаем конверсию.
+- Бэкап: достаточно копировать файл `data/bot.sqlite`.
+
+## Обновление
+
+```bash
+cd /opt/portoclima && sudo git pull && cd bot && sudo npm ci --omit=dev && sudo systemctl restart portoclima-bot
+```
+
+При остановке бот дожидается ответов, которые уже в работе (до 60 с).
 
 ## Разработка
+
+```bash
+npm install
+```
 
 ```bash
 npm run typecheck
@@ -108,12 +126,12 @@ npm test
 ```
 
 ```bash
-npx wrangler dev
+npm start
 ```
 
-Для `wrangler dev` положи секреты в `.dev.vars` (файл в `.gitignore`). Чтобы Telegram достучался до локального воркера, нужен публичный туннель, например `cloudflared tunnel`.
+`npm start` запускает бота локально с `.env` из этой папки. Long polling и вебхук взаимоисключающие, поэтому не запускай бота одновременно на VPS и у себя.
 
 ## Стоимость
 
-- Cloudflare: Workers, Durable Objects (SQLite) и KV укладываются в бесплатный план при таких объёмах.
-- Claude: модель `claude-opus-5-5` с `effort: low`; system prompt кэшируется. Обычный диалог приёма заявки стоит порядка центов. Модель меняется переменной `MODEL` в `wrangler.toml`.
+- VPS — уже есть, бот потребляет десятки мегабайт памяти.
+- Claude: модель `claude-opus-5-5` с `effort: low`; system prompt кэшируется. Обычный диалог приёма заявки стоит порядка центов. Модель меняется переменной `MODEL` в `.env`.

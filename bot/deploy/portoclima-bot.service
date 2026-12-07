@@ -1,0 +1,22 @@
+# /etc/systemd/system/portoclima-bot.service
+[Unit]
+Description=Porto Clima Telegram intake bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=portoclima
+WorkingDirectory=/opt/portoclima/bot
+ExecStart=/usr/bin/node --env-file=.env --experimental-strip-types --disable-warning=ExperimentalWarning src/main.ts
+Restart=always
+RestartSec=5
+# Give in-flight replies time to finish on stop/restart
+TimeoutStopSec=60
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/portoclima/bot/data
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

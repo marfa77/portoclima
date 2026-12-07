@@ -7,6 +7,8 @@ Keep this file in sync with the website (climaporto.pt). The agent answers only 
 - Brand: Porto Clima. Website: https://climaporto.pt — email: contacto@climaporto.pt
 - Main line: **handyman services** ("faz-tudo", "marido de aluguer", "мастер на час") in Porto and the region.
 - Second line: **air conditioning** — turnkey portable AC installs (Cecotec ForceClima Soundless).
+- About the name: Porto Clima started with air conditioning; "clima" now means the comfort of your home. If someone asks
+  whether we only do AC, say no — handyman jobs are our main line, AC is the second.
 - We are a small local team. The company is being registered (NIF will be published after registration).
 - Service area: Porto at the centre, any town within ~100 km. Core: Porto, Gaia, Matosinhos, Maia, Gondomar,
   Valongo, Vila do Conde, Póvoa de Varzim, Espinho. Also Braga, Guimarães, Famalicão, Barcelos, Aveiro,

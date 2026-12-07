@@ -1,5 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
-import knowledge from "./knowledge.md";
+import { readFileSync } from "node:fs";
+
+const knowledge = readFileSync(new URL("./knowledge.md", import.meta.url), "utf8");
 import { SERVICE_CATEGORIES } from "./leads.ts";
 
 export type Msg = Anthropic.Beta.BetaMessageParam;
@@ -151,9 +153,11 @@ export async function runAgent(opts: {
 
     stopReason = response.stop_reason;
     // Store the assistant content verbatim (thinking blocks included) — append-only history.
-    const assistant: Msg = { role: "assistant", content: response.content as Anthropic.Beta.BetaContentBlockParam[] };
-    messages.push(assistant);
-    appended.push(assistant);
+    if (response.content.length) {
+      const assistant: Msg = { role: "assistant", content: response.content as Anthropic.Beta.BetaContentBlockParam[] };
+      messages.push(assistant);
+      appended.push(assistant);
+    }
 
     const text = response.content
       .filter((b): b is Anthropic.Beta.BetaTextBlock => b.type === "text")

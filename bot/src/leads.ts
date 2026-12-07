@@ -1,5 +1,12 @@
-import type { Env } from "./env.ts";
-import { Telegram } from "./telegram.ts";
+import type { Config } from "./config.ts";
+import type { Store } from "./db.ts";
+import type { Telegram } from "./telegram.ts";
+
+export interface LeadContext {
+  config: Config;
+  store: Store;
+  tg: Telegram;
+}
 
 export const SERVICE_CATEGORIES = [
   "small_repairs",
@@ -239,34 +246,32 @@ export const CSV_HEADER =
 
 /** Persist, notify the team (first card, then updates threaded under it) and fan out to the webhook. */
 export async function storeLead(
-  env: Env,
+  ctx: LeadContext,
   lead: Lead,
   event: LeadStatus,
   opts: { notify?: boolean } = {},
 ): Promise<Lead> {
+  const { config, store, tg } = ctx;
   lead.updatedAt = new Date().toISOString();
-  const tg = new Telegram(env.TELEGRAM_BOT_TOKEN);
 
-  if (env.TEAM_CHAT_ID && opts.notify !== false) {
+  if (config.teamChatId && opts.notify !== false) {
     try {
-      const card = formatLeadCard(lead, env.TEAM_LANGUAGE ?? "ru", event);
+      const card = formatLeadCard(lead, config.teamLanguage, event);
       const reply = lead.teamMessageId
         ? { reply_parameters: { message_id: lead.teamMessageId, allow_sending_without_reply: true } }
         : {};
-      const sent = await tg.sendMessage(env.TEAM_CHAT_ID, card, { parse_mode: "HTML", ...reply });
+      const sent = await tg.sendMessage(config.teamChatId, card, { parse_mode: "HTML", ...reply });
       if (!lead.teamMessageId) lead.teamMessageId = sent.message_id;
     } catch (err) {
       console.error("team notify failed", err);
     }
   }
 
-  await env.LEADS.put(`lead:${lead.createdAt}:${lead.id}`, JSON.stringify(lead), {
-    metadata: { status: lead.status, category: lead.category, channel: lead.channel },
-  });
+  store.putLead(lead);
 
-  if (env.LEADS_WEBHOOK_URL) {
+  if (config.leadsWebhookUrl) {
     try {
-      await fetch(env.LEADS_WEBHOOK_URL, {
+      await fetch(config.leadsWebhookUrl, {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ event, lead }),
@@ -276,19 +281,4 @@ export async function storeLead(
     }
   }
   return lead;
-}
-
-export async function listLeads(env: Env, limit = 1000): Promise<Lead[]> {
-  const out: Lead[] = [];
-  let cursor: string | undefined;
-  do {
-    const page = await env.LEADS.list({ prefix: "lead:", cursor });
-    for (const key of page.keys) {
-      const value = await env.LEADS.get<Lead>(key.name, "json");
-      if (value) out.push(value);
-      if (out.length >= limit) return out;
-    }
-    cursor = page.list_complete ? undefined : page.cursor;
-  } while (cursor);
-  return out.reverse();
 }
