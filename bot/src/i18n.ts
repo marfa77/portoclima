@@ -1,3 +1,64 @@
+/** Shown before the agent speaks. Buttons are the language names themselves. */
+export const LANGUAGE_OPTIONS = [
+  { code: "pt", label: "Português" },
+  { code: "en", label: "English" },
+  { code: "ru", label: "Русский" },
+  { code: "uk", label: "Українська" },
+  { code: "es", label: "Español" },
+  { code: "fr", label: "Français" },
+] as const;
+
+export type ChosenLanguage = (typeof LANGUAGE_OPTIONS)[number]["code"];
+
+const LANGUAGE_ALIASES: Record<string, ChosenLanguage> = {
+  pt: "pt",
+  português: "pt",
+  portuguese: "pt",
+  португальский: "pt",
+  en: "en",
+  english: "en",
+  inglês: "en",
+  английский: "en",
+  ru: "ru",
+  русский: "ru",
+  russian: "ru",
+  uk: "uk",
+  українська: "uk",
+  украинский: "uk",
+  ukrainian: "uk",
+  es: "es",
+  español: "es",
+  spanish: "es",
+  испанский: "es",
+  fr: "fr",
+  français: "fr",
+  french: "fr",
+  французский: "fr",
+};
+
+/** The whole message is a language choice, not a job description. */
+export function parseLanguageChoice(text?: string): ChosenLanguage | null {
+  const key = (text ?? "").trim().toLowerCase().replace(/[.!?]+$/g, "");
+  if (!key) return null;
+  if (LANGUAGE_ALIASES[key]) return LANGUAGE_ALIASES[key];
+  const button = LANGUAGE_OPTIONS.find((lang) => lang.label.toLowerCase() === key);
+  return button?.code ?? null;
+}
+
+export function languageKeyboard(): Record<string, unknown> {
+  const row = (codes: ChosenLanguage[]) =>
+    codes.map((code) => ({ text: LANGUAGE_OPTIONS.find((lang) => lang.code === code)!.label }));
+  return {
+    keyboard: [row(["pt", "en"]), row(["ru", "uk"]), row(["es", "fr"])],
+    resize_keyboard: true,
+    one_time_keyboard: true,
+  };
+}
+
+/** Asked before any intake, so it has to be readable before a language is chosen. */
+export const LANGUAGE_ASK =
+  "Em que língua quer falar?\nWhich language should we use?\nНа каком языке вам удобно?";
+
 /** The few messages the bot sends without the model (errors, button labels). */
 type Key = "error" | "refusal" | "sharePhone";
 

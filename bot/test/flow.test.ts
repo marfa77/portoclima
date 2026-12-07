@@ -107,12 +107,23 @@ test("intake flow: photo → phone button → contact → lead saved, team notif
   await wait(2800);
   await chats.drain();
 
+  assert.equal(requests.length, 0, "agent waits until a language is chosen");
+  const ask = sent.find((s) => s.chatId === 42)!;
+  assert.match(ask.text, /Which language should we use/);
+  assert.match(JSON.stringify(ask.extra), /Português/);
+
+  chats.enqueue(msg(4, { text: "Português" }), 1004);
+  await wait(2800);
+  await chats.drain();
+
   assert.equal(requests.length, 2, "turn 1: model + tool round");
   const firstUser = (requests[0].messages as Anthropic.Beta.BetaMessageParam[])[0];
   const blocks = firstUser.content as Anthropic.Beta.BetaContentBlockParam[];
   assert.ok(blocks.some((b) => b.type === "image"), "photo passed to the model");
+  assert.match(JSON.stringify(blocks), /chosen language: pt/);
+  assert.ok(!JSON.stringify(blocks).includes("Português"));
   assert.ok(!JSON.stringify(blocks).includes("duplicate delivery"));
-  const reply1 = sent.find((s) => s.chatId === 42)!;
+  const reply1 = sent.find((s) => s.chatId === 42 && /telefone/.test(s.text))!;
   assert.match(reply1.text, /telefone/);
   assert.ok(JSON.stringify(reply1.extra).includes("request_contact"), "phone button attached");
 

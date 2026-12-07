@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { emptyLead, formatLeadCard, leadToCsvRow, normalizePhone, isContactable } from "../src/leads.ts";
 import { splitForTelegram } from "../src/telegram.ts";
-import { fixedText } from "../src/i18n.ts";
+import { fixedText, parseLanguageChoice } from "../src/i18n.ts";
 
 test("normalizePhone handles PT and international formats", () => {
   assert.equal(normalizePhone("912 345 678"), "+351912345678");
@@ -48,6 +48,13 @@ test("splitForTelegram keeps chunks under the limit", () => {
   assert.ok(parts.length >= 3);
   assert.ok(parts.every((p) => p.length <= 4000));
   assert.equal(parts.join(" ").replace(/\s+/g, " ").trim(), text.trim());
+});
+
+test("parseLanguageChoice accepts buttons and aliases only", () => {
+  assert.equal(parseLanguageChoice("Português"), "pt");
+  assert.equal(parseLanguageChoice("english"), "en");
+  assert.equal(parseLanguageChoice("Русский"), "ru");
+  assert.equal(parseLanguageChoice("preciso de montar um roupeiro"), null);
 });
 
 test("fixedText falls back to English", () => {

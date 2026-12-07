@@ -12,7 +12,7 @@ import {
   type ServiceCategory,
 } from "./leads.ts";
 import { Telegram, displayName, largestPhoto, splitForTelegram, type TgMessage } from "./telegram.ts";
-import { fixedText } from "./i18n.ts";
+import { fixedText, LANGUAGE_ASK, languageKeyboard, parseLanguageChoice, type ChosenLanguage } from "./i18n.ts";
 
 /** Wait this long after the last message before answering, so albums and bursts become one turn. */
 const DEBOUNCE_MS = 2500;
@@ -41,6 +41,10 @@ interface Conversation {
   /** How many of `photos` were already posted to the team chat */
   photosSentToTeam: number;
   lead: Lead | null;
+  /** Set only after the customer picks a language. Empty until then. */
+  chosenLanguage: ChosenLanguage | "";
+  /** What they sent before picking a language — handed to the agent afterwards. */
+  pendingBeforeLanguage: TgMessage[];
   closed: boolean;
   /** A reply keyboard (phone button) is currently shown to the customer */
   keyboardShown: boolean;
@@ -55,9 +59,15 @@ function freshConversation(): Conversation {
     photos: [],
     photosSentToTeam: 0,
     lead: null,
+    chosenLanguage: "",
+    pendingBeforeLanguage: [],
     closed: false,
     keyboardShown: false,
   };
+}
+
+function isBareStart(message: TgMessage): boolean {
+  return /^\/(start|new)(?:@\w+)?(?:\s+\S+)?$/.test((message.text ?? "").trim());
 }
 
 function lisbonTime(date = new Date()): string {
@@ -178,6 +188,8 @@ export class ChatManager {
     }
 
     if (Date.now() - conv.lastActivity > CONVERSATION_TTL_MS) conv = freshConversation();
+    conv.chosenLanguage ??= "";
+    conv.pendingBeforeLanguage ??= [];
 
     profile = {
       userId: from?.id ?? chatId,
@@ -187,6 +199,26 @@ export class ChatManager {
       languageCode: from?.language_code,
       source: startPayload || profile?.source || "direct",
     };
+
+    if (!conv.chosenLanguage) {
+      const choice = messages.map((m) => parseLanguageChoice(m.text)).find((code) => code != null) ?? null;
+      const stash = messages.filter((m) => !parseLanguageChoice(m.text) && !isBareStart(m));
+      conv.pendingBeforeLanguage.push(...stash);
+      if (!choice) {
+        await this.tg.sendMessage(chatId, LANGUAGE_ASK, { reply_markup: languageKeyboard() });
+        conv.keyboardShown = true;
+        conv.lastActivity = Date.now();
+        save();
+        return;
+      }
+      conv.chosenLanguage = choice;
+      messages = conv.pendingBeforeLanguage;
+      conv.pendingBeforeLanguage = [];
+      if (!messages.length) {
+        messages = [{ ...first, text: "/start" }];
+        startPayload = startPayload ?? "";
+      }
+    }
 
     void this.tg.sendChatAction(chatId);
 
@@ -246,14 +278,14 @@ export class ChatManager {
 
     const replies = result.replies.length
       ? result.replies
-      : [fixedText(result.stopReason === "refusal" ? "refusal" : "error", profile.languageCode)];
+      : [fixedText(result.stopReason === "refusal" ? "refusal" : "error", conv.chosenLanguage || profile.languageCode)];
 
     for (let i = 0; i < replies.length; i++) {
       const isLast = i === replies.length - 1;
       let markup: Record<string, unknown> | undefined;
       if (isLast && showPhoneButton) {
         markup = {
-          keyboard: [[{ text: fixedText("sharePhone", profile.languageCode), request_contact: true }]],
+          keyboard: [[{ text: fixedText("sharePhone", conv.chosenLanguage || profile.languageCode), request_contact: true }]],
           resize_keyboard: true,
           one_time_keyboard: true,
         };
@@ -292,6 +324,7 @@ export class ChatManager {
         `came from: ${profile.source}`,
       );
     }
+    if (conv.chosenLanguage) contextBits.push(`chosen language: ${conv.chosenLanguage}`);
     if (conv.closed) contextBits.push("the previous intake was closed; the customer wrote again");
     if (conv.lead) contextBits.push(`saved request id: ${conv.lead.id}`);
 
