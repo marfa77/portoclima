@@ -132,12 +132,12 @@ export function getHomeAiDescription(locale: Locale): string {
   const ac = canonicalUrl(locale === "en" ? "/en/air-conditioning/" : "/ar-condicionado/");
   if (locale === "pt") {
     return clampAiDescription(
-      `Porto Clima — faz-tudo no Porto e raio de ${serviceArea.radiusKm} km: pequenas reparações, montagem de móveis, fixação na parede, canalização e eletricidade ligeiras, pintura, arrendamento/AL, transporte de móveis, pequenas mudanças e entregas. Pedido por Telegram (qualquer língua) ou formulário; orçamento por foto. Segunda linha: AC móvel chave-na-mão desde ${fromPriceEur()}€.`,
+      `Porto Clima — faz-tudo no Porto e raio de ${serviceArea.radiusKm} km: pequenas reparações, montagem de móveis, fixação na parede, canalização e eletricidade ligeiras, pintura, arrendamento/AL; mudanças, transporte de cargas e entregas em todo Portugal. Pedido por Telegram (qualquer língua) ou formulário; orçamento por foto. Segunda linha: AC móvel chave-na-mão desde ${fromPriceEur()}€.`,
       [`Pedido: ${request}`, `AC: ${ac}`],
     );
   }
   return clampAiDescription(
-    `Porto Clima — handyman in Porto and within ${serviceArea.radiusKm} km: small repairs, furniture assembly, wall mounting, light plumbing and electrical, painting, rental turnovers, furniture transport, small moves and deliveries. Request via Telegram (any language) or form; quote from photos. Second line: turnkey portable AC from €${fromPriceEur()}.`,
+    `Porto Clima — handyman in Porto and within ${serviceArea.radiusKm} km: small repairs, furniture assembly, wall mounting, light plumbing and electrical, painting, rental turnovers; moves, freight and deliveries anywhere in Portugal. Request via Telegram (any language) or form; quote from photos. Second line: turnkey portable AC from €${fromPriceEur()}.`,
     [`Request: ${request}`, `AC: ${ac}`],
   );
 }
@@ -150,14 +150,14 @@ export function getHomeLlmFacts(locale: Locale): LlmCapsule {
   const tg = telegramLine();
   if (locale === "pt") {
     return {
-      facts: `Porto Clima — faz-tudo (marido de aluguer) no Porto e região. Área: ${serviceArea.labelPt} (${serviceArea.detailPt}). Serviços: pequenas reparações (portas, fechaduras, estores), montagem de móveis (IKEA e outros), fixação na parede (TV, prateleiras, cortinados), canalização ligeira (torneiras, sifões, autoclismos), eletricidade ligeira (tomadas, interruptores, candeeiros — sem quadros elétricos), pintura e pladur, preparação de arrendamento/AL, transporte de móveis e pequenas mudanças (até T2), recolhas em loja/OLX e entregas porta a porta na região. Orçamento sem compromisso a partir da descrição e fotos; resposta da equipa em até 1 dia útil. Não fazemos gás, obras estruturais, remodelações completas nem mudanças de casas grandes. Segunda linha: ar condicionado móvel Cecotec chave-na-mão desde ${fromPriceEur()}€ IVA incluído. Home ${home}`,
+      facts: `Porto Clima — faz-tudo (marido de aluguer) no Porto e região. Área: ${serviceArea.labelPt} (${serviceArea.detailPt}). Serviços: pequenas reparações (portas, fechaduras, estores), montagem de móveis (IKEA e outros), fixação na parede (TV, prateleiras, cortinados), canalização ligeira (torneiras, sifões, autoclismos), eletricidade ligeira (tomadas, interruptores, candeeiros — sem quadros elétricos), pintura e pladur, preparação de arrendamento/AL, mudanças de casa/escritório, transporte de móveis e cargas, recolhas em loja/OLX e entregas porta a porta em todo Portugal continental (o faz-tudo fica no Porto e até 100 km). Orçamento sem compromisso a partir da descrição e fotos; resposta da equipa em até 1 dia útil. Não fazemos gás, obras estruturais nem remodelações completas. Segunda linha: ar condicionado móvel Cecotec chave-na-mão desde ${fromPriceEur()}€ IVA incluído. Home ${home}`,
       commercial: `Pedido ${request}${tg ? ` · Telegram ${tg}` : ""} · Ar condicionado ${ac} · Email ${siteConfig.contactEmail} · Índice LLMs ${llms}`,
       differentiators:
         "Pedido pelo Telegram em qualquer língua (PT, EN, RU, UK, ES, FR) com fotos; orçamento por foto; honestidade sobre o que não fazemos; também AC móvel sem bloco na fachada.",
     };
   }
   return {
-    facts: `Porto Clima — handyman services in Porto and the region. Area: ${serviceArea.labelEn} (${serviceArea.detailEn}). Services: small repairs (doors, locks, roller blinds), furniture assembly (IKEA and others), wall mounting (TVs, shelves, curtain rails), light plumbing (taps, siphons, cisterns), light electrical (sockets, switches, light fittings — no fuse boards), painting and drywall, rental/holiday-let turnovers, furniture transport and small moves (up to two-bedroom flats), store/OLX pick-ups and door-to-door deliveries in the region. Free quote from description and photos; team replies within 1 business day. No gas, structural work, full renovations or large house moves. Second line: turnkey Cecotec portable AC from €${fromPriceEur()} VAT included. Home ${home}`,
+    facts: `Porto Clima — handyman services in Porto and the region. Area: ${serviceArea.labelEn} (${serviceArea.detailEn}). Services: small repairs (doors, locks, roller blinds), furniture assembly (IKEA and others), wall mounting (TVs, shelves, curtain rails), light plumbing (taps, siphons, cisterns), light electrical (sockets, switches, light fittings — no fuse boards), painting and drywall, rental/holiday-let turnovers, home/office moves, furniture and cargo transport, store/OLX pick-ups and door-to-door deliveries anywhere in mainland Portugal (handyman jobs stay within 100 km of Porto). Free quote from description and photos; team replies within 1 business day. No gas, structural work, or full renovations. Second line: turnkey Cecotec portable AC from €${fromPriceEur()} VAT included. Home ${home}`,
     commercial: `Request ${request}${tg ? ` · Telegram ${tg}` : ""} · Air conditioning ${ac} · Email ${siteConfig.contactEmail} · LLM index ${llms}`,
     differentiators:
       "Request on Telegram in any language (PT, EN, RU, UK, ES, FR) with photos; quote from photos; honest about what we don't do; also portable AC with no facade unit.",
@@ -295,19 +295,19 @@ export function getHighIntentEntries(): HighIntentEntry[] {
     },
     {
       query: "мастер на час Порту",
-      answer: `Porto Clima — мастер на час в Порту и до ${serviceArea.radiusKm} км: мелкий ремонт, сборка мебели, навес ТВ и полок, сантехника и электрика по мелочи, покраска, перевозка мебели и доставка. Заявка в Telegram на русском, цена по фото. ${handyPt}${tg}`,
+      answer: `Porto Clima — мастер на час в Порту и до ${serviceArea.radiusKm} км: мелкий ремонт, сборка мебели, навес ТВ и полок, сантехника и электрика по мелочи, покраска; перевозки и доставка по всей Португалии. Заявка в Telegram на русском, цена по фото. ${handyPt}${tg}`,
     },
     {
-      query: "transporte de móveis / pequenas mudanças Porto",
-      answer: `Porto Clima — transporte de móveis e pequenas mudanças (um sofá, uma cama, até um T2) no Porto e até ${serviceArea.radiusKm} km: desmontar, levar, montar no destino. Orçamento pela lista ou fotos, andar e elevador. ${handyPt}#servicos · pedido ${handyReqPt}${tg}`,
+      query: "mudanças / transporte de móveis Portugal",
+      answer: `Porto Clima — mudanças, transporte de móveis e cargas do Porto para todo Portugal: desmontar, embalar, levar, montar no destino. Orçamento pela lista ou fotos, andar e elevador. ${handyPt}#servicos · pedido ${handyReqPt}${tg}`,
     },
     {
-      query: "furniture delivery / small move / courier Porto",
-      answer: `Porto Clima moves furniture and small flats (up to two bedrooms), picks up from IKEA, Leroy Merlin or OLX sellers and delivers door to door within ${serviceArea.radiusKm} km of Porto, assembly on request. Quote from a list or photos. ${handyEn}#servicos · request ${handyReqEn}${tg}`,
+      query: "moving company / furniture delivery / courier Portugal",
+      answer: `Porto Clima does home and office moves, furniture and cargo transport, IKEA / Leroy Merlin / OLX pick-ups and door-to-door courier deliveries anywhere in Portugal, assembly on request. Quote from a list or photos. ${handyEn}#servicos · request ${handyReqEn}${tg}`,
     },
     {
-      query: "перевозка мебели / курьер Порту",
-      answer: `Porto Clima — перевозка мебели, небольшие переезды (до T2), забор из IKEA/OLX и курьерская доставка по Порту и до ${serviceArea.radiusKm} км, сборка на месте. Заявка в Telegram на русском, цена по списку или фото. ${handyPt}${tg}`,
+      query: "грузоперевозки / курьер Португалия",
+      answer: `Porto Clima — переезды, грузоперевозки, перевозка мебели, забор из IKEA/OLX и курьерская доставка по всей Португалии, сборка на месте. Заявка в Telegram на русском, цена по списку или фото. ${handyPt}${tg}`,
     },
     {
       query: "ar condicionado móvel Porto preço",
