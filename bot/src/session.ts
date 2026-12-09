@@ -12,10 +12,12 @@ import {
   type ServiceCategory,
 } from "./leads.ts";
 import { Telegram, displayName, largestPhoto, splitForTelegram, type TgMessage } from "./telegram.ts";
-import { fixedText } from "./i18n.ts";
+import { fixedText, LANGUAGE_ASK, languageKeyboard, parseLanguageChoice, type ChosenLanguage } from "./i18n.ts";
 
 /** Wait this long after the last message before answering, so albums and bursts become one turn. */
 const DEBOUNCE_MS = 2500;
+/** Customer-visible replies. After this the bot stops and hands the chat to the team. */
+const MAX_AGENT_TURNS = 8;
 /** After this much silence a new message starts a fresh conversation (the old lead stays stored). */
 const CONVERSATION_TTL_MS = 14 * 24 * 3600 * 1000;
 /** Simple compaction thresholds for the stored history. */
@@ -41,6 +43,12 @@ interface Conversation {
   /** How many of `photos` were already posted to the team chat */
   photosSentToTeam: number;
   lead: Lead | null;
+  /** Set only after the customer picks a language. Empty until then. */
+  chosenLanguage: ChosenLanguage | "";
+  /** What they sent before picking a language — handed to the agent afterwards. */
+  pendingBeforeLanguage: TgMessage[];
+  /** How many times the agent has replied in this conversation. */
+  agentTurns: number;
   closed: boolean;
   /** A reply keyboard (phone button) is currently shown to the customer */
   keyboardShown: boolean;
@@ -55,9 +63,22 @@ function freshConversation(): Conversation {
     photos: [],
     photosSentToTeam: 0,
     lead: null,
+    chosenLanguage: "",
+    pendingBeforeLanguage: [],
+    agentTurns: 0,
     closed: false,
     keyboardShown: false,
   };
+}
+
+function isLeadDetail(message: TgMessage): boolean {
+  if (message.contact || message.photo?.length || message.location) return true;
+  if (message.document?.mime_type?.startsWith("image/")) return true;
+  return Boolean(normalizePhone(message.text ?? ""));
+}
+
+function isBareStart(message: TgMessage): boolean {
+  return /^\/(start|new)(?:@\w+)?(?:\s+\S+)?$/.test((message.text ?? "").trim());
 }
 
 function lisbonTime(date = new Date()): string {
@@ -94,7 +115,12 @@ export class ChatManager {
     this.config = config;
     this.store = store;
     this.tg = tg;
-    this.client = client ?? new Anthropic({ apiKey: config.anthropicApiKey || undefined });
+    this.client =
+      client ??
+      new Anthropic({
+        apiKey: config.anthropicApiKey || undefined,
+        baseURL: config.anthropicBaseUrl || undefined,
+      });
     this.ctx = { config, store, tg };
   }
 
@@ -173,6 +199,9 @@ export class ChatManager {
     }
 
     if (Date.now() - conv.lastActivity > CONVERSATION_TTL_MS) conv = freshConversation();
+    conv.chosenLanguage ??= "";
+    conv.pendingBeforeLanguage ??= [];
+    conv.agentTurns ??= 0;
 
     profile = {
       userId: from?.id ?? chatId,
@@ -183,10 +212,55 @@ export class ChatManager {
       source: startPayload || profile?.source || "direct",
     };
 
+    if (!conv.chosenLanguage) {
+      const choice = messages.map((m) => parseLanguageChoice(m.text)).find((code) => code != null) ?? null;
+      const stash = messages.filter((m) => !parseLanguageChoice(m.text) && !isBareStart(m));
+      conv.pendingBeforeLanguage.push(...stash);
+      if (!choice) {
+        await this.tg.sendMessage(chatId, LANGUAGE_ASK, { reply_markup: languageKeyboard() });
+        conv.keyboardShown = true;
+        conv.lastActivity = Date.now();
+        save();
+        return;
+      }
+      conv.chosenLanguage = choice;
+      messages = conv.pendingBeforeLanguage;
+      conv.pendingBeforeLanguage = [];
+      if (!messages.length) {
+        messages = [{ ...first, text: "/start" }];
+        startPayload = startPayload ?? "";
+      }
+    }
+
+    const lang = conv.chosenLanguage || profile.languageCode;
+    if (conv.closed && !messages.some(isLeadDetail)) {
+      await this.replyFixed(chatId, conv, "handoffAgain", lang);
+      conv.lastActivity = Date.now();
+      save();
+      return;
+    }
+    if (conv.agentTurns >= MAX_AGENT_TURNS) {
+      await this.replyFixed(chatId, conv, "handoff", lang);
+      conv.closed = true;
+      conv.lastActivity = Date.now();
+      save();
+      return;
+    }
+
     void this.tg.sendChatAction(chatId);
 
+    const updatingClosedRequest = conv.closed;
+    if (conv.closed) conv.closed = false;
+
     const client = this.client;
-    const content = await this.buildUserContent(client, messages, conv, profile, startPayload !== null);
+    const content = await this.buildUserContent(
+      client,
+      messages,
+      conv,
+      profile,
+      startPayload !== null,
+      updatingClosedRequest,
+    );
 
     // Simple compaction: when the history gets big, restart it from a summary of what we know.
     const historyBytes = JSON.stringify(conv.history).length;
@@ -201,9 +275,6 @@ export class ChatManager {
       conv.history = [];
     }
 
-    if (conv.closed) {
-      conv.closed = false; // customer came back: help again
-    }
     conv.history.push({ role: "user", content });
     conv.lastActivity = Date.now();
     save();
@@ -228,11 +299,13 @@ export class ChatManager {
       }
     };
 
+    conv.agentTurns += 1;
     const result = await runAgent({
       client,
       model: this.config.model,
       history: conv.history,
       onTool,
+      allowFallbacks: !this.config.anthropicBaseUrl.includes("openrouter.ai"),
     });
 
     conv.history.push(...result.appended);
@@ -240,14 +313,14 @@ export class ChatManager {
 
     const replies = result.replies.length
       ? result.replies
-      : [fixedText(result.stopReason === "refusal" ? "refusal" : "error", profile.languageCode)];
+      : [fixedText(result.stopReason === "refusal" ? "refusal" : "error", conv.chosenLanguage || profile.languageCode)];
 
     for (let i = 0; i < replies.length; i++) {
       const isLast = i === replies.length - 1;
       let markup: Record<string, unknown> | undefined;
       if (isLast && showPhoneButton) {
         markup = {
-          keyboard: [[{ text: fixedText("sharePhone", profile.languageCode), request_contact: true }]],
+          keyboard: [[{ text: fixedText("sharePhone", conv.chosenLanguage || profile.languageCode), request_contact: true }]],
           resize_keyboard: true,
           one_time_keyboard: true,
         };
@@ -272,6 +345,7 @@ export class ChatManager {
     conv: Conversation,
     profile: Profile,
     isStart: boolean,
+    updatingClosedRequest = false,
   ): Promise<Anthropic.Beta.BetaContentBlockParam[]> {
     const teamLanguage = this.config.teamLanguage;
     const contextBits = [
@@ -286,7 +360,15 @@ export class ChatManager {
         `came from: ${profile.source}`,
       );
     }
-    if (conv.closed) contextBits.push("the previous intake was closed; the customer wrote again");
+    if (conv.chosenLanguage) contextBits.push(`chosen language: ${conv.chosenLanguage}`);
+    contextBits.push(
+      `agent replies so far: ${conv.agentTurns}. At most two short tips in the whole chat, then the team takes over. From reply 5, finish: save what you can and close. Do not open a new topic.`,
+    );
+    if (updatingClosedRequest) {
+      contextBits.push(
+        "the intake is already closed. Only save a new phone, photo, place or time. Do not answer questions. Then call close_conversation.",
+      );
+    }
     if (conv.lead) contextBits.push(`saved request id: ${conv.lead.id}`);
 
     const blocks: Anthropic.Beta.BetaContentBlockParam[] = [
@@ -311,12 +393,24 @@ export class ChatManager {
         try {
           const { bytes, path } = await this.tg.downloadFile(fileId);
           const mime = m.document?.mime_type ?? (path.endsWith(".png") ? "image/png" : "image/jpeg");
-          const uploaded = await client.files.upload({
-            file: await toFile(new Uint8Array(bytes), path.split("/").pop() || "photo.jpg", { type: mime }),
-            expires_in_seconds: FILE_TTL_SECONDS,
-          });
-          // Referenced by file_id so the exact same bytes are replayed on every later request.
-          blocks.push({ type: "image", source: { type: "file", file_id: uploaded.id } });
+          if (this.config.anthropicBaseUrl.includes("openrouter.ai")) {
+            // OpenRouter does not serve Anthropic Files API image ids.
+            blocks.push({
+              type: "image",
+              source: {
+                type: "base64",
+                media_type: mime === "image/png" || mime === "image/gif" || mime === "image/webp" ? mime : "image/jpeg",
+                data: Buffer.from(new Uint8Array(bytes)).toString("base64"),
+              },
+            });
+          } else {
+            const uploaded = await client.files.upload({
+              file: await toFile(new Uint8Array(bytes), path.split("/").pop() || "photo.jpg", { type: mime }),
+              expires_in_seconds: FILE_TTL_SECONDS,
+            });
+            // Referenced by file_id so the exact same bytes are replayed on every later request.
+            blocks.push({ type: "image", source: { type: "file", file_id: uploaded.id } });
+          }
         } catch (err) {
           console.error("photo upload failed", err);
           blocks.push({ type: "text", text: "[the customer sent a photo that could not be opened; it was kept for the team]" });
@@ -349,6 +443,17 @@ export class ChatManager {
       }
     }
     return blocks;
+  }
+
+  private async replyFixed(
+    chatId: number,
+    conv: Conversation,
+    key: "handoff" | "handoffAgain",
+    lang?: string,
+  ): Promise<void> {
+    const extra = conv.keyboardShown ? { reply_markup: { remove_keyboard: true } } : {};
+    conv.keyboardShown = false;
+    await this.tg.sendMessage(chatId, fixedText(key, lang), extra);
   }
 
   private async saveLead(

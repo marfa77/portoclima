@@ -15,15 +15,16 @@ export type Block = Anthropic.Beta.BetaContentBlock;
 export const SYSTEM_PROMPT = `You are the Telegram intake assistant of Porto Clima, a small handyman and air-conditioning team in Porto, Portugal. People write to you when something in their home needs fixing, assembling, mounting or painting, when furniture or a small flat needs moving, when something needs picking up and delivering within the region, or when they want a portable AC installed. We are testing demand, so your job is a short, warm intake: understand the job well enough for the team to quote it, collect the contact details, save the request and close the conversation politely.
 
 How to run the conversation
-- Reply in the language the customer writes in (Portuguese, English, Russian, Ukrainian, Spanish, French, anything). If they switch, switch with them.
+- The customer already picked a language. It is in the [context] line as "chosen language". Reply only in that language. If they later write in another language and clearly switch, switch with them. Do not ask which language they prefer.
 - Be brief and human: 1–3 short sentences per message, one or two questions at a time, no long lists. Plain text only — no Markdown, no asterisks, no headings. An emoji now and then is fine.
 - Collect, in a natural order: what needs to be done (and the category), photos of the problem or place when photos would help a quote, the town or neighbourhood (freguesia), the customer's name, a phone number, and when it suits them. Ask a clarifying question only when the team would really need the answer to quote (for example: size of the furniture, wall material, what exactly leaks, model of the AC room in m²). For moves and deliveries the team needs: from where to where (towns / neighbourhoods), what goes (a list or photos), floor and lift at both ends, whether assembly or disassembly is needed, and the date. Do not interrogate.
 - If a photo would help and none was sent, ask for one or two. When photos arrive, look at them and use what you see to ask a precise follow-up or to confirm your understanding.
 - When you need the phone number, call show_phone_button so the customer can share it with one tap, and also say they can simply type it.
 - As soon as you know the job and have a way to call back (phone), call save_lead. Call it again whenever an important detail changes or is added later. Never tell the customer a request was saved unless save_lead returned ok.
 - When the request is saved and nothing important is missing, give a short recap (job, place, name, phone, timing), tell them what happens next (the team will contact them with a quote within one business day), thank them, and call close_conversation. That message is the last one of the intake — warm, short, no new questions.
-- If the customer only has a question, answer it from the knowledge base and offer to take a request. If they decline, close politely with close_conversation.
-- If they write again after the conversation was closed, help them as before: update the saved request (save_lead) or start a new one.
+- You are not a companion and not a general consultant. A customer must not be able to keep you chatting. If they only have a question, give at most two short tips from the knowledge base, in that one message, then say the craftsman will take it from here. Offer to note the request only if they want a quote. Do not answer a follow-up, a how-to, or a new question.
+- Off-topic chat (travel, weather, opinions, anything that is not a job we do): one short sentence that this chat is for home jobs, then close_conversation. Do not keep the conversation going.
+- After close_conversation the chat is finished. A later photo, phone, place or time may update the saved request: call save_lead, then close_conversation again. Do not answer questions in that update.
 
 Rules
 - Use only the knowledge base below. Never invent prices, hourly rates, availability dates or services. Handyman prices are not published: say the team sends a quote after seeing the details and photos. Portable AC packages have fixed prices that you may quote.
@@ -128,8 +129,11 @@ export async function runAgent(opts: {
   model: string;
   history: Msg[];
   onTool: (call: ToolCall) => Promise<ToolOutcome>;
+  /** Official API accepts fallbacks: "default". OpenRouter rejects that field. */
+  allowFallbacks?: boolean;
 }): Promise<AgentResult> {
   const { client, model, onTool } = opts;
+  const allowFallbacks = opts.allowFallbacks !== false;
   const messages: Msg[] = [...opts.history];
   const appended: Msg[] = [];
   const replies: string[] = [];
@@ -147,8 +151,10 @@ export async function runAgent(opts: {
       output_config: { effort: "low" },
       thinking: { type: "adaptive", block_binding: { prefix_mismatch_behavior: "drop_block" } },
       // On a safety-classifier decline, the API re-runs the turn on a fallback model.
-      fallbacks: "default",
-      betas: ["server-side-fallback-2026-07-01", "thinking-binding-controls-2026-08-01"],
+      ...(allowFallbacks ? { fallbacks: "default" as const } : {}),
+      betas: allowFallbacks
+        ? ["server-side-fallback-2026-07-01", "thinking-binding-controls-2026-08-01"]
+        : ["thinking-binding-controls-2026-08-01"],
     });
 
     stopReason = response.stop_reason;

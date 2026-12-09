@@ -52,7 +52,7 @@ AI-ассистент в Telegram на Claude. Быстро принимает �
    cd /opt/portoclima/bot && cp .env.example .env && nano .env && chown www-data: .env && chmod 600 .env
    ```
 
-   Заполни `TELEGRAM_BOT_TOKEN` и `ANTHROPIC_API_KEY`, остальное можно оставить по умолчанию.
+   Заполни `TELEGRAM_BOT_TOKEN` и `ANTHROPIC_API_KEY`. Ключ может быть официальный Anthropic (`sk-ant-…`) или OpenRouter (`sk-or-…`): ключ OpenRouter сам переключает бота на `https://openrouter.ai/api` и модель `anthropic/claude-opus-5.5`. Остальное можно оставить по умолчанию.
 
 3. Описание и команды бота (PT, EN, RU), один раз:
 
