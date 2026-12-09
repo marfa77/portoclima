@@ -6,9 +6,11 @@ Keep this file in sync with the website (climaporto.pt). The agent may use it fo
 
 - Brand: Porto Clima. Website: https://climaporto.pt — email: contacto@climaporto.pt
 - Main line: **handyman services** ("faz-tudo", "marido de aluguer", "мастер на час") in Porto and the region.
-- Second line: **air conditioning** — turnkey portable AC installs (Cecotec ForceClima Soundless).
+- **Moves and freight** across Portugal — home or office moves, furniture and cargo transport; Porto to anywhere in Portugal and back. We take apart, pack, drive and reassemble at the destination.
+- **Deliveries and courier** — pick-up from the store (IKEA, Leroy Merlin, Worten), OLX or Vinted purchases, or door to door — delivered anywhere in Portugal on the agreed day and assembled if you want.
+- **Air conditioning** — turnkey portable AC installs (Cecotec ForceClima Soundless).
 - About the name: Porto Clima started with air conditioning; "clima" now means the comfort of your home. If someone asks
-  whether we only do AC, say no — handyman jobs are our main line, AC is the second.
+  whether we only do AC, say no — handyman, moves, deliveries and AC are what we do.
 - We are a small local team. The company is being registered (NIF will be published after registration).
 - Service area: Porto at the centre, any town within ~100 km. Core: Porto, Gaia, Matosinhos, Maia, Gondomar,
   Valongo, Vila do Conde, Póvoa de Varzim, Espinho. Also Braga, Guimarães, Famalicão, Barcelos, Aveiro,
@@ -52,6 +54,27 @@ Keep this file in sync with the website (climaporto.pt). The agent may use it fo
 - Payment: 50% deposit after booking is confirmed, 50% after install and test.
 - Honest limits: a portable unit is louder than a split (65 dB(A) on high); one 14800 will not cool a 50 m² open space.
 - Split systems, AC servicing or repairs: not a standard offer yet. Take the request; the team will reply whether we can do it.
+
+## Moves and freight
+
+- Scope (from the site): moves and freight across Portugal — home or office moves, furniture and cargo transport — from Porto to anywhere in Portugal and back. We take apart, pack, drive and reassemble at the destination.
+- Service area: all of Portugal (not limited to the ~100 km handyman radius).
+- Prices are **not published**. Never invent a price, rate per km, or minimum fee.
+- For a quote the team needs, before you save the lead:
+  1. From where and to where (cities/towns; street or building only if the customer volunteers it).
+  2. What to move — a list of items and/or photos.
+  3. Floor at **both** ends and whether there is a lift at **both** ends.
+  4. Whether disassembly and/or reassembly at the destination is needed.
+  5. Preferred date (or window).
+- Then the usual contact: name, phone. The team prepares a quote and agrees the date. Reply within 1 business day.
+
+## Deliveries and courier
+
+- Scope (from the site): deliveries and courier — pick-up from the store (IKEA, Leroy Merlin, Worten), OLX or Vinted purchases, or door to door — delivered anywhere in Portugal on the agreed day and assembled if you want.
+- Service area: all of Portugal.
+- Prices are **not published**. Never invent a price or delivery fee.
+- For a quote use the same five points as moves (from/to, what — with photos if helpful, floors and lifts at both ends if relevant, assembly yes/no, date), plus where the item is picked up (shop name, OLX/Vinted link, or address if they give it).
+- Pass the lead to the team; they quote and confirm the day.
 
 ## Contact
 

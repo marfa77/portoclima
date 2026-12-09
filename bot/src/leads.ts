@@ -18,6 +18,8 @@ export const SERVICE_CATEGORIES = [
   "rental_turnover",
   "ac_portable",
   "ac_other",
+  "moving",
+  "delivery",
   "other",
 ] as const;
 export type ServiceCategory = (typeof SERVICE_CATEGORIES)[number];
@@ -107,6 +109,8 @@ const CATEGORY_LABELS: Record<string, Record<ServiceCategory, string>> = {
     rental_turnover: "Подготовка аренды / AL",
     ac_portable: "Кондиционер (мобильный)",
     ac_other: "Кондиционер (другое)",
+    moving: "Переезд / грузоперевозки",
+    delivery: "Доставка / курьер",
     other: "Другое",
   },
   pt: {
@@ -119,6 +123,8 @@ const CATEGORY_LABELS: Record<string, Record<ServiceCategory, string>> = {
     rental_turnover: "Arrendamento / AL",
     ac_portable: "AC móvel",
     ac_other: "AC (outro)",
+    moving: "Mudanças / cargas",
+    delivery: "Entregas / estafeta",
     other: "Outro",
   },
   en: {
@@ -131,6 +137,8 @@ const CATEGORY_LABELS: Record<string, Record<ServiceCategory, string>> = {
     rental_turnover: "Rental turnover",
     ac_portable: "Portable AC",
     ac_other: "AC (other)",
+    moving: "Moves / freight",
+    delivery: "Delivery / courier",
     other: "Other",
   },
 };
