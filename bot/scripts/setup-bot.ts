@@ -8,31 +8,31 @@ type Texts = { name: string; commands: { command: string; description: string }[
 
 const texts: Record<string, Texts> = {
   default: {
-    name: "Porto Clima · Handyman & AC",
+    name: "Porto Clima · Handyman, AC, moves",
     commands: [
       { command: "start", description: "Start / Começar" },
       { command: "new", description: "New request / Novo pedido" },
     ],
-    short: "Porto Clima — handyman & AC in Porto. Describe the job, send a photo, get a quote.",
-    long: "Porto Clima: handyman services in Porto and up to 100 km — repairs, furniture assembly, wall mounting, light plumbing and electrical, painting — plus turnkey portable AC. Write in any language: describe the job, send photos, and the team gets back with a quote.",
+    short: "Porto Clima — handyman & AC in Porto, moves and deliveries across Portugal. Describe the job, send a photo, get a quote.",
+    long: "Porto Clima: handyman in Porto and up to 100 km — repairs, assembly, mounting, light plumbing and electrical, painting — turnkey portable AC — moves and freight anywhere in Portugal — store, OLX/Vinted and door-to-door deliveries. Write in any language: describe what you need, send photos, and the team quotes within one business day.",
   },
   pt: {
-    name: "Porto Clima · Faz-tudo e AC",
+    name: "Porto Clima · Faz-tudo, AC, mudanças",
     commands: [
       { command: "start", description: "Começar" },
       { command: "new", description: "Novo pedido" },
     ],
-    short: "Porto Clima — faz-tudo e ar condicionado no Porto. Descreva o trabalho, envie foto, receba orçamento.",
-    long: "Porto Clima: faz-tudo no Porto e até 100 km — reparações, montagem de móveis, fixação na parede, canalização e eletricidade ligeiras, pintura — e ar condicionado móvel chave-na-mão. Descreva o trabalho, envie fotos e a equipa responde com orçamento.",
+    short: "Porto Clima — faz-tudo e AC no Porto, mudanças e entregas em Portugal. Descreva o trabalho, envie foto, receba orçamento.",
+    long: "Porto Clima: faz-tudo no Porto e até 100 km — reparações, montagem, fixação, canalização e eletricidade ligeiras, pintura — AC móvel chave-na-mão — mudanças e cargas em todo o país — entregas de loja, OLX/Vinted e porta a porta. Descreva o que precisa, envie fotos e a equipa responde com orçamento em até 1 dia útil.",
   },
   ru: {
-    name: "Porto Clima · Мастер на час",
+    name: "Porto Clima · Мастер, переезды",
     commands: [
       { command: "start", description: "Начать" },
       { command: "new", description: "Новая заявка" },
     ],
-    short: "Porto Clima — мастер на час и кондиционеры в Порту. Опишите задачу, пришлите фото — пришлём цену.",
-    long: "Porto Clima: мастер на час в Порту и до 100 км — мелкий ремонт, сборка мебели, навес на стены, сантехника и электрика по мелочи, покраска — и мобильные кондиционеры под ключ. Пишите на любом языке: опишите задачу, пришлите фото, команда ответит с ценой.",
+    short: "Porto Clima — мастер и кондиционеры в Порту, переезды и доставки по Португалии. Опишите задачу, пришлите фото — команда ответит.",
+    long: "Porto Clima: мастер на час в Порту и до 100 км — ремонт, сборка, навес, сантехника и электрика, покраска — мобильные кондиционеры под ключ — переезды и грузы по всей Португалии — доставка из магазинов, OLX/Vinted и от двери до двери. Пишите на любом языке: опишите задачу, пришлите фото, команда ответит с ценой в течение рабочего дня.",
   },
 };
 
