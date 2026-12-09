@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Porto Clima — Faz-tudo no Porto e região: reparações, montagem e ar condicionado",
-    "description": "Faz-tudo no Porto e até 100 km: pequenas reparações, montagem de móveis, fixação na parede, canalização e eletricidade ligeiras, pintura. Envie uma foto no Telegram e receba orçamento. Também instalamos ar condicionado móvel."
+    "title": "Porto Clima — Faz-tudo no Porto e região: reparações, montagem, mudanças e ar condicionado",
+    "description": "Faz-tudo no Porto e até 100 km: reparações, montagem de móveis, fixação na parede, canalização e eletricidade ligeiras, pintura, transporte de móveis, pequenas mudanças e entregas. Envie uma foto no Telegram e receba orçamento. Também instalamos ar condicionado móvel."
   },
   "nav": {
     "models": "Modelos",
@@ -530,7 +530,7 @@
     "hero": {
       "eyebrow": "Faz-tudo · Porto e região até 100 km",
       "title": "Pequenos trabalhos em casa, resolvidos sem complicação",
-      "subtitle": "Reparações, montagem de móveis, fixação na parede, canalização e eletricidade ligeiras, pintura. Escreva no Telegram e envie uma foto — a equipa responde com orçamento.",
+      "subtitle": "Reparações, montagem de móveis, fixação na parede, canalização e eletricidade ligeiras, pintura, transporte de móveis e entregas. Escreva no Telegram e envie uma foto — a equipa responde com orçamento.",
       "ctaTelegram": "Escrever no Telegram",
       "ctaForm": "Deixar pedido no site",
       "note": "Português, English, русский, українська… o assistente responde na sua língua. Orçamento sem compromisso.",
@@ -566,7 +566,7 @@
     },
     "services": {
       "eyebrow": "O que fazemos",
-      "title": "Um faz-tudo para a lista de pequenos trabalhos",
+      "title": "Um faz-tudo para a lista de pequenos trabalhos — e para o que tem de mudar de sítio",
       "subtitle": "Trazemos ferramentas e fixações. Se o trabalho precisar de licença que não temos, dizemos logo.",
       "items": [
         {
@@ -609,6 +609,18 @@
           "title": "Ar condicionado móvel",
           "text": "Instalação chave-na-mão, sem bloco na fachada — desde 794€.",
           "link": true
+        },
+        {
+          "icon": "🚚",
+          "title": "Transporte de móveis e pequenas mudanças",
+          "text": "Um sofá, uma cama, um roupeiro ou um T1/T2 inteiro: desmontamos, carregamos, levamos e montamos no destino. Porto e região até 100 km.",
+          "wide": true
+        },
+        {
+          "icon": "📦",
+          "title": "Entregas e estafeta",
+          "text": "Recolha na loja (IKEA, Leroy Merlin, Worten), compras do OLX ou Vinted, ou de porta a porta — entregamos na região no dia combinado e, se quiser, montamos.",
+          "wide": true
         }
       ]
     },
@@ -650,6 +662,10 @@
           "a": "Depende do trabalho. Enviamos um orçamento depois de ver a descrição e as fotos — sem compromisso. Para ar condicionado móvel há preços fixos: 794€, 931€ ou 1 065€ chave-na-mão."
         },
         {
+          "q": "Fazem mudanças e entregas?",
+          "a": "Sim, na região até 100 km: transporte de móveis, pequenas mudanças (até um T2), recolhas na loja ou do OLX e entregas de porta a porta. Para o orçamento, diga de onde para onde, o que é preciso levar (uma lista ou fotos), o andar e se há elevador, e a data."
+        },
+        {
           "q": "Que zona cobrem?",
           "a": "Porto e qualquer concelho até 100 km: Gaia, Matosinhos, Maia, Gondomar, Valongo, Vila do Conde, Póvoa, Espinho, Braga, Guimarães, Aveiro, Viana do Castelo e outros."
         },
@@ -663,7 +679,7 @@
         },
         {
           "q": "O que não fazem?",
-          "a": "Gás, obras estruturais, quadros elétricos, trabalhos em altura na fachada e remodelações completas. Se tiver dúvidas, pergunte — dizemos com honestidade."
+          "a": "Gás, obras estruturais, quadros elétricos, trabalhos em altura na fachada, remodelações completas, mudanças de casas grandes e transporte de mercadoria perigosa. Se tiver dúvidas, pergunte — dizemos com honestidade."
         }
       ]
     },
@@ -676,7 +692,7 @@
     }
   },
   "footerHome": {
-    "tagline": "O bom clima da sua casa · faz-tudo e ar condicionado · Porto e região 100 km",
+    "tagline": "O bom clima da sua casa · faz-tudo, mudanças, entregas e ar condicionado · Porto e região 100 km",
     "ac": "Ar condicionado móvel",
     "services": "Serviços",
     "telegram": "Telegram"

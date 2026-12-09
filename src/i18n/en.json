@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Porto Clima — Handyman in Porto & region: repairs, assembly and air conditioning",
-    "description": "Handyman services in Porto and within 100 km: small repairs, furniture assembly, wall mounting, light plumbing and electrical, painting. Send a photo on Telegram and get a quote. We also install portable air conditioning."
+    "title": "Porto Clima — Handyman in Porto & region: repairs, assembly, moves and air conditioning",
+    "description": "Handyman services in Porto and within 100 km: repairs, furniture assembly, wall mounting, light plumbing and electrical, painting, furniture transport, small moves and deliveries. Send a photo on Telegram and get a quote. We also install portable air conditioning."
   },
   "nav": {
     "models": "Models",
@@ -530,7 +530,7 @@
     "hero": {
       "eyebrow": "Handyman · Porto & region within 100 km",
       "title": "Small jobs around the home, sorted without the hassle",
-      "subtitle": "Repairs, furniture assembly, wall mounting, light plumbing and electrical, painting. Message us on Telegram and send a photo — the team replies with a quote.",
+      "subtitle": "Repairs, furniture assembly, wall mounting, light plumbing and electrical, painting, furniture transport and deliveries. Message us on Telegram and send a photo — the team replies with a quote.",
       "ctaTelegram": "Message on Telegram",
       "ctaForm": "Leave a request on the site",
       "note": "English, Português, русский, українська… the assistant replies in your language. Free, no-obligation quote.",
@@ -566,7 +566,7 @@
     },
     "services": {
       "eyebrow": "What we do",
-      "title": "One handyman for the list of small jobs",
+      "title": "One handyman for the list of small jobs — and for things that need moving",
       "subtitle": "We bring the tools and standard fixings. If a job needs a licence we don't hold, we say so straight away.",
       "items": [
         {
@@ -609,6 +609,18 @@
           "title": "Portable air conditioning",
           "text": "Turnkey install, no outdoor unit on the facade — from €794.",
           "link": true
+        },
+        {
+          "icon": "🚚",
+          "title": "Furniture transport and small moves",
+          "text": "A sofa, a bed, a wardrobe or a whole one- or two-bedroom flat: we take apart, load, drive and reassemble at the new place. Porto and up to 100 km.",
+          "wide": true
+        },
+        {
+          "icon": "📦",
+          "title": "Deliveries and courier",
+          "text": "Pick-up from the store (IKEA, Leroy Merlin, Worten), OLX or Vinted purchases, or door to door — delivered in the region on the agreed day and assembled if you want.",
+          "wide": true
         }
       ]
     },
@@ -650,6 +662,10 @@
           "a": "It depends on the job. We send a quote once we've seen the description and photos — no obligation. Portable AC has fixed prices: €794, €931 or €1,065 turnkey."
         },
         {
+          "q": "Do you do moves and deliveries?",
+          "a": "Yes, within 100 km: furniture transport, small moves (up to a two-bedroom flat), store or OLX pick-ups and door-to-door deliveries. For a quote, tell us from where to where, what needs to go (a list or photos), the floor and whether there is a lift, and the date."
+        },
+        {
           "q": "Which area do you cover?",
           "a": "Porto and any town within 100 km: Gaia, Matosinhos, Maia, Gondomar, Valongo, Vila do Conde, Póvoa, Espinho, Braga, Guimarães, Aveiro, Viana do Castelo and more."
         },
@@ -663,7 +679,7 @@
         },
         {
           "q": "What don't you do?",
-          "a": "Gas, structural work, fuse boards, work at height on facades and full renovations. If in doubt, ask — we'll tell you honestly."
+          "a": "Gas, structural work, fuse boards, work at height on facades, full renovations, moving large houses and transporting dangerous goods. If in doubt, ask — we'll tell you honestly."
         }
       ]
     },
@@ -676,7 +692,7 @@
     }
   },
   "footerHome": {
-    "tagline": "A better climate at home · handyman & air conditioning · Porto & 100 km region",
+    "tagline": "A better climate at home · handyman, moves, deliveries & air conditioning · Porto & 100 km region",
     "ac": "Portable air conditioning",
     "services": "Services",
     "telegram": "Telegram"

@@ -24,12 +24,18 @@ Keep this file in sync with the website (climaporto.pt). The agent answers only 
   (that requires a certified electrician — we say so honestly).
 - Painting and touch-ups: walls, ceilings, filling holes and cracks, small drywall repairs, mould treatment on surfaces.
 - Rental / Alojamento Local turnover: fix lists before check-in or after check-out, move-in / move-out repairs, key handover.
-- Not offered: gas work, structural work, roofs and facades at height, full renovations, anything needing a licence we do not have.
+- Furniture transport and small moves: single items (sofa, bed, wardrobe, washing machine) or a studio / T1 / T2;
+  we take apart, load, drive and reassemble at the destination. Porto and the region within ~100 km.
+- Deliveries / courier: pick-ups from stores (IKEA, Leroy Merlin, Worten…), OLX or Vinted purchases, door-to-door
+  within the region; assembly on arrival if wanted. For a quote: from → to, what (list or photos), floor and lift
+  at both ends, assembly needed or not, date.
+- Not offered: moving large houses (T3 and up — take the request and the team says whether it can help),
+  dangerous goods, international transport, gas work, structural work, roofs and facades at height, full renovations, anything needing a licence we do not have.
   For these, take the request anyway if the customer wants and say the team will tell them honestly whether we can help.
 
 ## Handyman — prices and process
 
-- Prices are **not published yet**. Never invent a price, hourly rate or call-out fee.
+- Prices (handyman, moves, deliveries) are **not published yet**. Never invent a price, hourly rate or call-out fee.
 - How it works: the customer describes the job and sends photos → the team prepares a quote → agrees a date → the job is done.
   Photos let us quote without a visit for most small jobs. Payment terms are agreed with the quote.
 - Reply time from the team: within 1 business day.

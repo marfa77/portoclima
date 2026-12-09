@@ -14,7 +14,7 @@ const texts: Record<string, Texts> = {
       { command: "new", description: "New request / Novo pedido" },
     ],
     short: "Porto Clima — handyman & AC in Porto. Describe the job, send a photo, get a quote.",
-    long: "Porto Clima: handyman services in Porto and up to 100 km — repairs, furniture assembly, wall mounting, light plumbing and electrical, painting — plus turnkey portable AC. Write in any language: describe the job, send photos, and the team gets back with a quote.",
+    long: "Porto Clima: handyman services in Porto and up to 100 km — repairs, furniture assembly, wall mounting, light plumbing and electrical, painting, furniture transport, small moves and deliveries — plus turnkey portable AC. Write in any language: describe the job, send photos, and the team gets back with a quote.",
   },
   pt: {
     name: "Porto Clima · Faz-tudo e AC",
@@ -23,7 +23,7 @@ const texts: Record<string, Texts> = {
       { command: "new", description: "Novo pedido" },
     ],
     short: "Porto Clima — faz-tudo e ar condicionado no Porto. Descreva o trabalho, envie foto, receba orçamento.",
-    long: "Porto Clima: faz-tudo no Porto e até 100 km — reparações, montagem de móveis, fixação na parede, canalização e eletricidade ligeiras, pintura — e ar condicionado móvel chave-na-mão. Descreva o trabalho, envie fotos e a equipa responde com orçamento.",
+    long: "Porto Clima: faz-tudo no Porto e até 100 km — reparações, montagem de móveis, fixação na parede, canalização e eletricidade ligeiras, pintura, transporte de móveis, pequenas mudanças e entregas — e ar condicionado móvel chave-na-mão. Descreva o trabalho, envie fotos e a equipa responde com orçamento.",
   },
   ru: {
     name: "Porto Clima · Мастер на час",
@@ -32,7 +32,7 @@ const texts: Record<string, Texts> = {
       { command: "new", description: "Новая заявка" },
     ],
     short: "Porto Clima — мастер на час и кондиционеры в Порту. Опишите задачу, пришлите фото — пришлём цену.",
-    long: "Porto Clima: мастер на час в Порту и до 100 км — мелкий ремонт, сборка мебели, навес на стены, сантехника и электрика по мелочи, покраска — и мобильные кондиционеры под ключ. Пишите на любом языке: опишите задачу, пришлите фото, команда ответит с ценой.",
+    long: "Porto Clima: мастер на час в Порту и до 100 км — мелкий ремонт, сборка мебели, навес на стены, сантехника и электрика по мелочи, покраска, перевозка мебели, небольшие переезды и доставка — и мобильные кондиционеры под ключ. Пишите на любом языке: опишите задачу, пришлите фото, команда ответит с ценой.",
   },
 };
 

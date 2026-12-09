@@ -81,7 +81,7 @@ const areaServed = [
 ];
 
 const business = {
-  "@type": ["HomeAndConstructionBusiness", "HVACBusiness"],
+  "@type": ["HomeAndConstructionBusiness", "MovingCompany", "HVACBusiness"],
   "@id": businessId,
   name: siteConfig.brand,
   description: dict.meta.description,
@@ -98,7 +98,7 @@ const business = {
   },
   hasOfferCatalog: {
     "@type": "OfferCatalog",
-    name: locale === "pt" ? "Serviços faz-tudo e ar condicionado" : "Handyman and air-conditioning services",
+    name: locale === "pt" ? "Faz-tudo, mudanças, entregas e ar condicionado" : "Handyman, moving, delivery and air-conditioning services",
     itemListElement: dict.home.services.items.map((item) => ({
       "@type": "Offer",
       url: "link" in item && item.link ? acUrl : `${homeUrl}#servicos`,
