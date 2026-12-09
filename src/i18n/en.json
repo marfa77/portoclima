@@ -517,7 +517,7 @@
     "description": "Turnkey portable AC in Porto and within 100 km: from €794, unit −5% vs Cecotec and −15% on install. Cool, dry and heat, no outdoor block on the facade."
   },
   "navHome": {
-    "tagline": "Handyman · Air conditioning",
+    "tagline": "Handyman · Moves · AC",
     "services": "Services",
     "how": "How it works",
     "ac": "Air conditioning",
@@ -570,54 +570,54 @@
       "subtitle": "We bring the tools and standard fixings. If a job needs a licence we don't hold, we say so straight away.",
       "items": [
         {
-          "icon": "🔧",
+          "icon": "repairs",
           "title": "Small repairs",
           "text": "Doors, hinges, locks, handles, drawers, roller blinds, sealing."
         },
         {
-          "icon": "🪑",
+          "icon": "assembly",
           "title": "Furniture assembly",
           "text": "IKEA, Leroy Merlin, Conforama — wardrobes, beds, dressers, kitchen units."
         },
         {
-          "icon": "📺",
+          "icon": "mounting",
           "title": "Wall mounting",
           "text": "TVs, shelves, mirrors, curtain rails, pictures — on brick, granite or drywall."
         },
         {
-          "icon": "🚰",
+          "icon": "plumbing",
           "title": "Light plumbing",
           "text": "Taps, showers, siphons, toilet cisterns, small leaks, appliance hook-up."
         },
         {
-          "icon": "💡",
+          "icon": "electrical",
           "title": "Light electrical",
           "text": "Sockets, switches, light fittings and ceiling fans. No fuse-board work."
         },
         {
-          "icon": "🎨",
+          "icon": "painting",
           "title": "Painting & touch-ups",
           "text": "Walls and ceilings, filler, holes and cracks, small drywall repairs."
         },
         {
-          "icon": "🔑",
+          "icon": "rental",
           "title": "Rentals & holiday lets",
           "text": "Fix lists before check-in or after check-out, tenant move-in and move-out."
         },
         {
-          "icon": "❄️",
+          "icon": "ac",
           "title": "Portable air conditioning",
           "text": "Turnkey install, no outdoor unit on the facade — from €794.",
           "link": true
         },
         {
-          "icon": "🚚",
+          "icon": "moving",
           "title": "Furniture transport and small moves",
           "text": "A sofa, a bed, a wardrobe or a whole one- or two-bedroom flat: we take apart, load, drive and reassemble at the new place. Porto and up to 100 km.",
           "wide": true
         },
         {
-          "icon": "📦",
+          "icon": "courier",
           "title": "Deliveries and courier",
           "text": "Pick-up from the store (IKEA, Leroy Merlin, Worten), OLX or Vinted purchases, or door to door — delivered in the region on the agreed day and assembled if you want.",
           "wide": true
@@ -630,15 +630,18 @@
       "steps": [
         {
           "title": "Message us on Telegram",
-          "text": "Describe the job and send a photo or two. The assistant asks the right questions and saves your request."
+          "text": "Describe the job and send a photo or two. The assistant asks the right questions and saves your request.",
+          "icon": "message"
         },
         {
           "title": "Get a quote",
-          "text": "The team reviews the details and replies with a price and a date within 1 business day."
+          "text": "The team reviews the details and replies with a price and a date within 1 business day.",
+          "icon": "quote"
         },
         {
           "title": "Job done",
-          "text": "We come on the agreed day with tools and standard materials. No surprises on price."
+          "text": "We come on the agreed day with tools and standard materials. No surprises on price.",
+          "icon": "done"
         }
       ]
     },

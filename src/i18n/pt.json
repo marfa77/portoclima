@@ -517,7 +517,7 @@
     "description": "Ar condicionado móvel chave-na-mão no Porto e num raio de 100 km: desde 794€, máquina −5% face à Cecotec e −15% na instalação. Frio, seco e calor, sem bloco na fachada."
   },
   "navHome": {
-    "tagline": "Faz-tudo · Ar condicionado",
+    "tagline": "Faz-tudo · Mudanças · AC",
     "services": "Serviços",
     "how": "Como funciona",
     "ac": "Ar condicionado",
@@ -570,54 +570,54 @@
       "subtitle": "Trazemos ferramentas e fixações. Se o trabalho precisar de licença que não temos, dizemos logo.",
       "items": [
         {
-          "icon": "🔧",
+          "icon": "repairs",
           "title": "Pequenas reparações",
           "text": "Portas, dobradiças, fechaduras, puxadores, gavetas, estores, silicone."
         },
         {
-          "icon": "🪑",
+          "icon": "assembly",
           "title": "Montagem de móveis",
           "text": "IKEA, Leroy Merlin, Conforama — roupeiros, camas, cómodas, cozinhas."
         },
         {
-          "icon": "📺",
+          "icon": "mounting",
           "title": "Fixação na parede",
           "text": "TV, prateleiras, espelhos, varões de cortinado, quadros — em tijolo, granito ou pladur."
         },
         {
-          "icon": "🚰",
+          "icon": "plumbing",
           "title": "Canalização ligeira",
           "text": "Torneiras, chuveiros, sifões, autoclismos, pequenas fugas, ligar máquinas."
         },
         {
-          "icon": "💡",
+          "icon": "electrical",
           "title": "Eletricidade ligeira",
           "text": "Tomadas, interruptores, candeeiros e ventoinhas de teto. Sem obras no quadro."
         },
         {
-          "icon": "🎨",
+          "icon": "painting",
           "title": "Pintura e retoques",
           "text": "Paredes e tetos, massas, buracos e fissuras, pequenas reparações de pladur."
         },
         {
-          "icon": "🔑",
+          "icon": "rental",
           "title": "Arrendamento e AL",
           "text": "Lista de reparações antes do check-in ou depois do check-out, entrada e saída de inquilinos."
         },
         {
-          "icon": "❄️",
+          "icon": "ac",
           "title": "Ar condicionado móvel",
           "text": "Instalação chave-na-mão, sem bloco na fachada — desde 794€.",
           "link": true
         },
         {
-          "icon": "🚚",
+          "icon": "moving",
           "title": "Transporte de móveis e pequenas mudanças",
           "text": "Um sofá, uma cama, um roupeiro ou um T1/T2 inteiro: desmontamos, carregamos, levamos e montamos no destino. Porto e região até 100 km.",
           "wide": true
         },
         {
-          "icon": "📦",
+          "icon": "courier",
           "title": "Entregas e estafeta",
           "text": "Recolha na loja (IKEA, Leroy Merlin, Worten), compras do OLX ou Vinted, ou de porta a porta — entregamos na região no dia combinado e, se quiser, montamos.",
           "wide": true
@@ -630,15 +630,18 @@
       "steps": [
         {
           "title": "Escreva no Telegram",
-          "text": "Descreva o trabalho e envie uma ou duas fotos. O assistente faz as perguntas certas e guarda o pedido."
+          "text": "Descreva o trabalho e envie uma ou duas fotos. O assistente faz as perguntas certas e guarda o pedido.",
+          "icon": "message"
         },
         {
           "title": "Receba o orçamento",
-          "text": "A equipa vê os detalhes e responde com preço e data em até 1 dia útil."
+          "text": "A equipa vê os detalhes e responde com preço e data em até 1 dia útil.",
+          "icon": "quote"
         },
         {
           "title": "Trabalho feito",
-          "text": "Vamos no dia combinado, com ferramentas e material base. Sem surpresas no preço."
+          "text": "Vamos no dia combinado, com ferramentas e material base. Sem surpresas no preço.",
+          "icon": "done"
         }
       ]
     },

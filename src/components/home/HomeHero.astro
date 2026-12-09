@@ -57,8 +57,20 @@ const area = locale === "pt" ? serviceArea.detailPt : serviceArea.detailEn;
       </details>
     </div>
 
-    <div class="relative z-10 mx-auto w-full max-w-sm" aria-hidden="true">
-      <div class="card-shadow overflow-hidden rounded-[2rem] border border-stone-200/80 bg-white">
+    <div class="relative z-10 mx-auto w-full max-w-md lg:max-w-none">
+      <img
+        src="/images/home/hero-800.webp"
+        srcset="/images/home/hero-800.webp 800w, /images/home/hero-1536.webp 1536w"
+        sizes="(min-width: 1024px) 460px, 92vw"
+        width="1536"
+        height="1024"
+        alt={locale === "pt" ? "Faz-tudo a nivelar e fixar uma prateleira num apartamento no Porto" : "Handyman levelling and fixing a shelf in a Porto apartment"}
+        class="aspect-[4/5] w-full rounded-[2rem] object-cover object-[58%_50%] shadow-xl shadow-ink/10 sm:aspect-[4/3] lg:aspect-[4/5]"
+        fetchpriority="high"
+        decoding="async"
+      />
+      <div class="relative -mt-40 ml-6 mr-[-0.5rem] max-w-[19rem] sm:ml-auto sm:mr-6 lg:-ml-12 lg:mr-auto" aria-hidden="true">
+      <div class="card-shadow overflow-hidden rounded-[1.5rem] border border-stone-200/80 bg-white">
         <div class="flex items-center gap-3 border-b border-stone-200/80 bg-cream/70 px-4 py-3">
           <span class="flex h-10 w-10 items-center justify-center rounded-full bg-azulejo font-display text-lg font-semibold text-white">P</span>
           <span class="min-w-0">
@@ -67,11 +79,11 @@ const area = locale === "pt" ? serviceArea.detailPt : serviceArea.detailEn;
           </span>
         </div>
         <div class="space-y-2.5 bg-[#eef3f6] px-3 py-4 text-[13.5px] leading-snug">
-          {h.chat.map((m) => (
+          {h.chat.slice(-4).map((m) => (
             <div class:list={["flex", m.from === "me" ? "justify-end" : "justify-start"]}>
               <p
                 class:list={[
-                  "max-w-[84%] rounded-2xl px-3.5 py-2 shadow-sm",
+                  "max-w-[86%] rounded-2xl px-3 py-1.5 text-[12.5px] shadow-sm",
                   m.from === "me" ? "rounded-br-md bg-[#dcf2ff] text-ink" : "rounded-bl-md bg-white text-ink",
                 ]}
               >
@@ -80,6 +92,7 @@ const area = locale === "pt" ? serviceArea.detailPt : serviceArea.detailEn;
             </div>
           ))}
         </div>
+      </div>
       </div>
     </div>
   </div>

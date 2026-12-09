@@ -1,0 +1,7 @@
+{
+  "source": "generated",
+  "tool": "Figma AI image generation",
+  "files": ["hero-*.webp", "moving-*.webp", "courier-*.webp"],
+  "note": "Illustrative generated photos, not photos of real staff or customers.",
+  "generatedAt": "2026-12-09"
+}
