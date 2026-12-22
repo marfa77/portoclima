@@ -110,7 +110,7 @@ const mailto = `mailto:${siteConfig.contactEmail}`;
         <input
           id="district"
           name="district"
-          placeholder={locale === "pt" ? "Ex.: Porto (Bonfim), Braga, Aveiro, Guimarães…" : "E.g. Porto (Bonfim), Braga, Aveiro, Guimarães…"}
+          placeholder={isHome ? hf.placeholder : locale === "pt" ? "Ex.: Porto (Bonfim), Braga, Aveiro, Guimarães…" : "E.g. Porto (Bonfim), Braga, Aveiro, Guimarães…"}
           class="touch-input w-full rounded-xl border border-stone-200 px-4 py-3.5 outline-none focus:border-azulejo"
         />
       </div>
@@ -133,7 +133,7 @@ const mailto = `mailto:${siteConfig.contactEmail}`;
             name="privacy_consent"
             value="yes"
             required
-            class="tap-target mt-0.5 h-5 w-5 shrink-0 rounded border-stone-300 text-terracotta focus:ring-azulejo"
+            class="mt-0.5 h-5 w-5 shrink-0 rounded border-stone-300 text-terracotta focus:ring-azulejo"
           />
           <span>
             {w.consentBefore}{" "}

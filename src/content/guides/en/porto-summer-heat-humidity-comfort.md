@@ -166,7 +166,7 @@ If nights already feel sticky:
 
 1. Check [turnkey pricing](/en/air-conditioning/#precos).
 2. Send a [request](/en/air-conditioning/#waitlist) with parish, floor and m².
-3. We reply within 2 business days with fixed 2026 season prices.
+3. We reply within 1 business day with fixed 2026 season prices.
 
 Same-day install after survey — stock confirmed before deposit.
 

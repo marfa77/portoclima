@@ -85,7 +85,7 @@ export async function GET() {
     "- Service: survey, insulated duct, sealing, same-day install, 12-month install warranty",
     "- Deposit: 50% after booking confirmation, 50% after install and test",
     "- Company being registered in Portugal — NIF to be published after ENI filing",
-    "- Reply SLA: within 2 business days by email after form submission",
+    "- Reply SLA: within 1 business day by email after form submission",
     "",
     "## Factos (PT)",
     "- Marca: Porto Clima — faz-tudo, mudanças e entregas (principal) + ar condicionado móvel Cecotec ForceClima Soundless chave-na-mão (sem split)",

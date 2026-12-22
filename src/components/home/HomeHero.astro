@@ -79,7 +79,7 @@ const area = locale === "pt" ? serviceArea.detailPt : serviceArea.detailEn;
           </span>
         </div>
         <div class="space-y-2.5 bg-[#eef3f6] px-3 py-4 text-[13.5px] leading-snug">
-          {h.chat.slice(-4).map((m) => (
+          {h.chat.map((m) => (
             <div class:list={["flex", m.from === "me" ? "justify-end" : "justify-start"]}>
               <p
                 class:list={[

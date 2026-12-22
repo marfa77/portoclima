@@ -78,6 +78,8 @@ const areaServed = [
         ? `Raio de ${serviceArea.radiusKm} km a partir do Porto`
         : `${serviceArea.radiusKm} km radius from Porto`,
   },
+  // Moves, freight and deliveries cover the whole country
+  { "@type": "Country", name: "Portugal" },
 ];
 
 const business = {
@@ -107,7 +109,7 @@ const business = {
         name: item.title,
         description: item.text,
         provider: { "@id": businessId },
-        areaServed: serviceArea.labelEn,
+        areaServed: item.icon === "moving" || item.icon === "courier" ? { "@type": "Country", name: "Portugal" } : serviceArea.labelEn,
       },
     })),
   },

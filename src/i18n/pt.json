@@ -24,7 +24,7 @@
     "serviceArea": "Porto no centro — raio de 100 km",
     "serviceAreaDetail": "Porto, Grande Porto (Gaia, Matosinhos, Maia, Gondomar, Valongo, Vila do Conde, Póvoa), Braga, Guimarães, Famalicão, Barcelos, Aveiro, Viana do Castelo, Espinho, Feira, Penafiel, Marco de Canaveses e concelhos até 100 km do Porto",
     "title": "Ar condicionado móvel com instalação chave-na-mão no Porto",
-    "subtitle": "Três Cecotec ForceClima brancos — frio, seco e calor no mesmo aparelho. Preço fechado, sem bloco na fachada. Resposta em 24h úteis.",
+    "subtitle": "Três Cecotec ForceClima brancos — frio, seco e calor no mesmo aparelho. Preço fechado, sem bloco na fachada. Resposta em até 1 dia útil.",
     "highlights": "Desde 794€ IVA incl. · −5% na máquina · −15% na instalação",
     "ctaModels": "Ver os 3 preços",
     "ctaWaitlist": "Pedir o meu pacote",
@@ -317,7 +317,7 @@
   "waitlist": {
     "title": "Pedido de instalação",
     "subtitle": "Deixe contacto — respondemos em até 24 horas úteis com preço, modelo recomendado e data de vistoria.",
-    "contactDirect": "Preferir email directo?",
+    "contactDirect": "Prefere email direto?",
     "name": "Nome",
     "email": "Email",
     "phone": "Telemóvel",
@@ -392,7 +392,7 @@
         "paragraphs": [
           "Responsável: Porto Clima — empresa em constituição em Portugal (NIF/ENI a publicar após registo).",
           "Contacto para privacidade: contacto@climaporto.pt ou formulário em climaporto.pt.",
-          "Área de serviço: Porto no centro e qualquer localidade num raio de 100 km."
+          "Área de serviço: Porto no centro e qualquer localidade num raio de 100 km. Mudanças, transportes e entregas: todo o país."
         ]
       },
       {
@@ -405,7 +405,7 @@
           "Nome",
           "Endereço de email",
           "Número de telemóvel",
-          "Concelho ou localidade (até 100 km do Porto)",
+          "Concelho ou localidade (nas mudanças e entregas, origem e destino)",
           "Mensagem opcional",
           "Idioma da página e parâmetros UTM (origem da campanha), quando existirem",
           "No Telegram: o seu nome e nome de utilizador do Telegram, as mensagens e fotos que enviar e a origem do contacto (por exemplo, o botão do site em que clicou)"
@@ -432,7 +432,8 @@
           "YouTube (embed nocookie) — vídeo do fabricante apenas se carregar o player",
           "Telegram — canal de mensagens que escolheu para nos contactar",
           "Servidor virtual (VPS) alugado por nós — alojamento do assistente do Telegram e armazenamento dos pedidos",
-          "Anthropic (Claude) — modelo de IA que gera as respostas do assistente e lê as mensagens e fotos da conversa; não usa os dados para treinar modelos",
+          "Anthropic (Claude) — modelo de IA que gera as respostas do assistente e lê as mensagens e fotos da conversa",
+          "OpenRouter — serviço que encaminha as mensagens e fotos da conversa para o modelo de IA",
           "Telegram (grupo privado da equipa) — receção dos pedidos pela equipa"
         ],
         "links": [
@@ -449,6 +450,10 @@
             "url": "https://www.anthropic.com/legal/privacy"
           },
           {
+            "label": "OpenRouter — Privacy",
+            "url": "https://openrouter.ai/privacy"
+          },
+          {
             "label": "Telegram — Privacy",
             "url": "https://telegram.org/privacy"
           }
@@ -458,7 +463,7 @@
         "id": "conservacao",
         "title": "5. Prazo de conservação",
         "paragraphs": [
-          "Pedidos (formulário ou Telegram): até 24 meses após o último contacto, salvo obrigação legal de conservar mais tempo. As fotos enviadas ao assistente ficam disponíveis para o modelo de IA no máximo 30 dias.",
+          "Pedidos (formulário ou Telegram): até 24 meses após o último contacto, salvo obrigação legal de conservar mais tempo. As mensagens e fotos enviadas ao assistente seguem o mesmo prazo.",
           "Dados de analytics agregados: conforme política do Plausible (sem perfis individuais de marketing).",
           "Pode pedir eliminação antecipada — ver secção 6."
         ]
@@ -528,7 +533,7 @@
   },
   "home": {
     "hero": {
-      "eyebrow": "Faz-tudo · Porto e região até 100 km",
+      "eyebrow": "Faz-tudo no Porto · Mudanças em todo o país",
       "title": "Pequenos trabalhos em casa, resolvidos sem complicação",
       "subtitle": "Reparações, montagem de móveis, fixação na parede, canalização e eletricidade ligeiras, pintura — e mudanças e entregas em todo o país. Escreva no Telegram e envie uma foto — a equipa responde com orçamento.",
       "ctaTelegram": "Escrever no Telegram",
@@ -539,19 +544,11 @@
       "chat": [
         {
           "from": "me",
-          "text": "Olá! Preciso de montar um roupeiro IKEA PAX e pendurar uma TV de 55\" na sala."
+          "text": "Olá! Preciso de montar um roupeiro IKEA PAX e pendurar uma TV. 📷"
         },
         {
           "from": "bot",
-          "text": "Olá! Tratamos das duas coisas 👍 Consegue enviar uma foto da parede da TV? É tijolo ou pladur?"
-        },
-        {
-          "from": "me",
-          "text": "📷 Foto · É tijolo."
-        },
-        {
-          "from": "bot",
-          "text": "Perfeito. Em que zona fica e qual é o seu nome e telefone?"
+          "text": "Tratamos das duas coisas 👍 Em que zona fica e qual é o seu nome e telefone?"
         },
         {
           "from": "me",
@@ -590,6 +587,18 @@
           "text": "Torneiras, chuveiros, sifões, autoclismos, pequenas fugas, ligar máquinas."
         },
         {
+          "icon": "moving",
+          "title": "Mudanças e transportes em todo o país",
+          "text": "Mudanças de casa ou escritório, transporte de móveis e cargas — do Porto para qualquer ponto de Portugal e vice-versa. Desmontamos, embalamos, levamos e montamos no destino.",
+          "wide": true
+        },
+        {
+          "icon": "courier",
+          "title": "Entregas e estafeta",
+          "text": "Recolha na loja (IKEA, Leroy Merlin, Worten), compras do OLX ou Vinted, ou de porta a porta — entregamos em todo o país no dia combinado e, se quiser, montamos.",
+          "wide": true
+        },
+        {
           "icon": "electrical",
           "title": "Eletricidade ligeira",
           "text": "Tomadas, interruptores, candeeiros e ventoinhas de teto. Sem obras no quadro."
@@ -608,19 +617,8 @@
           "icon": "ac",
           "title": "Ar condicionado móvel",
           "text": "Instalação chave-na-mão, sem bloco na fachada — desde 794€.",
-          "link": true
-        },
-        {
-          "icon": "moving",
-          "title": "Mudanças e transportes em todo o país",
-          "text": "Mudanças de casa ou escritório, transporte de móveis e cargas — do Porto para qualquer ponto de Portugal e vice-versa. Desmontamos, embalamos, levamos e montamos no destino.",
-          "wide": true
-        },
-        {
-          "icon": "courier",
-          "title": "Entregas e estafeta",
-          "text": "Recolha na loja (IKEA, Leroy Merlin, Worten), compras do OLX ou Vinted, ou de porta a porta — entregamos em todo o país no dia combinado e, se quiser, montamos.",
-          "wide": true
+          "link": true,
+          "cta": "Ver preços"
         }
       ]
     },
@@ -646,7 +644,7 @@
       ]
     },
     "ac": {
-      "eyebrow": "Segunda linha",
+      "eyebrow": "Ar condicionado",
       "title": "Ar condicionado móvel com instalação chave-na-mão",
       "text": "Três Cecotec ForceClima — frio, desumidificação e calor. Kit de janela sem furos, nada pendurado na fachada. Preço fechado, IVA incluído.",
       "price": "794€ / 931€ / 1 065€",
@@ -666,11 +664,11 @@
         },
         {
           "q": "Fazem mudanças e entregas?",
-          "a": "Sim, em todo o país: mudanças de casa ou escritório, transporte de móveis e cargas, recolhas na loja ou do OLX e entregas de porta a porta em Portugal continental. Os trabalhos de faz-tudo e o ar condicionado continuam no Porto e até 100 km. Para o orçamento, diga de onde para onde, o que é preciso levar (uma lista ou fotos), o andar e se há elevador, e a data."
+          "a": "Sim, em todo o país: mudanças de casa ou escritório, transporte de móveis e cargas, recolhas na loja ou do OLX e entregas de porta a porta em Portugal. Os trabalhos de faz-tudo e o ar condicionado continuam no Porto e até 100 km. Para o orçamento, diga de onde para onde, o que é preciso levar (uma lista ou fotos), o andar e se há elevador, e a data."
         },
         {
           "q": "Que zona cobrem?",
-          "a": "Porto e qualquer concelho até 100 km: Gaia, Matosinhos, Maia, Gondomar, Valongo, Vila do Conde, Póvoa, Espinho, Braga, Guimarães, Aveiro, Viana do Castelo e outros."
+          "a": "Porto e qualquer concelho até 100 km: Gaia, Matosinhos, Maia, Gondomar, Valongo, Vila do Conde, Póvoa, Espinho, Braga, Guimarães, Aveiro, Viana do Castelo e outros. Mudanças, transportes e entregas: todo o país."
         },
         {
           "q": "Em que línguas posso escrever?",
@@ -689,9 +687,10 @@
     "form": {
       "title": "Prefere o formulário?",
       "subtitle": "Deixe o pedido aqui — descreva o trabalho nas notas. Respondemos por email ou telefone em até 1 dia útil.",
-      "district": "Concelho / freguesia",
+      "district": "Onde? (mudanças: de onde → para onde)",
       "message": "O que precisa de ser feito?",
-      "subject": "Porto Clima — pedido faz-tudo"
+      "subject": "Porto Clima — pedido",
+      "placeholder": "Ex.: Porto (Bonfim) ou Porto → Lisboa"
     }
   },
   "footerHome": {
