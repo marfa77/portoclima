@@ -8,22 +8,23 @@ import TelegramIcon from "./TelegramIcon.astro";
 
 interface Props {
   locale: Locale;
-  /** ac = air-conditioning landing (#waitlist), home = handyman page (#pedido) */
-  variant?: "ac" | "home";
+  /** ac = air-conditioning landing (#waitlist), home = handyman page (#pedido), moves = moves page (#pedido) */
+  variant?: "ac" | "home" | "moves";
 }
 
 const { locale, variant = "ac" } = Astro.props;
 const dict = t(locale);
 const w = dict.waitlist;
-const hf = dict.home.form;
-const isHome = variant === "home";
+const hf = variant === "moves" ? dict.moves.form : dict.home.form;
+const isHome = variant !== "ac";
+const tgPlacement = { ac: "ac_form", home: "form", moves: "moves_form" }[variant];
 const sectionId = isHome ? "pedido" : "waitlist";
 const title = isHome ? hf.title : w.title;
 const subtitle = isHome ? hf.subtitle : w.subtitle;
 const districtLabel = isHome ? hf.district : w.district;
 const messageLabel = isHome ? hf.message : w.message;
 const subject = isHome ? hf.subject : "Porto Clima — pedido";
-const tg = telegramUrl(locale, isHome ? "form" : "ac_form");
+const tg = telegramUrl(locale, tgPlacement);
 const formAction = `https://formspree.io/f/${siteConfig.formspreeId}`;
 const phoneLabel = siteConfig.whatsappEnabled ? w.phoneWhatsApp : w.phone;
 const mailto = `mailto:${siteConfig.contactEmail}`;
@@ -35,7 +36,7 @@ const mailto = `mailto:${siteConfig.contactEmail}`;
       <a
         href={tg}
         class="mb-10 flex items-center gap-4 rounded-2xl bg-[#229ED9] p-5 text-white shadow-lg shadow-[#229ED9]/20 transition hover:bg-[#1c8cc2]"
-        data-tg-cta={isHome ? "form" : "ac_form"}
+        data-tg-cta={tgPlacement}
       >
         <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/15">
           <TelegramIcon class="h-6 w-6" />

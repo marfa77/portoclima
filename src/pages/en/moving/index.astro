@@ -1,0 +1,34 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Header from "../../../components/Header.astro";
+import MovesLanding from "../../../components/moves/MovesLanding.astro";
+import Footer from "../../../components/Footer.astro";
+import StickyBar from "../../../components/StickyBar.astro";
+import { t, movesPath } from "../../../lib/i18n";
+import { getMovesAiDescription, getMovesLlmFacts } from "../../../lib/aeo";
+
+const locale = "en";
+const dict = t(locale);
+const capsule = getMovesLlmFacts(locale);
+---
+
+<BaseLayout
+  locale={locale}
+  title={dict.moves.meta.title}
+  description={dict.moves.meta.description}
+  alternatePt={movesPath("pt")}
+  alternateEn={movesPath("en")}
+  preloadHero={false}
+  jsonLd="moves"
+  ogImage="/images/og-moves-en.webp"
+  aiDescription={getMovesAiDescription(locale)}
+  llmFacts={capsule.facts}
+  llmCommercial={capsule.commercial}
+  llmDifferentiators={capsule.differentiators}
+  aiCategory="porto-clima-moves-deliveries"
+>
+  <Header slot="header" locale={locale} altHref={movesPath("pt")} requestHref="#pedido" />
+  <MovesLanding locale={locale} />
+  <Footer slot="footer" locale={locale} />
+  <StickyBar slot="sticky" locale={locale} variant="moves" />
+</BaseLayout>

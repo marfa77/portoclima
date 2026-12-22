@@ -529,7 +529,8 @@
     "faq": "FAQ",
     "guides": "Guides",
     "request": "Request",
-    "telegram": "Telegram"
+    "telegram": "Telegram",
+    "moves": "Moving"
   },
   "home": {
     "hero": {
@@ -590,13 +591,15 @@
           "icon": "moving",
           "title": "Moves and freight across Portugal",
           "text": "Home or office moves, furniture and cargo transport — from Porto to anywhere in Portugal and back. We take apart, pack, drive and reassemble at the destination.",
-          "wide": true
+          "wide": true,
+          "cta": "Learn more"
         },
         {
           "icon": "courier",
           "title": "Deliveries and courier",
           "text": "Pick-up from the store (IKEA, Leroy Merlin, Worten), OLX or Vinted purchases, or door to door — delivered anywhere in Portugal on the agreed day and assembled if you want.",
-          "wide": true
+          "wide": true,
+          "cta": "Learn more"
         },
         {
           "icon": "electrical",
@@ -697,6 +700,105 @@
     "tagline": "A better climate at home · handyman in Porto & 100 km · moves and deliveries across Portugal",
     "ac": "Portable air conditioning",
     "services": "Services",
-    "telegram": "Telegram"
+    "telegram": "Telegram",
+    "moves": "Moves and deliveries"
+  },
+  "moves": {
+    "meta": {
+      "title": "Moving & furniture transport: Porto and all of Portugal | Porto Clima",
+      "description": "Home and office moves, furniture transport and deliveries from Porto to anywhere in Portugal. We take apart, pack, drive and reassemble. Send a list or photos on Telegram and get a quote within 1 business day."
+    },
+    "hero": {
+      "eyebrow": "Porto → anywhere in Portugal",
+      "title": "Moves and deliveries across Portugal",
+      "subtitle": "A whole home, an office or just a sofa. We take apart, pack, drive and reassemble at the other end.",
+      "note": "Free quote within 1 business day. Write in your own language.",
+      "cta": "Get a quote on Telegram",
+      "form": "Use the form",
+      "alt": "Two movers carry a wrapped sofa to a van on a Porto street"
+    },
+    "services": {
+      "title": "What we transport",
+      "moves": {
+        "title": "Moves and furniture transport",
+        "items": [
+          "Home and office moves",
+          "Single items: sofa, bed, wardrobe, appliance",
+          "Cargo from Porto to anywhere in the country, and back",
+          "Disassembly, packing and reassembly at the destination"
+        ]
+      },
+      "courier": {
+        "title": "Deliveries and courier",
+        "items": [
+          "Store pick-ups: IKEA, Leroy Merlin, Worten",
+          "OLX or Vinted purchases, collected from the seller",
+          "Door-to-door delivery on the agreed day",
+          "Assembly on arrival, if you want it"
+        ],
+        "alt": "Courier hands boxes over at the door of a tiled Porto house"
+      }
+    },
+    "quote": {
+      "title": "What we need to give you a price",
+      "text": "These five points are enough for the team to prepare a quote. If one is missing, the assistant asks.",
+      "items": [
+        {
+          "title": "From where to where",
+          "text": "Pick-up and delivery town."
+        },
+        {
+          "title": "What is going",
+          "text": "A list or photos. Wide shots help us work out the volume."
+        },
+        {
+          "title": "Floor and lift",
+          "text": "At both ends, pick-up and delivery."
+        },
+        {
+          "title": "Take apart and reassemble",
+          "text": "Which pieces need it."
+        },
+        {
+          "title": "Date",
+          "text": "The day you prefer, or a range of days."
+        }
+      ],
+      "exampleTitle": "Example message",
+      "example": "Hi! I need to take a 3-seat sofa, a double bed and about 10 boxes from Porto (Bonfim) to Lisbon. 2nd floor without a lift at pick-up, 4th floor with a lift at delivery. The bed has to be taken apart. Preferably on a Saturday."
+    },
+    "faq": {
+      "title": "Questions about moves and deliveries",
+      "items": [
+        {
+          "q": "How much does a move cost?",
+          "a": "It depends on distance, volume, floors and assembly. We don't publish a price list: we send a quote for your case within 1 business day, with no obligation."
+        },
+        {
+          "q": "Do you transport a single piece of furniture?",
+          "a": "Yes. You can book transport for one item, such as a sofa, a wardrobe or a washing machine."
+        },
+        {
+          "q": "Do you pick up from IKEA or OLX sellers?",
+          "a": "Yes. Tell us the store or the seller's town, what to collect and where to deliver it. We can assemble it on arrival if you want."
+        },
+        {
+          "q": "What area do you cover?",
+          "a": "All of Portugal, based in Porto. Handyman jobs and air conditioning stay in Porto and within 100 km."
+        },
+        {
+          "q": "Can you also do small jobs in the new home?",
+          "a": "Yes, in Porto and within 100 km: assembling furniture, mounting a TV and shelves, changing light fittings, painting. You can put it all in one request."
+        }
+      ]
+    },
+    "form": {
+      "title": "Prefer a form?",
+      "subtitle": "Tell us what is going, the floors and the date. We reply by email or phone within 1 business day.",
+      "district": "From → to",
+      "message": "What needs to go, floors, lift and date",
+      "subject": "Porto Clima — move / delivery",
+      "placeholder": "E.g. Porto (Bonfim) → Lisbon"
+    }
   }
 }

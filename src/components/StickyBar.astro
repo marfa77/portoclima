@@ -9,13 +9,13 @@ import TelegramIcon from "./TelegramIcon.astro";
 interface Props {
   locale: Locale;
   /** home = handyman page, ac = air-conditioning landing */
-  variant?: "home" | "ac";
+  variant?: "home" | "ac" | "moves";
 }
 
 const { locale, variant = "home" } = Astro.props;
 const dict = t(locale);
-const tg = telegramUrl(locale, variant === "ac" ? "ac_sticky" : "sticky");
-const formHref = variant === "ac" ? acPath(locale, "#waitlist") : requestPath(locale);
+const tg = telegramUrl(locale, variant === "home" ? "sticky" : `${variant}_sticky`);
+const formHref = variant === "ac" ? acPath(locale, "#waitlist") : variant === "moves" ? "#pedido" : requestPath(locale);
 const mailto = `mailto:${siteConfig.contactEmail}`;
 const primaryClass =
   "tap-target flex flex-[1.4] items-center justify-center gap-2 rounded-full px-5 py-3.5 text-base font-semibold text-white shadow-lg";
@@ -47,7 +47,7 @@ const primaryClass =
     }
     {
       tg ? (
-        <a href={tg} class={`${primaryClass} bg-[#229ED9] shadow-[#229ED9]/25`} data-tg-cta="sticky">
+        <a href={tg} class={`${primaryClass} bg-[#229ED9] shadow-[#229ED9]/25`} data-tg-cta={variant === "home" ? "sticky" : `${variant}_sticky`}>
           <TelegramIcon />
           {dict.navHome.telegram}
         </a>

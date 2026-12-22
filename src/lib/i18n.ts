@@ -28,3 +28,9 @@ export function acPath(locale: Locale, hash = ""): string {
   const base = locale === "en" ? "/en/air-conditioning/" : "/ar-condicionado/";
   return `${base}${hash}`;
 }
+
+/** Moves, furniture transport and courier landing (whole country) */
+export function movesPath(locale: Locale, hash = ""): string {
+  const base = locale === "en" ? "/en/moving/" : "/mudancas/";
+  return `${base}${hash}`;
+}

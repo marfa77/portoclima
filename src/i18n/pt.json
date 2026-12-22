@@ -529,7 +529,8 @@
     "faq": "FAQ",
     "guides": "Guias",
     "request": "Pedido",
-    "telegram": "Telegram"
+    "telegram": "Telegram",
+    "moves": "Mudanças"
   },
   "home": {
     "hero": {
@@ -590,13 +591,15 @@
           "icon": "moving",
           "title": "Mudanças e transportes em todo o país",
           "text": "Mudanças de casa ou escritório, transporte de móveis e cargas — do Porto para qualquer ponto de Portugal e vice-versa. Desmontamos, embalamos, levamos e montamos no destino.",
-          "wide": true
+          "wide": true,
+          "cta": "Saber mais"
         },
         {
           "icon": "courier",
           "title": "Entregas e estafeta",
           "text": "Recolha na loja (IKEA, Leroy Merlin, Worten), compras do OLX ou Vinted, ou de porta a porta — entregamos em todo o país no dia combinado e, se quiser, montamos.",
-          "wide": true
+          "wide": true,
+          "cta": "Saber mais"
         },
         {
           "icon": "electrical",
@@ -697,6 +700,105 @@
     "tagline": "O bom clima da sua casa · faz-tudo no Porto e região 100 km · mudanças e entregas em todo Portugal",
     "ac": "Ar condicionado móvel",
     "services": "Serviços",
-    "telegram": "Telegram"
+    "telegram": "Telegram",
+    "moves": "Mudanças e entregas"
+  },
+  "moves": {
+    "meta": {
+      "title": "Mudanças e transporte de móveis: Porto e todo Portugal | Porto Clima",
+      "description": "Mudanças de casa e escritório, transporte de móveis e entregas do Porto para todo o país. Desmontamos, embalamos, levamos e montamos. Envie a lista ou fotos no Telegram e receba orçamento em até 1 dia útil."
+    },
+    "hero": {
+      "eyebrow": "Porto → todo o país",
+      "title": "Mudanças e entregas em todo Portugal",
+      "subtitle": "Uma casa inteira, um escritório ou só um sofá. Desmontamos, embalamos, levamos e montamos no destino.",
+      "note": "Orçamento sem compromisso, em até 1 dia útil. Escreva na sua língua.",
+      "cta": "Pedir orçamento no Telegram",
+      "form": "Usar o formulário",
+      "alt": "Dois carregadores levam um sofá protegido para uma carrinha numa rua do Porto"
+    },
+    "services": {
+      "title": "O que transportamos",
+      "moves": {
+        "title": "Mudanças e transporte de móveis",
+        "items": [
+          "Mudanças de casa ou escritório",
+          "Peças soltas: sofá, cama, roupeiro, eletrodoméstico",
+          "Cargas do Porto para qualquer ponto do país, e no sentido contrário",
+          "Desmontagem, embalagem e montagem no destino"
+        ]
+      },
+      "courier": {
+        "title": "Entregas e estafeta",
+        "items": [
+          "Recolha em loja: IKEA, Leroy Merlin, Worten",
+          "Compras do OLX ou Vinted, recolhidas no vendedor",
+          "Entregas de porta a porta no dia combinado",
+          "Montagem à chegada, se quiser"
+        ],
+        "alt": "Estafeta entrega caixas à porta de uma casa com azulejos no Porto"
+      }
+    },
+    "quote": {
+      "title": "O que precisamos para dar um preço",
+      "text": "Com estes cinco pontos a equipa consegue fazer o orçamento. Se faltar algum, o assistente pergunta.",
+      "items": [
+        {
+          "title": "De onde para onde",
+          "text": "Localidade de recolha e de entrega."
+        },
+        {
+          "title": "O que vai",
+          "text": "Uma lista ou fotos. Fotos do conjunto ajudam a calcular o volume."
+        },
+        {
+          "title": "Andar e elevador",
+          "text": "Nos dois lados, recolha e entrega."
+        },
+        {
+          "title": "Desmontar e montar",
+          "text": "Que móveis precisam de ser desmontados ou montados."
+        },
+        {
+          "title": "Data",
+          "text": "O dia que prefere, ou um intervalo de dias."
+        }
+      ],
+      "exampleTitle": "Exemplo de mensagem",
+      "example": "Olá! Preciso de levar um sofá de 3 lugares, uma cama de casal e cerca de 10 caixas do Porto (Bonfim) para Lisboa. 2.º andar sem elevador na recolha, 4.º com elevador na entrega. A cama tem de ser desmontada. De preferência num sábado."
+    },
+    "faq": {
+      "title": "Perguntas sobre mudanças e entregas",
+      "items": [
+        {
+          "q": "Quanto custa uma mudança?",
+          "a": "Depende da distância, do volume, dos andares e da montagem. Não publicamos uma tabela: enviamos um orçamento para o seu caso em até 1 dia útil, sem compromisso."
+        },
+        {
+          "q": "Transportam só um móvel?",
+          "a": "Sim. Pode pedir o transporte de uma única peça, como um sofá, um roupeiro ou uma máquina de lavar."
+        },
+        {
+          "q": "Fazem recolhas na IKEA ou de vendedores do OLX?",
+          "a": "Sim. Diga-nos a loja ou a localidade do vendedor, o que é para recolher e onde entregar. Se quiser, montamos à chegada."
+        },
+        {
+          "q": "Que zona cobrem?",
+          "a": "Todo Portugal, com base no Porto. Os trabalhos de faz-tudo e o ar condicionado ficam no Porto e até 100 km."
+        },
+        {
+          "q": "Também tratam de pequenas reparações na casa nova?",
+          "a": "Sim, no Porto e até 100 km: montar móveis, fixar TV e prateleiras, trocar candeeiros, pintar. Pode juntar tudo no mesmo pedido."
+        }
+      ]
+    },
+    "form": {
+      "title": "Prefere o formulário?",
+      "subtitle": "Diga o que vai, os andares e a data. Respondemos por email ou telefone em até 1 dia útil.",
+      "district": "De onde → para onde",
+      "message": "O que é preciso levar, andares, elevador e data",
+      "subject": "Porto Clima — mudança / entrega",
+      "placeholder": "Ex.: Porto (Bonfim) → Lisboa"
+    }
   }
 }

@@ -1,19 +1,20 @@
 ---
 import type { Locale } from "../lib/i18n";
-import { t, acPath, localePath } from "../lib/i18n";
+import { t, acPath, localePath, movesPath } from "../lib/i18n";
 import { siteConfig } from "../data/site";
 import { serviceArea } from "../data/service-area";
 import { dualOffer as dualPrice, pricedModels } from "../lib/offer";
 
 interface Props {
   locale: Locale;
-  variant?: "home" | "ac";
+  variant?: "home" | "ac" | "moves";
 }
 
 const { locale, variant = "home" } = Astro.props;
 const dict = t(locale);
 const siteUrl = `https://${siteConfig.domain}`;
 const acUrl = `${siteUrl}${acPath(locale)}`;
+const movesUrl = `${siteUrl}${movesPath(locale)}`;
 const homeUrl = `${siteUrl}${localePath(locale)}`;
 const businessId = `${siteUrl}/#business`;
 const dualPackageEur = dualPrice().packageTurnkeyEur;
@@ -103,7 +104,7 @@ const business = {
     name: locale === "pt" ? "Faz-tudo, mudanças, entregas e ar condicionado" : "Handyman, moving, delivery and air-conditioning services",
     itemListElement: dict.home.services.items.map((item) => ({
       "@type": "Offer",
-      url: "link" in item && item.link ? acUrl : `${homeUrl}#servicos`,
+      url: "link" in item && item.link ? acUrl : item.icon === "moving" || item.icon === "courier" ? movesUrl : `${homeUrl}#servicos`,
       itemOffered: {
         "@type": "Service",
         name: item.title,
@@ -145,6 +146,34 @@ const graph =
             position: i + 1,
             name: step.title,
             text: step.text,
+          })),
+        },
+      ]
+    : variant === "moves"
+    ? [
+        business,
+        org,
+        ...[dict.moves.services.moves, dict.moves.services.courier].map((s) => ({
+          "@type": "Service",
+          name: s.title,
+          description: s.items.join("; "),
+          url: movesUrl,
+          provider: { "@id": businessId },
+          areaServed: { "@type": "Country", name: "Portugal" },
+        })),
+        {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: siteConfig.brand, item: homeUrl },
+            { "@type": "ListItem", position: 2, name: dict.footerHome.moves, item: movesUrl },
+          ],
+        },
+        {
+          "@type": "FAQPage",
+          mainEntity: dict.moves.faq.items.map((item) => ({
+            "@type": "Question",
+            name: item.q,
+            acceptedAnswer: { "@type": "Answer", text: item.a },
           })),
         },
       ]

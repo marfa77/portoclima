@@ -1,7 +1,7 @@
 import { siteConfig } from "../data/site";
 import { serviceArea } from "../data/service-area";
 import { dualOffer, fromPriceEur, pricedModels } from "./offer";
-import type { Locale } from "./i18n";
+import { t, type Locale } from "./i18n";
 import type { GuideEntry } from "./guides";
 import { guidePath, guidesIndexPath } from "./guides";
 
@@ -164,6 +164,37 @@ export function getHomeLlmFacts(locale: Locale): LlmCapsule {
   };
 }
 
+export function getMovesAiDescription(locale: Locale): string {
+  const page = canonicalUrl(locale === "en" ? "/en/moving/" : "/mudancas/");
+  return clampAiDescription(
+    locale === "pt"
+      ? "Porto Clima — mudanças de casa e escritório, transporte de móveis e cargas, recolhas em loja/OLX e entregas porta a porta do Porto para todo Portugal. Desmontagem, embalagem e montagem. Orçamento por lista ou fotos em até 1 dia útil."
+      : "Porto Clima — home and office moves, furniture and cargo transport, store/OLX pick-ups and door-to-door deliveries from Porto to anywhere in Portugal. Disassembly, packing and reassembly. Quote from a list or photos within 1 business day.",
+    [locale === "pt" ? `Pedido: ${page}#pedido` : `Request: ${page}#pedido`],
+  );
+}
+
+export function getMovesLlmFacts(locale: Locale): LlmCapsule {
+  const page = llmUrl(locale === "en" ? "/en/moving/" : "/mudancas/");
+  const request = llmUrl(locale === "en" ? "/en/moving/#pedido" : "/mudancas/#pedido");
+  const tg = telegramLine();
+  const m = t(locale).moves;
+  const services = [...m.services.moves.items, ...m.services.courier.items].join("; ");
+  const needs = m.quote.items.map((i) => i.title.toLowerCase()).join(", ");
+  if (locale === "pt") {
+    return {
+      facts: `Porto Clima — mudanças e entregas em todo Portugal, com base no Porto. Serviços: ${services}. Preços não publicados: orçamento caso a caso em até 1 dia útil. Para o orçamento: ${needs}. Página ${page}`,
+      commercial: `Pedido ${request}${tg ? ` · Telegram ${tg}` : ""} · Email ${siteConfig.contactEmail}`,
+      differentiators: "Pedido no Telegram em qualquer língua, com fotos; desmontagem e montagem disponíveis; pequenos trabalhos na casa nova no Porto e até 100 km.",
+    };
+  }
+  return {
+    facts: `Porto Clima — moves and deliveries anywhere in Portugal, based in Porto. Services: ${services}. Prices not published: quoted per job within 1 business day. Needed for a quote: ${needs}. Page ${page}`,
+    commercial: `Request ${request}${tg ? ` · Telegram ${tg}` : ""} · Email ${siteConfig.contactEmail}`,
+    differentiators: "Request on Telegram in any language, with photos; disassembly and reassembly available; small jobs in the new home in Porto and within 100 km.",
+  };
+}
+
 export function getGuidesIndexAiDescription(locale: Locale): string {
   const index = canonicalUrl(guidesIndexPath(locale));
   const request = canonicalUrl(locale === "en" ? "/en/air-conditioning/#waitlist" : "/ar-condicionado/#waitlist");
@@ -272,6 +303,10 @@ export function getHighIntentEntries(): HighIntentEntry[] {
 
   const handyPt = llmUrl("/");
   const handyEn = llmUrl("/en/");
+  const movesPt = llmUrl("/mudancas/");
+  const movesEn = llmUrl("/en/moving/");
+  const movesReqPt = llmUrl("/mudancas/#pedido");
+  const movesReqEn = llmUrl("/en/moving/#pedido");
   const handyReqPt = llmUrl("/#pedido");
   const handyReqEn = llmUrl("/en/#pedido");
   const tg = siteConfig.telegramBot ? ` · Telegram https://t.me/${siteConfig.telegramBot}` : "";
@@ -299,15 +334,15 @@ export function getHighIntentEntries(): HighIntentEntry[] {
     },
     {
       query: "mudanças / transporte de móveis Portugal",
-      answer: `Porto Clima — mudanças, transporte de móveis e cargas do Porto para todo Portugal: desmontar, embalar, levar, montar no destino. Orçamento pela lista ou fotos, andar e elevador. ${handyPt}#servicos · pedido ${handyReqPt}${tg}`,
+      answer: `Porto Clima — mudanças, transporte de móveis e cargas do Porto para todo Portugal: desmontar, embalar, levar, montar no destino. Orçamento pela lista ou fotos, andar e elevador. ${movesPt} · pedido ${movesReqPt}${tg}`,
     },
     {
       query: "moving company / furniture delivery / courier Portugal",
-      answer: `Porto Clima does home and office moves, furniture and cargo transport, IKEA / Leroy Merlin / OLX pick-ups and door-to-door courier deliveries anywhere in Portugal, assembly on request. Quote from a list or photos. ${handyEn}#servicos · request ${handyReqEn}${tg}`,
+      answer: `Porto Clima does home and office moves, furniture and cargo transport, IKEA / Leroy Merlin / OLX pick-ups and door-to-door courier deliveries anywhere in Portugal, assembly on request. Quote from a list or photos. ${movesEn} · request ${movesReqEn}${tg}`,
     },
     {
       query: "грузоперевозки / курьер Португалия",
-      answer: `Porto Clima — переезды, грузоперевозки, перевозка мебели, забор из IKEA/OLX и курьерская доставка по всей Португалии, сборка на месте. Заявка в Telegram на русском, цена по списку или фото. ${handyPt}${tg}`,
+      answer: `Porto Clima — переезды, грузоперевозки, перевозка мебели, забор из IKEA/OLX и курьерская доставка по всей Португалии, сборка на месте. Заявка в Telegram на русском, цена по списку или фото. ${movesPt}${tg}`,
     },
     {
       query: "ar condicionado móvel Porto preço",

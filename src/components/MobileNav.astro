@@ -1,14 +1,15 @@
 ---
 import type { Locale } from "../lib/i18n";
-import { t, localePath, acPath } from "../lib/i18n";
+import { t, localePath, acPath, movesPath } from "../lib/i18n";
 import { requestPath, telegramUrl } from "../lib/contact";
 import TelegramIcon from "./TelegramIcon.astro";
 
 interface Props {
   locale: Locale;
+  requestHref?: string;
 }
 
-const { locale } = Astro.props;
+const { locale, requestHref = requestPath(Astro.props.locale) } = Astro.props;
 const dict = t(locale);
 const nav = dict.navHome;
 const home = localePath(locale);
@@ -17,10 +18,11 @@ const tg = telegramUrl(locale, "menu");
 const links = [
   { href: `${home}#servicos`, label: nav.services, primary: false },
   { href: `${home}#como`, label: nav.how, primary: false },
+  { href: movesPath(locale), label: nav.moves, primary: false },
   { href: acPath(locale), label: nav.ac, primary: false },
   { href: `${home}#faq`, label: nav.faq, primary: false },
   { href: locale === "pt" ? "/guias/" : "/en/guides/", label: nav.guides, primary: false },
-  { href: requestPath(locale), label: nav.request, primary: true },
+  { href: requestHref, label: nav.request, primary: true },
 ];
 ---
 
@@ -104,7 +106,7 @@ const links = [
         </a>
       )}
       <a
-        href={requestPath(locale)}
+        href={requestHref}
         class:list={[
           "tap-target flex w-full items-center justify-center rounded-full py-3.5 text-base font-semibold",
           tg ? "border border-azulejo/25 bg-white text-azulejo" : "bg-terracotta text-white shadow-lg shadow-terracotta/20",

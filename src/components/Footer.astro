@@ -1,6 +1,6 @@
 ---
 import type { Locale } from "../lib/i18n";
-import { t, localePath, acPath } from "../lib/i18n";
+import { t, localePath, acPath, movesPath } from "../lib/i18n";
 import { siteConfig } from "../data/site";
 import { guidesIndexPath } from "../lib/guides";
 import { privacyPath } from "../lib/legal";
@@ -38,6 +38,7 @@ const linkClass = "text-azulejo hover:underline";
         <li><a href={mailto} class={linkClass}>{dict.footer.email}</a></li>
         <li><a href={requestPath(locale)} class={linkClass}>{dict.footer.request}</a></li>
         <li><a href={`${localePath(locale)}#servicos`} class={linkClass}>{f.services}</a></li>
+        <li><a href={movesPath(locale)} class={linkClass}>{f.moves}</a></li>
         <li><a href={acPath(locale)} class={linkClass}>{f.ac}</a></li>
         <li><a href={guidesIndexPath(locale)} class={linkClass}>{dict.footer.guides}</a></li>
         <li><a href={privacyPath(locale)} class={linkClass}>{dict.footer.privacy}</a></li>
