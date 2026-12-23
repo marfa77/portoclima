@@ -318,6 +318,7 @@
     "title": "Request installation",
     "subtitle": "Leave your details — we reply within 1 business day with price, recommended model and survey date.",
     "contactDirect": "Prefer email?",
+    "contactWhatsApp": "Or reach us on WhatsApp:",
     "name": "Name",
     "email": "Email",
     "phone": "Mobile",
@@ -362,6 +363,7 @@
     "guides": "Guides",
     "privacy": "Privacy",
     "email": "contacto@climaporto.pt",
+    "whatsapp": "WhatsApp",
     "legal": "A new project in Porto. Company registration is under way; the NIF (tax number) will be published here.",
     "credit": "Site by webmorp.art"
   },
@@ -658,6 +660,12 @@
       "title": "Fastest: Telegram",
       "text": "Write in your language, send photos — your request is saved in 2 minutes.",
       "cta": "Open the bot"
+    },
+    "whatsapp": {
+      "title": "WhatsApp Business",
+      "text": "Message us or send job photos — we reply during business hours.",
+      "cta": "Open WhatsApp",
+      "short": "WhatsApp"
     },
     "faq": {
       "title": "FAQ",

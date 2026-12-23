@@ -2,6 +2,7 @@
 import type { Locale } from "../lib/i18n";
 import { t, localePath, acPath } from "../lib/i18n";
 import { siteConfig } from "../data/site";
+import { whatsappDisplay, whatsappUrl } from "../lib/contact";
 
 interface Props {
   locale: Locale;
@@ -11,6 +12,7 @@ const { locale } = Astro.props;
 const dict = t(locale);
 const prefix = locale === "en" ? "/en" : "";
 const mailto = `mailto:${siteConfig.contactEmail}`;
+const wa = whatsappUrl();
 ---
 
 <section class="mt-10 rounded-2xl border border-azulejo/30 bg-gradient-to-br from-cream to-white p-6 card-shadow">
@@ -69,6 +71,16 @@ const mailto = `mailto:${siteConfig.contactEmail}`;
     >
       {siteConfig.contactEmail}
     </a>
+    {wa && (
+      <a
+        href={wa}
+        class="inline-flex rounded-full border border-[#25D366]/40 bg-[#25D366]/10 px-5 py-2.5 text-sm font-semibold text-[#128C7E] hover:bg-[#25D366]/15"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {dict.footer.whatsapp} {whatsappDisplay(locale)}
+      </a>
+    )}
   </div>
   <p class="mt-4 text-xs text-ink-muted">{dict.guides.priceDisclaimer}</p>
 </section>

@@ -1,8 +1,9 @@
 ---
 import type { Locale } from "../../lib/i18n";
 import { t } from "../../lib/i18n";
-import { telegramUrl } from "../../lib/contact";
+import { telegramUrl, whatsappUrl } from "../../lib/contact";
 import TelegramIcon from "../TelegramIcon.astro";
+import WhatsAppIcon from "../WhatsAppIcon.astro";
 import ServiceIcon from "../ServiceIcon.astro";
 import PriceList from "../PriceList.astro";
 import WaitlistForm from "../WaitlistForm.astro";
@@ -15,6 +16,8 @@ const { locale } = Astro.props;
 const m = t(locale).moves;
 const tgHero = telegramUrl(locale, "moves_hero");
 const tgQuote = telegramUrl(locale, "moves_quote");
+const wa = whatsappUrl();
+const waShort = t(locale).home.whatsapp.short;
 const lists = [
   { icon: "moving", ...m.services.moves },
   { icon: "courier", ...m.services.courier },
@@ -34,6 +37,18 @@ const tgClass =
           <a href={tgHero} class={tgClass} data-tg-cta="moves_hero">
             <TelegramIcon />
             {m.hero.cta}
+          </a>
+        )}
+        {wa && (
+          <a
+            href={wa}
+            class="tap-target inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#25D366] px-7 py-3.5 text-base font-semibold text-white transition hover:bg-[#20BD5A]"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-wa-cta="moves_hero"
+          >
+            <WhatsAppIcon />
+            {waShort}
           </a>
         )}
         <a

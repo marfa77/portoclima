@@ -13,7 +13,7 @@ Static Astro → GitHub Pages → climaporto.pt.
 - Model data: `src/data/models.json`
 - Telegram intake bot (`bot/`) — set `telegramBot` in `src/data/site.ts` to show the Telegram buttons
 - Formspree request form + email CTA (`contacto@climaporto.pt`)
-- WhatsApp CTA gated behind `whatsappEnabled` in `src/data/site.ts` (off until real number)
+- WhatsApp Business CTA gated behind `whatsappEnabled` in `src/data/site.ts`
 - Plausible (config in `src/data/site.ts`)
 
 ## Before launch
@@ -21,7 +21,7 @@ Static Astro → GitHub Pages → climaporto.pt.
 Edit `src/data/site.ts`:
 
 - `formspreeId` — create form at [formspree.io](https://formspree.io)
-- `whatsapp` + `whatsappEnabled: true` — when a real PT mobile number is ready
+- `whatsapp` + `whatsappEnabled: true` — WhatsApp Business (`+351 931 816 176`, https://wa.me/351931816176)
 - `plausibleDomain` — or disable
 - `domain` / `public/CNAME` — final domain
 

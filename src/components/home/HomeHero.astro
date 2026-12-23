@@ -1,9 +1,10 @@
 ---
 import type { Locale } from "../../lib/i18n";
 import { t } from "../../lib/i18n";
-import { requestPath, telegramUrl } from "../../lib/contact";
+import { requestPath, telegramUrl, whatsappUrl } from "../../lib/contact";
 import { serviceArea } from "../../data/service-area";
 import TelegramIcon from "../TelegramIcon.astro";
+import WhatsAppIcon from "../WhatsAppIcon.astro";
 
 interface Props {
   locale: Locale;
@@ -12,6 +13,8 @@ interface Props {
 const { locale } = Astro.props;
 const h = t(locale).home.hero;
 const tg = telegramUrl(locale, "hero");
+const wa = whatsappUrl();
+const waCopy = t(locale).home.whatsapp;
 const area = locale === "pt" ? serviceArea.detailPt : serviceArea.detailEn;
 ---
 
@@ -35,11 +38,23 @@ const area = locale === "pt" ? serviceArea.detailPt : serviceArea.detailEn;
             {h.ctaTelegram}
           </a>
         )}
+        {wa && (
+          <a
+            href={wa}
+            class="tap-target inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#25D366] px-7 py-3.5 text-base font-semibold text-white shadow-lg shadow-[#25D366]/25 transition hover:bg-[#20BD5A]"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-wa-cta="hero"
+          >
+            <WhatsAppIcon />
+            {waCopy.short}
+          </a>
+        )}
         <a
           href={requestPath(locale)}
           class:list={[
             "tap-target inline-flex min-h-12 items-center justify-center rounded-full px-7 py-3.5 text-base font-semibold transition",
-            tg
+            tg || wa
               ? "border border-ink/15 bg-white/60 text-ink hover:border-azulejo hover:text-azulejo"
               : "bg-terracotta text-white shadow-lg shadow-terracotta/20 hover:bg-terracotta-dark",
           ]}

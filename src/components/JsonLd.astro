@@ -2,6 +2,7 @@
 import type { Locale } from "../lib/i18n";
 import { t, acPath, localePath, movesPath } from "../lib/i18n";
 import { siteConfig } from "../data/site";
+import { whatsappTel, whatsappUrl } from "../lib/contact";
 import { serviceArea } from "../data/service-area";
 import { dualOffer as dualPrice, pricedModels } from "../lib/offer";
 
@@ -83,6 +84,9 @@ const areaServed = [
   { "@type": "Country", name: "Portugal" },
 ];
 
+const waLink = whatsappUrl();
+const waPhone = siteConfig.whatsappEnabled ? whatsappTel() : undefined;
+
 const business = {
   "@type": ["HomeAndConstructionBusiness", "MovingCompany", "HVACBusiness"],
   "@id": businessId,
@@ -91,6 +95,8 @@ const business = {
   description: dict.meta.description,
   url: `${siteUrl}/`,
   email: siteConfig.contactEmail,
+  ...(waPhone ? { telephone: waPhone } : {}),
+  ...(waLink ? { sameAs: [waLink] } : {}),
   areaServed,
   priceRange: "€€",
   knowsLanguage: ["pt", "en", "ru", "uk", "es", "fr"],
@@ -125,6 +131,8 @@ const org = {
   alternateName: siteConfig.formerBrand,
   url: `${siteUrl}/`,
   email: siteConfig.contactEmail,
+  ...(waPhone ? { telephone: waPhone } : {}),
+  ...(waLink ? { sameAs: [waLink] } : {}),
 };
 
 const graph =

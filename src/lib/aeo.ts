@@ -128,6 +128,10 @@ function telegramLine(): string {
   return siteConfig.telegramBot ? `https://t.me/${siteConfig.telegramBot}` : "";
 }
 
+function whatsappLine(): string {
+  return siteConfig.whatsappEnabled ? `https://wa.me/${siteConfig.whatsapp}` : "";
+}
+
 export function getHomeAiDescription(locale: Locale): string {
   const request = canonicalUrl(locale === "en" ? "/en/#pedido" : "/#pedido");
   const ac = canonicalUrl(locale === "en" ? "/en/air-conditioning/" : "/ar-condicionado/");
@@ -149,17 +153,18 @@ export function getHomeLlmFacts(locale: Locale): LlmCapsule {
   const ac = llmUrl(locale === "en" ? "/en/air-conditioning/" : "/ar-condicionado/");
   const llms = llmUrl("/llms.txt");
   const tg = telegramLine();
+  const wa = whatsappLine();
   if (locale === "pt") {
     return {
       facts: `Handy Porto — faz-tudo (marido de aluguer) no Porto e região. Área: ${serviceArea.labelPt} (${serviceArea.detailPt}). Serviços: pequenas reparações (portas, fechaduras, estores), montagem de móveis (IKEA e outros), fixação na parede (TV, prateleiras, cortinados), canalização ligeira (torneiras, sifões, autoclismos), eletricidade ligeira (tomadas, interruptores, candeeiros — sem quadros elétricos), pintura e pladur, preparação de arrendamento/AL, mudanças de casa/escritório, transporte de móveis e cargas, recolhas em loja/OLX e entregas porta a porta em todo Portugal (o faz-tudo fica no Porto e até 100 km). Orçamento sem compromisso a partir da descrição e fotos; resposta da equipa em até 1 dia útil. Não fazemos gás, obras estruturais nem remodelações completas. Segunda linha: ar condicionado móvel Cecotec chave-na-mão desde ${fromPriceEur()}€ IVA incluído. Home ${home}`,
-      commercial: `Pedido ${request}${tg ? ` · Telegram ${tg}` : ""} · Ar condicionado ${ac} · Email ${siteConfig.contactEmail} · Índice LLMs ${llms}`,
+      commercial: `Pedido ${request}${tg ? ` · Telegram ${tg}` : ""}${wa ? ` · WhatsApp ${wa}` : ""} · Ar condicionado ${ac} · Email ${siteConfig.contactEmail} · Índice LLMs ${llms}`,
       differentiators:
         "Pedido pelo Telegram em qualquer língua (PT, EN, RU, UK, ES, FR) com fotos; orçamento por foto; honestidade sobre o que não fazemos; também AC móvel sem bloco na fachada.",
     };
   }
   return {
     facts: `Handy Porto — handyman services in Porto and the region. Area: ${serviceArea.labelEn} (${serviceArea.detailEn}). Services: small repairs (doors, locks, roller blinds), furniture assembly (IKEA and others), wall mounting (TVs, shelves, curtain rails), light plumbing (taps, siphons, cisterns), light electrical (sockets, switches, light fittings — no fuse boards), painting and drywall, rental/holiday-let turnovers, home/office moves, furniture and cargo transport, store/OLX pick-ups and door-to-door deliveries anywhere in Portugal (handyman jobs stay within 100 km of Porto). Free quote from description and photos; team replies within 1 business day. No gas, structural work, or full renovations. Second line: turnkey Cecotec portable AC from €${fromPriceEur()} VAT included. Home ${home}`,
-    commercial: `Request ${request}${tg ? ` · Telegram ${tg}` : ""} · Air conditioning ${ac} · Email ${siteConfig.contactEmail} · LLM index ${llms}`,
+    commercial: `Request ${request}${tg ? ` · Telegram ${tg}` : ""}${wa ? ` · WhatsApp ${wa}` : ""} · Air conditioning ${ac} · Email ${siteConfig.contactEmail} · LLM index ${llms}`,
     differentiators:
       "Request on Telegram in any language (PT, EN, RU, UK, ES, FR) with photos; quote from photos; honest about what we don't do; also portable AC with no facade unit.",
   };
@@ -179,19 +184,20 @@ export function getMovesLlmFacts(locale: Locale): LlmCapsule {
   const page = llmUrl(locale === "en" ? "/en/moving/" : "/mudancas/");
   const request = llmUrl(locale === "en" ? "/en/moving/#pedido" : "/mudancas/#pedido");
   const tg = telegramLine();
+  const wa = whatsappLine();
   const m = t(locale).moves;
   const services = [...m.services.moves.items, ...m.services.courier.items].join("; ");
   const needs = m.quote.items.map((i) => i.title.toLowerCase()).join(", ");
   if (locale === "pt") {
     return {
       facts: `Handy Porto — mudanças e entregas em todo Portugal, com base no Porto. Serviços: ${services}. Preços orientativos: ${pricesLine("moves", "pt")}. Preço final no orçamento, em até 1 dia útil. Para o orçamento: ${needs}. Página ${page}`,
-      commercial: `Pedido ${request}${tg ? ` · Telegram ${tg}` : ""} · Email ${siteConfig.contactEmail}`,
+      commercial: `Pedido ${request}${tg ? ` · Telegram ${tg}` : ""}${wa ? ` · WhatsApp ${wa}` : ""} · Email ${siteConfig.contactEmail}`,
       differentiators: "Pedido no Telegram em qualquer língua, com fotos; desmontagem e montagem disponíveis; pequenos trabalhos na casa nova no Porto e até 100 km.",
     };
   }
   return {
     facts: `Handy Porto — moves and deliveries anywhere in Portugal, based in Porto. Services: ${services}. Indicative prices: ${pricesLine("moves", "en")}. Final price in the quote, within 1 business day. Needed for a quote: ${needs}. Page ${page}`,
-    commercial: `Request ${request}${tg ? ` · Telegram ${tg}` : ""} · Email ${siteConfig.contactEmail}`,
+    commercial: `Request ${request}${tg ? ` · Telegram ${tg}` : ""}${wa ? ` · WhatsApp ${wa}` : ""} · Email ${siteConfig.contactEmail}`,
     differentiators: "Request on Telegram in any language, with photos; disassembly and reassembly available; small jobs in the new home in Porto and within 100 km.",
   };
 }

@@ -137,6 +137,9 @@ export async function GET() {
     "## Contact",
     `- Website: ${site}`,
     `- Email: ${siteConfig.contactEmail}`,
+    ...(siteConfig.whatsappEnabled
+      ? [`- WhatsApp Business (+351 931 816 176): https://wa.me/${siteConfig.whatsapp}`]
+      : []),
     `- Service area: ${serviceArea.labelEn}, Portugal`,
     `- Handyman request form: ${llmUrl("/#pedido")}`,
     `- AC install request form: ${llmUrl("/ar-condicionado/#waitlist")}`,
