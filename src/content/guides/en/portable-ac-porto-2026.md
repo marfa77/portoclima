@@ -33,7 +33,7 @@ hero_credit:
   url: https://www.pexels.com/photo/facade-of-an-apartment-building-with-balconies-in-porto-portugal-23512237/
 faq:
   - q: "How much does portable AC cost in Porto in 2026?"
-    a: "With Porto Clima curated install, fixed turnkey packages are €794 (up to 20 m²), €931 (up to 26 m²) and €1,065 (up to 28 m²), VAT included. They cover the Cecotec unit, delivery, survey, window kit, insulation and same-day commissioning. We confirm stock and price on survey before booking."
+    a: "With Handy Porto curated install, fixed turnkey packages are €794 (up to 20 m²), €931 (up to 26 m²) and €1,065 (up to 28 m²), VAT included. They cover the Cecotec unit, delivery, survey, window kit, insulation and same-day commissioning. We confirm stock and price on survey before booking."
   - q: "Can I install portable AC in a rented flat in Porto?"
     a: "In most cases yes, as long as you do not drill the facade or permanently alter window frames. We use a removable window seal kit — ideal when landlords will not approve a fixed split. See our rental guide for the landlord email template."
   - q: "Is portable AC enough for Porto summers?"
@@ -58,7 +58,7 @@ official_sources:
 llm_facts:
   - "Officially: energy label and efficiency class are on each unit's DGEG/ADENE datasheet."
   - "In practice: in Porto, window sealing matters more than box BTU alone."
-  - "Porto Clima installs within 100 km of Porto."
+  - "Handy Porto installs within 100 km of Porto."
   - "Fixed 2026 turnkey prices: €794 / €931 / €1,065 VAT included — confirm on survey."
   - "Same-day install with removable window kit — no drilling (default), no facade works."
   - "Single product line: Cecotec ForceClima Soundless Heating Connected."
@@ -104,7 +104,7 @@ We work **within 100 km of Porto** — not the Algarve or distant inland Portuga
 
 ## How to choose BTU for your flat
 
-| Usable area | Recommended BTU | Porto Clima turnkey |
+| Usable area | Recommended BTU | Handy Porto turnkey |
 |-------------|-----------------|---------------------|
 | Up to 20 m² (bedroom) | 9,000 | €794 |
 | Up to 26 m² (living room) | 12,000 | €931 |

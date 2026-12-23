@@ -1,0 +1,33 @@
+---
+import type { Locale } from "../../lib/i18n";
+import { t } from "../../lib/i18n";
+import { siteConfig } from "../../data/site";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const a = t(locale).home.about;
+---
+
+<section id="quem-somos" class="border-t border-stone-200/80 px-4 py-16 sm:px-6 sm:py-20">
+  <div class="mx-auto grid max-w-5xl gap-10 lg:grid-cols-2 lg:gap-14">
+    <div>
+      <h2 class="font-display text-3xl font-semibold text-ink sm:text-4xl">{a.title}</h2>
+      <p class="mt-4 text-lg leading-relaxed text-ink-muted">{a.lead}</p>
+      <p class="mt-6 text-sm leading-relaxed text-ink-muted">
+        {a.note}{" "}
+        <a href={`mailto:${siteConfig.contactEmail}`} class="text-azulejo underline">{siteConfig.contactEmail}</a>
+      </p>
+    </div>
+    <dl class="divide-y divide-stone-300/70 self-start border-y border-stone-300/70">
+      {a.points.map((point) => (
+        <div class="py-4">
+          <dt class="font-semibold text-ink">{point.title}</dt>
+          <dd class="mt-1 text-ink-muted">{point.text}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>

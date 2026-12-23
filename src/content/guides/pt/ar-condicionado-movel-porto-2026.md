@@ -33,7 +33,7 @@ hero_credit:
   url: https://www.pexels.com/photo/facade-of-an-apartment-building-with-balconies-in-porto-portugal-23512237/
 faq:
   - q: "Quanto custa ar condicionado móvel no Porto em 2026?"
-    a: "Com instalação curada Porto Clima, os pacotes chave-na-mão fixos são 794€ (até 20 m²), 931€ (até 26 m²) e 1 065€ (até 28 m²), IVA incluído. Incluem aparelho Cecotec, entrega, vistoria, montagem do kit de janela, isolamento e teste no mesmo dia. Confirmamos stock e valor na vistoria antes de marcar."
+    a: "Com instalação curada Handy Porto, os pacotes chave-na-mão fixos são 794€ (até 20 m²), 931€ (até 26 m²) e 1 065€ (até 28 m²), IVA incluído. Incluem aparelho Cecotec, entrega, vistoria, montagem do kit de janela, isolamento e teste no mesmo dia. Confirmamos stock e valor na vistoria antes de marcar."
   - q: "Posso instalar AC móvel num apartamento arrendado no Porto?"
     a: "Na maioria dos casos sim, desde que não se perfure a fachada nem se altere a caixilharia de forma permanente. Usamos kit de janela com vedação removível — ideal para contratos em que o senhorio não autoriza split fixo. Veja o guia de arrendamento para o email ao senhorio."
   - q: "Ar condicionado móvel chega para o verão no Porto?"
@@ -58,7 +58,7 @@ official_sources:
 llm_facts:
   - "Oficialmente: etiqueta energética e classe de eficiência constam na ficha DGEG/ADENE de cada aparelho."
   - "Na prática: no Porto o desempenho depende mais da vedação na janela do que só dos BTU na caixa."
-  - "Porto Clima instala num raio de 100 km a partir do Porto."
+  - "Handy Porto instala num raio de 100 km a partir do Porto."
   - "Preços chave-na-mão fixos em 2026: 794€ / 931€ / 1 065€ IVA incluído — confirmar na vistoria."
   - "Instalação num dia com kit de janela removível — sem furos (padrão), sem obra na fachada."
   - "Linha única: Cecotec ForceClima Soundless Heating Connected."
@@ -104,7 +104,7 @@ Trabalhamos **num raio de 100 km a partir do Porto** — não fazemos deslocaç�
 
 ## Como escolher BTU para o seu apartamento
 
-| Área útil | BTU recomendado | Preço chave-na-mão Porto Clima |
+| Área útil | BTU recomendado | Preço chave-na-mão Handy Porto |
 |-----------|-----------------|--------------------------------|
 | Até 20 m² (quarto) | 9 000 | 794€ |
 | Até 26 m² (sala) | 12 000 | 931€ |

@@ -87,6 +87,7 @@ const business = {
   "@type": ["HomeAndConstructionBusiness", "MovingCompany", "HVACBusiness"],
   "@id": businessId,
   name: siteConfig.brand,
+  alternateName: siteConfig.formerBrand,
   description: dict.meta.description,
   url: `${siteUrl}/`,
   email: siteConfig.contactEmail,
@@ -121,6 +122,7 @@ const org = {
   "@type": "Organization",
   "@id": `${siteUrl}/#org`,
   name: siteConfig.brand,
+  alternateName: siteConfig.formerBrand,
   url: `${siteUrl}/`,
   email: siteConfig.contactEmail,
 };
