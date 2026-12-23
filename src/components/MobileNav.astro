@@ -1,8 +1,9 @@
 ---
 import type { Locale } from "../lib/i18n";
 import { t, localePath, acPath, movesPath } from "../lib/i18n";
-import { requestPath, telegramUrl } from "../lib/contact";
+import { requestPath, telegramUrl, whatsappUrl } from "../lib/contact";
 import TelegramIcon from "./TelegramIcon.astro";
+import WhatsAppIcon from "./WhatsAppIcon.astro";
 
 interface Props {
   locale: Locale;
@@ -14,6 +15,8 @@ const dict = t(locale);
 const nav = dict.navHome;
 const home = localePath(locale);
 const tg = telegramUrl(locale, "menu");
+const wa = whatsappUrl();
+const waLabel = dict.home.whatsapp.short;
 
 const links = [
   { href: `${home}#servicos`, label: nav.services, primary: false },
@@ -105,11 +108,24 @@ const links = [
           {dict.home.hero.ctaTelegram}
         </a>
       )}
+      {wa && (
+        <a
+          href={wa}
+          class="tap-target mb-3 flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] py-3.5 text-base font-semibold text-white"
+          data-mobile-nav-link
+          data-wa-cta="menu"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <WhatsAppIcon />
+          {waLabel}
+        </a>
+      )}
       <a
         href={requestHref}
         class:list={[
           "tap-target flex w-full items-center justify-center rounded-full py-3.5 text-base font-semibold",
-          tg ? "border border-azulejo/25 bg-white text-azulejo" : "bg-terracotta text-white shadow-lg shadow-terracotta/20",
+          tg || wa ? "border border-azulejo/25 bg-white text-azulejo" : "bg-terracotta text-white shadow-lg shadow-terracotta/20",
         ]}
         data-mobile-nav-link
       >

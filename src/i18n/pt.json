@@ -318,6 +318,7 @@
     "title": "Pedido de instalação",
     "subtitle": "Deixe contacto — respondemos em até 24 horas úteis com preço, modelo recomendado e data de vistoria.",
     "contactDirect": "Prefere email direto?",
+    "contactWhatsApp": "Ou contacte-nos no WhatsApp:",
     "name": "Nome",
     "email": "Email",
     "phone": "Telemóvel",
@@ -362,6 +363,7 @@
     "guides": "Guias",
     "privacy": "Privacidade",
     "email": "contacto@climaporto.pt",
+    "whatsapp": "WhatsApp",
     "legal": "Empresa em constituição — publicaremos o NIF após o registo ENI.",
     "credit": "Site by webmorp.art"
   },
@@ -657,6 +659,12 @@
       "title": "O mais rápido: Telegram",
       "text": "Escreva na sua língua, envie fotos — o pedido fica guardado em 2 minutos.",
       "cta": "Abrir o bot"
+    },
+    "whatsapp": {
+      "title": "WhatsApp Business",
+      "text": "Envie mensagem ou fotos do trabalho — respondemos em horário útil.",
+      "cta": "Abrir WhatsApp",
+      "short": "WhatsApp"
     },
     "faq": {
       "title": "Perguntas frequentes",

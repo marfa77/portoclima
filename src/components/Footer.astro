@@ -4,7 +4,7 @@ import { t, localePath, acPath, movesPath } from "../lib/i18n";
 import { siteConfig } from "../data/site";
 import { guidesIndexPath } from "../lib/guides";
 import { privacyPath } from "../lib/legal";
-import { requestPath, telegramUrl } from "../lib/contact";
+import { requestPath, telegramUrl, whatsappDisplay, whatsappUrl } from "../lib/contact";
 
 interface Props {
   locale: Locale;
@@ -13,8 +13,7 @@ interface Props {
 const { locale } = Astro.props;
 const dict = t(locale);
 const f = dict.footerHome;
-const showWhatsApp = siteConfig.whatsappEnabled;
-const wa = `https://wa.me/${siteConfig.whatsapp}`;
+const wa = whatsappUrl();
 const mailto = `mailto:${siteConfig.contactEmail}`;
 const tg = telegramUrl(locale, "footer");
 const linkClass = "text-azulejo hover:underline";
@@ -42,9 +41,11 @@ const linkClass = "text-azulejo hover:underline";
         <li><a href={acPath(locale)} class={linkClass}>{f.ac}</a></li>
         <li><a href={guidesIndexPath(locale)} class={linkClass}>{dict.footer.guides}</a></li>
         <li><a href={privacyPath(locale)} class={linkClass}>{dict.footer.privacy}</a></li>
-        {showWhatsApp && (
+        {wa && (
           <li>
-            <a href={wa} class={linkClass} target="_blank" rel="noopener">WhatsApp</a>
+            <a href={wa} class={linkClass} target="_blank" rel="noopener noreferrer">
+              {dict.footer.whatsapp} ({whatsappDisplay(locale)})
+            </a>
           </li>
         )}
       </ul>
