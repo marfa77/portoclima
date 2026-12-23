@@ -1,4 +1,4 @@
-# Porto Clima — handyman + portable AC (Porto & 100 km)
+# Handy Porto — handyman + portable AC (Porto & 100 km)
 
 Main line: handyman services in Porto and the region (home page `/`, `/en/`).
 Second line: turnkey portable AC installs (`/ar-condicionado/`, `/en/air-conditioning/`).

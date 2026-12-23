@@ -11,7 +11,7 @@ import { getGuidesIndexAiDescription, getGuidesIndexLlmFacts } from "../../lib/a
 const locale = "pt";
 const dict = t(locale);
 const guides = await getGuides(locale);
-const title = `${dict.guides.indexTitle} — Porto Clima`;
+const title = `${dict.guides.indexTitle} — Handy Porto`;
 const description = dict.guides.indexDescription;
 const aeo = getGuidesIndexLlmFacts(locale);
 ---
@@ -34,7 +34,7 @@ const aeo = getGuidesIndexLlmFacts(locale);
     <Breadcrumbs
       class="mb-6"
       items={[
-        { name: "Porto Clima", href: localePath(locale) },
+        { name: "Handy Porto", href: localePath(locale) },
         { name: dict.guides.indexTitle, href: guidesIndexPath(locale) },
       ]}
     />

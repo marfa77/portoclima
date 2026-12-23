@@ -5,6 +5,7 @@ import { telegramUrl, whatsappUrl } from "../../lib/contact";
 import TelegramIcon from "../TelegramIcon.astro";
 import WhatsAppIcon from "../WhatsAppIcon.astro";
 import ServiceIcon from "../ServiceIcon.astro";
+import PriceList from "../PriceList.astro";
 import WaitlistForm from "../WaitlistForm.astro";
 
 interface Props {
@@ -101,7 +102,9 @@ const tgClass =
   </div>
 </section>
 
-<section id="orcamento" class="border-t border-stone-200/80 px-4 py-16 sm:px-6 sm:py-20">
+<PriceList locale={locale} page="moves" />
+
+<section id="orcamento" class="border-t border-stone-200/80 bg-white px-4 py-16 sm:px-6 sm:py-20">
   <div class="mx-auto grid max-w-5xl gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
     <div>
       <h2 class="font-display text-3xl font-semibold text-ink sm:text-4xl">{m.quote.title}</h2>
@@ -128,7 +131,7 @@ const tgClass =
   </div>
 </section>
 
-<section id="faq" class="border-t border-stone-200/80 bg-white px-4 py-16 sm:px-6 sm:py-20">
+<section id="faq" class="border-t border-stone-200/80 px-4 py-16 sm:px-6 sm:py-20">
   <div class="mx-auto max-w-3xl">
     <h2 class="font-display text-3xl font-semibold text-ink sm:text-4xl">{m.faq.title}</h2>
     <div class="mt-8 divide-y divide-stone-200">

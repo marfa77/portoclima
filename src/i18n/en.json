@@ -1,11 +1,11 @@
 {
   "meta": {
-    "title": "Porto Clima — Handyman in Porto, moves and deliveries across Portugal, air conditioning",
-    "description": "Handyman services in Porto and within 100 km: repairs, furniture assembly, wall mounting, light plumbing and electrical, painting. Moves, freight and deliveries anywhere in Portugal. Send a photo on Telegram and get a quote. We also install portable air conditioning."
+    "title": "Handyman in Porto, moves and deliveries | Handy Porto",
+    "description": "Repairs, furniture assembly and painting in Porto and within 100 km. Moves and deliveries across Portugal. Send a photo on Telegram and get a quote."
   },
   "nav": {
     "models": "Models",
-    "niche": "Our niche",
+    "niche": "Our choice",
     "install": "Installation",
     "compare": "Compare",
     "faq": "FAQ",
@@ -19,7 +19,7 @@
     "menuClose": "Close menu"
   },
   "hero": {
-    "brand": "Porto Clima",
+    "brand": "Handy Porto",
     "eyebrow": "Portable AC · install included · Porto & 100 km region",
     "serviceArea": "Porto at the centre — 100 km radius",
     "serviceAreaDetail": "Porto, Greater Porto (Gaia, Matosinhos, Maia, Gondomar, Valongo, Vila do Conde, Póvoa), Braga, Guimarães, Famalicão, Barcelos, Aveiro, Viana do Castelo, Espinho, Feira, Penafiel, Marco de Canaveses and towns within 100 km of Porto",
@@ -91,16 +91,16 @@
     ],
     "compareLink": "Detailed split comparison →",
     "quote": "One unit. Four seasons. One price. Zero facade block.",
-    "quoteSub": "That is what you buy from us — not «another e-commerce SKU».",
+    "quoteSub": "That is what you buy from us: the unit already installed and tested.",
     "ctaPricing": "See fixed prices",
     "ctaRequest": "Request survey"
   },
   "manifest": {
-    "title": "Our niche — few SKUs, but the right ones",
+    "title": "Few models, but the right ones",
     "p1": "Monobloc portable AC only — no splits, no forty-brand catalogue. Three Cecotec ForceClima Soundless Heating Connected sizes, all with heat pump, dehumidification and WiFi.",
     "p2": "We chose one manufacturer with a full line on cecotec.pt: transparent PT pricing, same warranty, same support. Simpler than mixing Ballu, Electrolux and Olimpia from different wholesalers.",
     "p3": "Three sizes as Cecotec states them: up to 20, 26 and 28 m². Above that we say two units or a split — we don't stretch the brochure area.",
-    "disclaimer": "3 models because we tested the line — we don't resell everything on the marketplace."
+    "disclaimer": "Three models, one for each room size."
   },
   "advantages": {
     "eyebrow": "Pick your model",
@@ -194,7 +194,7 @@
       }
     ],
     "videoTitle": "ForceClima 9500 Soundless Heating Connected — official Cecotec video",
-    "videoCaption": "Manufacturer video (window kit included). Porto Clima install adds insulated duct, discreet finish and on-site noise measurement."
+    "videoCaption": "Manufacturer video (window kit included). Handy Porto install adds insulated duct, discreet finish and on-site noise measurement."
   },
   "districts": {
     "title": "Built for northern Portugal — Porto at the centre",
@@ -239,7 +239,7 @@
     "subtitle": "We won't hide it: split is quieter. But in Greater Porto, condo permits and historic facades matter.",
     "headers": [
       "",
-      "Portable (Porto Clima)",
+      "Portable (Handy Porto)",
       "Split"
     ],
     "rows": [
@@ -364,7 +364,7 @@
     "privacy": "Privacy",
     "email": "contacto@climaporto.pt",
     "whatsapp": "WhatsApp",
-    "legal": "Company being registered — we'll publish the NIF after ENI filing.",
+    "legal": "A new project in Porto. Company registration is under way; the NIF (tax number) will be published here.",
     "credit": "Site by webmorp.art"
   },
   "sticky": {
@@ -382,17 +382,17 @@
   },
   "privacy": {
     "eyebrow": "GDPR",
-    "metaTitle": "Privacy Policy — Porto Clima",
-    "metaDescription": "How Porto Clima handles your personal data: request form, Telegram assistant, Plausible analytics, GDPR rights and contact.",
+    "metaTitle": "Privacy Policy — Handy Porto",
+    "metaDescription": "How Handy Porto handles your personal data: request form, Telegram assistant, Plausible analytics, GDPR rights and contact.",
     "title": "Privacy Policy",
-    "updated": "Last updated: 22 December 2026",
-    "intro": "Porto Clima (climaporto.pt) complies with the EU General Data Protection Regulation (GDPR). This policy explains what data we collect, why, and your rights.",
+    "updated": "Last updated: 23 December 2026",
+    "intro": "Handy Porto (climaporto.pt) complies with the EU General Data Protection Regulation (GDPR). This policy explains what data we collect, why, and your rights.",
     "sections": [
       {
         "id": "responsavel",
         "title": "1. Data controller",
         "paragraphs": [
-          "Controller: Porto Clima — company being registered in Portugal (NIF/ENI to be published after incorporation).",
+          "Controller: Handy Porto (formerly Porto Clima) — company being registered in Portugal (NIF/ENI to be published after incorporation).",
           "Privacy contact: contacto@climaporto.pt or the form at climaporto.pt.",
           "Service area: Porto at the centre and any town within 100 km. Moves, freight and deliveries: the whole country."
         ]
@@ -418,7 +418,8 @@
         "title": "3. Purpose and legal basis",
         "paragraphs": [
           "We process data to reply to your request, prepare a quote, schedule the job or install, and improve our service.",
-          "Legal basis: your consent (Art. 6(1)(a) GDPR) when submitting the form; and legitimate interest in responding to commercial enquiries (Art. 6(1)(f))."
+          "Legal basis: your consent (Art. 6(1)(a) GDPR) when submitting the form; and legitimate interest in responding to commercial enquiries (Art. 6(1)(f)).",
+          "Sharing with partners: the job may be done by a partner professional. To prepare a quote we may show them the description, photos and town, without your name or contact details. Your name, phone and address are only passed to the partner doing the job, after you accept the quote. We do not sell your data."
         ]
       },
       {
@@ -520,7 +521,7 @@
     ]
   },
   "acMeta": {
-    "title": "Porto Clima — Portable AC in Porto & region (100 km)",
+    "title": "Handy Porto — Portable AC in Porto & region (100 km)",
     "description": "Turnkey portable AC in Porto and within 100 km: from €794, unit −5% vs Cecotec and −15% on install. Cool, dry and heat, no outdoor block on the facade."
   },
   "navHome": {
@@ -542,7 +543,7 @@
       "ctaTelegram": "Message on Telegram",
       "ctaForm": "Leave a request on the site",
       "note": "English, Português, русский, українська… the assistant replies in your language. Free, no-obligation quote.",
-      "chatTitle": "Porto Clima",
+      "chatTitle": "Handy Porto",
       "chatSub": "assistant · replies in seconds",
       "chat": [
         {
@@ -562,7 +563,7 @@
           "text": "Request saved ✅ The team will send a quote within 1 business day. Thanks, Tom!"
         }
       ],
-      "brandLine": "Porto Clima — a better climate at home: we fix what's broken and, when you need it, install the air conditioning."
+      "brandLine": "Handy Porto: we fix what's broken, assemble, move things and, when you need it, install the air conditioning."
     },
     "services": {
       "eyebrow": "What we do",
@@ -643,7 +644,7 @@
         },
         {
           "title": "Job done",
-          "text": "We come on the agreed day with tools and standard materials. No surprises on price.",
+          "text": "The person doing the job comes on the agreed day with tools and standard materials. The price is the one you accepted in the quote.",
           "icon": "done"
         }
       ]
@@ -671,7 +672,11 @@
       "items": [
         {
           "q": "How much does it cost?",
-          "a": "It depends on the job. We send a quote once we've seen the description and photos — no obligation. Portable AC has fixed prices: €794, €931 or €1,065 turnkey."
+          "a": "Small jobs and assembling one piece of furniture: from €40. Moving one item within Greater Porto: from €40. These are indicative; the exact price comes in the quote, once we've seen the description and photos, with no obligation. Portable AC has fixed prices: €794, €931 or €1,065 turnkey."
+        },
+        {
+          "q": "Who does the work?",
+          "a": "Us or a partner professional, depending on the job, the area and the date. We tell you who is coming before you confirm, and only pass your contact details to the partner after you accept the quote."
         },
         {
           "q": "Do you do moves and deliveries?",
@@ -700,12 +705,31 @@
       "subtitle": "Leave your request here — describe the job in the notes. We reply by email or phone within 1 business day.",
       "district": "Where? (moves: from → to)",
       "message": "What needs doing?",
-      "subject": "Porto Clima — request",
+      "subject": "Handy Porto — request",
       "placeholder": "E.g. Porto (Bonfim) or Porto → Lisbon"
+    },
+    "about": {
+      "title": "Who we are",
+      "lead": "Handy Porto is a new project in Porto. We take your request, sort out the details and find who does the job: us or a partner professional.",
+      "points": [
+        {
+          "title": "You know who is coming",
+          "text": "Before you confirm, we tell you who does the job: us or a partner."
+        },
+        {
+          "title": "You decide after the price",
+          "text": "A request commits you to nothing. We only go ahead if you accept the quote."
+        },
+        {
+          "title": "Your contact details stay with us",
+          "text": "We only pass them to the partner doing the job, and only after you accept."
+        }
+      ],
+      "note": "We have no reviews to show yet. When we do, they will be from real customers. Questions:"
     }
   },
   "footerHome": {
-    "tagline": "A better climate at home · handyman in Porto & 100 km · moves and deliveries across Portugal",
+    "tagline": "Handyman in Porto and within 100 km · moves and deliveries across Portugal · portable air conditioning",
     "ac": "Portable air conditioning",
     "services": "Services",
     "telegram": "Telegram",
@@ -713,8 +737,8 @@
   },
   "moves": {
     "meta": {
-      "title": "Moving & furniture transport: Porto and all of Portugal | Porto Clima",
-      "description": "Home and office moves, furniture transport and deliveries from Porto to anywhere in Portugal. We take apart, pack, drive and reassemble. Send a list or photos on Telegram and get a quote within 1 business day."
+      "title": "Moving and furniture transport in Porto | Handy Porto",
+      "description": "Moves, furniture transport and deliveries from Porto to anywhere in Portugal. Send a list or photos on Telegram, get a quote within 1 business day."
     },
     "hero": {
       "eyebrow": "Porto → anywhere in Portugal",
@@ -780,7 +804,11 @@
       "items": [
         {
           "q": "How much does a move cost?",
-          "a": "It depends on distance, volume, floors and assembly. We don't publish a price list: we send a quote for your case within 1 business day, with no obligation."
+          "a": "Within Greater Porto, one item from €40, a studio or 1-bedroom from €250 and a 2-bedroom from €350. Between Porto and Lisbon, one item from €150. These are indicative: distance, volume, floors and assembly all count. We send a quote for your case within 1 business day, with no obligation."
+        },
+        {
+          "q": "Who does the work?",
+          "a": "Us or a partner professional, depending on the job, the area and the date. We tell you who is coming before you confirm, and only pass your contact details to the partner after you accept the quote."
         },
         {
           "q": "Do you transport a single piece of furniture?",
@@ -805,8 +833,17 @@
       "subtitle": "Tell us what is going, the floors and the date. We reply by email or phone within 1 business day.",
       "district": "From → to",
       "message": "What needs to go, floors, lift and date",
-      "subject": "Porto Clima — move / delivery",
+      "subject": "Handy Porto — move / delivery",
       "placeholder": "E.g. Porto (Bonfim) → Lisbon"
     }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The address has changed or doesn't exist. Try one of these:"
+  },
+  "prices": {
+    "title": "Starting prices",
+    "text": "These are indicative prices for simple jobs. Floors without a lift, volume, distance and materials can change the price. The exact amount comes in the quote, before you decide.",
+    "movesLink": "All moving prices"
   }
 }

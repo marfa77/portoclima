@@ -3,7 +3,9 @@ import { serviceArea } from "./service-area";
 
 export const siteConfig = {
   domain: "climaporto.pt",
-  brand: "Porto Clima",
+  brand: "Handy Porto",
+  /** Previous name (until Dec 2026), kept for search engines; the domain still carries it */
+  formerBrand: "Porto Clima",
   /** Update when business email is live */
   contactEmail: "contacto@climaporto.pt",
   serviceAreaLabelPt: serviceArea.labelPt,

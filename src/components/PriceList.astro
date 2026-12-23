@@ -1,0 +1,37 @@
+---
+import type { Locale } from "../lib/i18n";
+import { t, movesPath } from "../lib/i18n";
+import { pricesFor, fromLabel } from "../data/prices";
+
+interface Props {
+  locale: Locale;
+  page: "home" | "moves";
+}
+
+const { locale, page } = Astro.props;
+const p = t(locale).prices;
+const rows = pricesFor(page);
+---
+
+<section id="precos" class="border-t border-stone-200/80 px-4 py-16 sm:px-6 sm:py-20">
+  <div class="mx-auto grid max-w-5xl gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
+    <div>
+      <h2 class="font-display text-3xl font-semibold text-ink sm:text-4xl">{p.title}</h2>
+      <p class="mt-4 leading-relaxed text-ink-muted">{p.text}</p>
+      {page === "home" && (
+        <a href={movesPath(locale, "#precos")} class="mt-4 inline-block font-semibold text-azulejo hover:underline">{p.movesLink} →</a>
+      )}
+    </div>
+    <ul class="divide-y divide-stone-300/70 self-start border-y border-stone-300/70">
+      {rows.map((r) => (
+        <li class="flex items-baseline justify-between gap-6 py-4">
+          <span>
+            <span class="block font-semibold text-ink">{r[locale]}</span>
+            <span class="mt-0.5 block text-sm text-ink-muted">{locale === "pt" ? r.notePt : r.noteEn}</span>
+          </span>
+          <span class="shrink-0 whitespace-nowrap font-semibold tabular-nums text-ink">{fromLabel(r.eur, locale)}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

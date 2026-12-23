@@ -1,8 +1,11 @@
+/* Self-hosted fonts: no visitor data goes to Google */
+@import "@fontsource-variable/dm-sans/opsz.css";
+@import "@fontsource-variable/fraunces/opsz.css";
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Fraunces", Georgia, serif;
-  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --font-body: "DM Sans Variable", system-ui, sans-serif;
   --color-cream: #f7f2ea;
   --color-cream-dark: #ebe3d6;
   --color-ink: #1c1917;

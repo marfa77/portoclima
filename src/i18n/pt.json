@@ -1,11 +1,11 @@
 {
   "meta": {
-    "title": "Porto Clima — Faz-tudo no Porto, mudanças e entregas em todo Portugal, ar condicionado",
-    "description": "Faz-tudo no Porto e até 100 km: reparações, montagem de móveis, fixação na parede, canalização e eletricidade ligeiras, pintura. Mudanças, transporte de cargas e entregas em todo o país. Envie uma foto no Telegram e receba orçamento. Também instalamos ar condicionado móvel."
+    "title": "Faz-tudo no Porto, mudanças e entregas | Handy Porto",
+    "description": "Reparações, montagem de móveis e pintura no Porto e até 100 km. Mudanças e entregas em todo Portugal. Envie uma foto no Telegram e receba orçamento."
   },
   "nav": {
     "models": "Modelos",
-    "niche": "A nossa nicha",
+    "niche": "A nossa escolha",
     "install": "Instalação",
     "compare": "Comparar",
     "faq": "FAQ",
@@ -19,7 +19,7 @@
     "menuClose": "Fechar menu"
   },
   "hero": {
-    "brand": "Porto Clima",
+    "brand": "Handy Porto",
     "eyebrow": "Ar condicionado móvel · instalação incluída · Porto e região 100 km",
     "serviceArea": "Porto no centro — raio de 100 km",
     "serviceAreaDetail": "Porto, Grande Porto (Gaia, Matosinhos, Maia, Gondomar, Valongo, Vila do Conde, Póvoa), Braga, Guimarães, Famalicão, Barcelos, Aveiro, Viana do Castelo, Espinho, Feira, Penafiel, Marco de Canaveses e concelhos até 100 km do Porto",
@@ -91,16 +91,16 @@
     ],
     "compareLink": "Comparação detalhada com split →",
     "quote": "Um aparelho. Quatro estações. Um preço. Zero bloco na fachada.",
-    "quoteSub": "É isto que compra connosco — não «mais um SKU» de e-commerce.",
+    "quoteSub": "É isto que compra connosco: o aparelho já instalado e testado.",
     "ctaPricing": "Ver preços fixos",
     "ctaRequest": "Pedir vistoria"
   },
   "manifest": {
-    "title": "A nossa nicha — poucos SKU, mas os certos",
+    "title": "Poucos modelos, mas os certos",
     "p1": "Só ar condicionado móvel monobloco — nada de split, nada de catálogo de quarenta marcas. Três potências Cecotec ForceClima Soundless Heating Connected, todas com bomba de calor, desumidificação e WiFi.",
     "p2": "Escolhemos um único fabricante com linha completa em cecotec.pt: preços PT transparentes, mesma garantia, mesma assistência. Mais simples do que juntar Ballu, Electrolux e Olimpia de grossistas diferentes.",
     "p3": "Três tamanhos segundo a Cecotec: até 20, 26 e 28 m². Acima disso dizemos duas máquinas ou split — não esticamos a área do folheto.",
-    "disclaimer": "3 modelos porque testámos a linha — não revendemos tudo o que aparece no marketplace."
+    "disclaimer": "Três modelos, um para cada tamanho de divisão."
   },
   "advantages": {
     "eyebrow": "Escolha o modelo",
@@ -194,7 +194,7 @@
       }
     ],
     "videoTitle": "ForceClima 9500 Soundless Heating Connected — vídeo oficial Cecotec",
-    "videoCaption": "Vídeo do fabricante (kit de janela incluído). Na instalação Porto Clima: conduta isolada, acabamento discreto e medição de ruído no local."
+    "videoCaption": "Vídeo do fabricante (kit de janela incluído). Na instalação Handy Porto: conduta isolada, acabamento discreto e medição de ruído no local."
   },
   "districts": {
     "title": "Feito para o Norte — Porto no centro",
@@ -239,7 +239,7 @@
     "subtitle": "Não escondemos: split é mais silencioso. Mas no Grande Porto, permissões de condomínio e fachada histórica contam.",
     "headers": [
       "",
-      "Móvel (Porto Clima)",
+      "Móvel (Handy Porto)",
       "Split"
     ],
     "rows": [
@@ -298,11 +298,11 @@
       },
       {
         "q": "Quando posso instalar?",
-        "a": "Após o pedido, contactamos por email em até 24 horas úteis para marcar vistoria e instalação — em regra em dias úteis. Preços fixos da temporada 2026, confirmados na vistoria."
+        "a": "Após o pedido, contactamos por email em até 1 dia útil para marcar vistoria e instalação — em regra em dias úteis. Preços fixos da temporada 2026, confirmados na vistoria."
       },
       {
         "q": "A empresa já está registada?",
-        "a": "Estamos em constituição — sem NIF publicado até ao registo ENI. Mesmo assim aceitamos pedidos de instalação: respondemos por email em até 24 horas úteis com modelo, preço fixo e data de vistoria. Sinal (50%) só após confirmação da marcação — não pedimos pagamento no formulário."
+        "a": "Estamos em constituição — sem NIF publicado até ao registo ENI. Mesmo assim aceitamos pedidos de instalação: respondemos por email em até 1 dia útil com modelo, preço fixo e data de vistoria. Sinal (50%) só após confirmação da marcação — não pedimos pagamento no formulário."
       },
       {
         "q": "Funciona para aquecer no inverno?",
@@ -316,7 +316,7 @@
   },
   "waitlist": {
     "title": "Pedido de instalação",
-    "subtitle": "Deixe contacto — respondemos em até 24 horas úteis com preço, modelo recomendado e data de vistoria.",
+    "subtitle": "Deixe contacto — respondemos em até 1 dia útil com preço, modelo recomendado e data de vistoria.",
     "contactDirect": "Prefere email direto?",
     "contactWhatsApp": "Ou contacte-nos no WhatsApp:",
     "name": "Nome",
@@ -326,7 +326,7 @@
     "district": "Concelho / localidade (até 100 km do Porto)",
     "message": "Notas (opcional)",
     "submit": "Enviar pedido",
-    "success": "Obrigado — respondemos em até 24 horas úteis por email.",
+    "success": "Obrigado — respondemos em até 1 dia útil por email.",
     "successEmail": "Urgente? Escreva para contacto@climaporto.pt",
     "consentBefore": "Li e aceito a",
     "consentLink": "Política de Privacidade",
@@ -364,7 +364,7 @@
     "privacy": "Privacidade",
     "email": "contacto@climaporto.pt",
     "whatsapp": "WhatsApp",
-    "legal": "Empresa em constituição — publicaremos o NIF após o registo ENI.",
+    "legal": "Projeto novo no Porto. O registo da empresa está em curso; o NIF será publicado aqui.",
     "credit": "Site by webmorp.art"
   },
   "sticky": {
@@ -382,17 +382,17 @@
   },
   "privacy": {
     "eyebrow": "RGPD",
-    "metaTitle": "Política de Privacidade — Porto Clima",
-    "metaDescription": "Como o Porto Clima trata os seus dados pessoais: formulário de pedido, assistente no Telegram, analytics Plausible, direitos RGPD e contacto.",
+    "metaTitle": "Política de Privacidade — Handy Porto",
+    "metaDescription": "Como a Handy Porto trata os seus dados pessoais: formulário de pedido, assistente no Telegram, analytics Plausible, direitos RGPD e contacto.",
     "title": "Política de Privacidade",
-    "updated": "Última atualização: 22 de dezembro de 2026",
-    "intro": "O Porto Clima (climaporto.pt) respeita o Regulamento Geral de Proteção de Dados (RGPD). Esta política explica que dados recolhemos, porquê e quais os seus direitos.",
+    "updated": "Última atualização: 23 de dezembro de 2026",
+    "intro": "A Handy Porto (climaporto.pt) respeita o Regulamento Geral de Proteção de Dados (RGPD). Esta política explica que dados recolhemos, porquê e quais os seus direitos.",
     "sections": [
       {
         "id": "responsavel",
         "title": "1. Responsável pelo tratamento",
         "paragraphs": [
-          "Responsável: Porto Clima — empresa em constituição em Portugal (NIF/ENI a publicar após registo).",
+          "Responsável: Handy Porto (antes Porto Clima) — empresa em constituição em Portugal (NIF/ENI a publicar após registo).",
           "Contacto para privacidade: contacto@climaporto.pt ou formulário em climaporto.pt.",
           "Área de serviço: Porto no centro e qualquer localidade num raio de 100 km. Mudanças, transportes e entregas: todo o país."
         ]
@@ -418,7 +418,8 @@
         "title": "3. Finalidade e base legal",
         "paragraphs": [
           "Tratamos os dados para responder ao seu pedido, preparar orçamento, marcar o trabalho ou a instalação, e melhorar o nosso serviço.",
-          "Base legal: o seu consentimento (art. 6.º, n.º 1, al. a) RGPD) ao enviar o formulário; e interesse legítimo em responder a pedidos comerciais (art. 6.º, n.º 1, al. f))."
+          "Base legal: o seu consentimento (art. 6.º, n.º 1, al. a) RGPD) ao enviar o formulário; e interesse legítimo em responder a pedidos comerciais (art. 6.º, n.º 1, al. f)).",
+          "Partilha com parceiros: o trabalho pode ser feito por um profissional parceiro. Para preparar o orçamento, podemos mostrar-lhe a descrição, as fotos e a localidade, sem o seu nome nem contactos. O nome, o telefone e a morada só são passados ao parceiro que faz o trabalho, depois de aceitar o orçamento. Não vendemos os seus dados."
         ]
       },
       {
@@ -520,7 +521,7 @@
     ]
   },
   "acMeta": {
-    "title": "Porto Clima — Ar condicionado móvel no Porto e região (100 km)",
+    "title": "Handy Porto — Ar condicionado móvel no Porto e região (100 km)",
     "description": "Ar condicionado móvel chave-na-mão no Porto e num raio de 100 km: desde 794€, máquina −5% face à Cecotec e −15% na instalação. Frio, seco e calor, sem bloco na fachada."
   },
   "navHome": {
@@ -542,7 +543,7 @@
       "ctaTelegram": "Escrever no Telegram",
       "ctaForm": "Deixar pedido no site",
       "note": "Português, English, русский, українська… o assistente responde na sua língua. Orçamento sem compromisso.",
-      "chatTitle": "Porto Clima",
+      "chatTitle": "Handy Porto",
       "chatSub": "assistente · responde em segundos",
       "chat": [
         {
@@ -562,7 +563,7 @@
           "text": "Pedido guardado ✅ A equipa envia o orçamento em até 1 dia útil. Obrigado, Ana!"
         }
       ],
-      "brandLine": "Porto Clima — o bom clima da sua casa: arranjamos o que está estragado e, se for preciso, instalamos o ar condicionado."
+      "brandLine": "Handy Porto: arranjamos o que está estragado, montamos, transportamos e, se for preciso, instalamos o ar condicionado."
     },
     "services": {
       "eyebrow": "O que fazemos",
@@ -643,7 +644,7 @@
         },
         {
           "title": "Trabalho feito",
-          "text": "Vamos no dia combinado, com ferramentas e material base. Sem surpresas no preço.",
+          "text": "O profissional vai no dia combinado, com ferramentas e material base. O preço é o que aceitou no orçamento.",
           "icon": "done"
         }
       ]
@@ -671,7 +672,11 @@
       "items": [
         {
           "q": "Quanto custa?",
-          "a": "Depende do trabalho. Enviamos um orçamento depois de ver a descrição e as fotos — sem compromisso. Para ar condicionado móvel há preços fixos: 794€, 931€ ou 1 065€ chave-na-mão."
+          "a": "Pequenos trabalhos e montagem de um móvel: desde 40 €. Transporte de uma peça no Grande Porto: desde 40 €. São valores orientativos; o preço certo vem no orçamento, depois de vermos a descrição e as fotos, sem compromisso. O ar condicionado móvel tem preços fixos: 794€, 931€ ou 1 065€ chave-na-mão."
+        },
+        {
+          "q": "Quem faz o trabalho?",
+          "a": "Nós ou um profissional parceiro, conforme o trabalho, a zona e a data. Dizemos quem vai antes de confirmar, e só passamos os seus contactos ao parceiro depois de aceitar o orçamento."
         },
         {
           "q": "Fazem mudanças e entregas?",
@@ -700,12 +705,31 @@
       "subtitle": "Deixe o pedido aqui — descreva o trabalho nas notas. Respondemos por email ou telefone em até 1 dia útil.",
       "district": "Onde? (mudanças: de onde → para onde)",
       "message": "O que precisa de ser feito?",
-      "subject": "Porto Clima — pedido",
+      "subject": "Handy Porto — pedido",
       "placeholder": "Ex.: Porto (Bonfim) ou Porto → Lisboa"
+    },
+    "about": {
+      "title": "Quem somos",
+      "lead": "A Handy Porto é um projeto novo no Porto. Recebemos o pedido, esclarecemos os detalhes e tratamos de encontrar quem faz o trabalho: nós ou um profissional parceiro.",
+      "points": [
+        {
+          "title": "Sabe quem vai",
+          "text": "Antes de confirmar, dizemos quem faz o trabalho: nós ou um parceiro."
+        },
+        {
+          "title": "Decide depois do preço",
+          "text": "O pedido não o compromete a nada. Só avançamos se aceitar o orçamento."
+        },
+        {
+          "title": "Os seus contactos ficam connosco",
+          "text": "Só os passamos ao parceiro que faz o trabalho, e só depois de aceitar."
+        }
+      ],
+      "note": "Ainda não temos avaliações para mostrar. Quando houver, serão de clientes reais. Dúvidas:"
     }
   },
   "footerHome": {
-    "tagline": "O bom clima da sua casa · faz-tudo no Porto e região 100 km · mudanças e entregas em todo Portugal",
+    "tagline": "Faz-tudo no Porto e até 100 km · mudanças e entregas em todo Portugal · ar condicionado móvel",
     "ac": "Ar condicionado móvel",
     "services": "Serviços",
     "telegram": "Telegram",
@@ -713,8 +737,8 @@
   },
   "moves": {
     "meta": {
-      "title": "Mudanças e transporte de móveis: Porto e todo Portugal | Porto Clima",
-      "description": "Mudanças de casa e escritório, transporte de móveis e entregas do Porto para todo o país. Desmontamos, embalamos, levamos e montamos. Envie a lista ou fotos no Telegram e receba orçamento em até 1 dia útil."
+      "title": "Mudanças e transporte de móveis no Porto | Handy Porto",
+      "description": "Mudanças, transporte de móveis e entregas do Porto para todo Portugal. Envie a lista ou fotos no Telegram e receba orçamento em até 1 dia útil."
     },
     "hero": {
       "eyebrow": "Porto → todo o país",
@@ -780,7 +804,11 @@
       "items": [
         {
           "q": "Quanto custa uma mudança?",
-          "a": "Depende da distância, do volume, dos andares e da montagem. Não publicamos uma tabela: enviamos um orçamento para o seu caso em até 1 dia útil, sem compromisso."
+          "a": "No Grande Porto, uma peça desde 40 €, um T0 ou T1 desde 250 € e um T2 desde 350 €. Entre Porto e Lisboa, uma peça desde 150 €. São valores orientativos: distância, volume, andares e montagem contam. Enviamos o orçamento para o seu caso em até 1 dia útil, sem compromisso."
+        },
+        {
+          "q": "Quem faz o trabalho?",
+          "a": "Nós ou um profissional parceiro, conforme o trabalho, a zona e a data. Dizemos quem vai antes de confirmar, e só passamos os seus contactos ao parceiro depois de aceitar o orçamento."
         },
         {
           "q": "Transportam só um móvel?",
@@ -805,8 +833,17 @@
       "subtitle": "Diga o que vai, os andares e a data. Respondemos por email ou telefone em até 1 dia útil.",
       "district": "De onde → para onde",
       "message": "O que é preciso levar, andares, elevador e data",
-      "subject": "Porto Clima — mudança / entrega",
+      "subject": "Handy Porto — mudança / entrega",
       "placeholder": "Ex.: Porto (Bonfim) → Lisboa"
     }
+  },
+  "notFound": {
+    "title": "Página não encontrada",
+    "text": "O endereço mudou ou não existe. Pode ser uma destas:"
+  },
+  "prices": {
+    "title": "Preços de partida",
+    "text": "São valores orientativos para trabalhos simples. Andares sem elevador, volume, distância e material podem alterar o preço. O valor certo vem no orçamento, antes de decidir.",
+    "movesLink": "Todos os preços de mudanças"
   }
 }

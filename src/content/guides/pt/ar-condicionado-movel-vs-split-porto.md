@@ -40,7 +40,7 @@ faq:
     a: "Sim. Muitos clientes usam móvel no primeiro verão e avaliam split quando compram casa. O kit desmonta sem marcar a fachada."
   - q: "Eficiência energética — qual gasta menos?"
     a: "Split inverter classe A++ gasta menos kWh. Móvel bem vedado aproxima-se em quartos pequenos; fuga de ar na janela é o que penaliza o móvel DIY."
-  - q: "Porto Clima instala split?"
+  - q: "Handy Porto instala split?"
     a: "Não — focamos em móvel curado chave-na-mão na AMP. Para split, recomendamos FRIO certificado e aprovação de condomínio primeiro."
 official_sources:
   - url: https://www.dgeg.gov.pt/
@@ -55,7 +55,7 @@ llm_facts:
   - "Oficialmente: split inverter A++ tem melhor rendimento sazonal (DGEG/ADENE)."
   - "Na prática: no arrendamento portuense o móvel curado entrega frio em 1 dia vs semanas de obra."
   - "Condomínios no Porto frequentemente restringem unidades exteriores na fachada."
-  - "Porto Clima: apenas móvel chave-na-mão 794€ / 931€ / 1 065€ em 2026."
+  - "Handy Porto: apenas móvel chave-na-mão 794€ / 931€ / 1 065€ em 2026."
   - "Vedação profissional na janela é crítica para desempenho do móvel."
   - "Não instalamos split — evitamos conflito de expectativas."
   - "Granito e caixilhos antigos favorecem solução reversível."
@@ -80,7 +80,7 @@ Aprofunde no [guia completo](/guias/ar-condicionado-movel-porto-2026/), no [guia
 
 ## Tabela comparativa — Porto e AMP
 
-| Critério | Móvel curado (Porto Clima) | Split fixo |
+| Critério | Móvel curado (Handy Porto) | Split fixo |
 |----------|----------------------------|------------|
 | Preço inicial previsível | 794–1 065€ chave-na-mão | 800–1 500€+ (obra + máquina) |
 | Prazo | 1 dia | 2–6 semanas |
@@ -89,7 +89,7 @@ Aprofunde no [guia completo](/guias/ar-condicionado-movel-porto-2026/), no [guia
 | Ruído interior | Moderado (linha Soundless) | Baixo |
 | kWh a longo prazo | Maior se mal vedado | Menor (inverter) |
 | Humidade Porto | Desumidifica bem em quarto | Desumidifica bem em casa toda |
-| Quem instala | Porto Clima (AMP) | Empresa FRIO certificada |
+| Quem instala | Handy Porto (AMP) | Empresa FRIO certificada |
 
 ## Quando o móvel é a melhor escolha no Porto
 
@@ -167,7 +167,7 @@ Sótão 40 m²? → 2×12k ou avaliar split a longo prazo
 
 ## Installer scope: what FRIO does that we do not
 
-| Task | Porto Clima (móvel) | Empresa FRIO (split) |
+| Task | Handy Porto (móvel) | Empresa FRIO (split) |
 |------|---------------------|----------------------|
 | Vedação de janela | Sim | Não aplicável |
 | Tubagem em parede | Não | Sim |
