@@ -1,11 +1,11 @@
 {
   "meta": {
-    "title": "Porto Clima — Faz-tudo no Porto, mudanças e entregas em todo Portugal, ar condicionado",
-    "description": "Faz-tudo no Porto e até 100 km: reparações, montagem de móveis, fixação na parede, canalização e eletricidade ligeiras, pintura. Mudanças, transporte de cargas e entregas em todo o país. Envie uma foto no Telegram e receba orçamento. Também instalamos ar condicionado móvel."
+    "title": "Faz-tudo no Porto, mudanças e entregas | Porto Clima",
+    "description": "Reparações, montagem de móveis e pintura no Porto e até 100 km. Mudanças e entregas em todo Portugal. Envie uma foto no Telegram e receba orçamento."
   },
   "nav": {
     "models": "Modelos",
-    "niche": "A nossa nicha",
+    "niche": "A nossa escolha",
     "install": "Instalação",
     "compare": "Comparar",
     "faq": "FAQ",
@@ -91,16 +91,16 @@
     ],
     "compareLink": "Comparação detalhada com split →",
     "quote": "Um aparelho. Quatro estações. Um preço. Zero bloco na fachada.",
-    "quoteSub": "É isto que compra connosco — não «mais um SKU» de e-commerce.",
+    "quoteSub": "É isto que compra connosco: o aparelho já instalado e testado.",
     "ctaPricing": "Ver preços fixos",
     "ctaRequest": "Pedir vistoria"
   },
   "manifest": {
-    "title": "A nossa nicha — poucos SKU, mas os certos",
+    "title": "Poucos modelos, mas os certos",
     "p1": "Só ar condicionado móvel monobloco — nada de split, nada de catálogo de quarenta marcas. Três potências Cecotec ForceClima Soundless Heating Connected, todas com bomba de calor, desumidificação e WiFi.",
     "p2": "Escolhemos um único fabricante com linha completa em cecotec.pt: preços PT transparentes, mesma garantia, mesma assistência. Mais simples do que juntar Ballu, Electrolux e Olimpia de grossistas diferentes.",
     "p3": "Três tamanhos segundo a Cecotec: até 20, 26 e 28 m². Acima disso dizemos duas máquinas ou split — não esticamos a área do folheto.",
-    "disclaimer": "3 modelos porque testámos a linha — não revendemos tudo o que aparece no marketplace."
+    "disclaimer": "Três modelos, um para cada tamanho de divisão."
   },
   "advantages": {
     "eyebrow": "Escolha o modelo",
@@ -705,8 +705,8 @@
   },
   "moves": {
     "meta": {
-      "title": "Mudanças e transporte de móveis: Porto e todo Portugal | Porto Clima",
-      "description": "Mudanças de casa e escritório, transporte de móveis e entregas do Porto para todo o país. Desmontamos, embalamos, levamos e montamos. Envie a lista ou fotos no Telegram e receba orçamento em até 1 dia útil."
+      "title": "Mudanças e transporte de móveis no Porto | Porto Clima",
+      "description": "Mudanças, transporte de móveis e entregas do Porto para todo Portugal. Envie a lista ou fotos no Telegram e receba orçamento em até 1 dia útil."
     },
     "hero": {
       "eyebrow": "Porto → todo o país",
@@ -800,5 +800,9 @@
       "subject": "Porto Clima — mudança / entrega",
       "placeholder": "Ex.: Porto (Bonfim) → Lisboa"
     }
+  },
+  "notFound": {
+    "title": "Página não encontrada",
+    "text": "O endereço mudou ou não existe. Pode ser uma destas:"
   }
 }

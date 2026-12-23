@@ -1,11 +1,11 @@
 {
   "meta": {
-    "title": "Porto Clima — Handyman in Porto, moves and deliveries across Portugal, air conditioning",
-    "description": "Handyman services in Porto and within 100 km: repairs, furniture assembly, wall mounting, light plumbing and electrical, painting. Moves, freight and deliveries anywhere in Portugal. Send a photo on Telegram and get a quote. We also install portable air conditioning."
+    "title": "Handyman in Porto, moves and deliveries | Porto Clima",
+    "description": "Repairs, furniture assembly and painting in Porto and within 100 km. Moves and deliveries across Portugal. Send a photo on Telegram and get a quote."
   },
   "nav": {
     "models": "Models",
-    "niche": "Our niche",
+    "niche": "Our choice",
     "install": "Installation",
     "compare": "Compare",
     "faq": "FAQ",
@@ -91,16 +91,16 @@
     ],
     "compareLink": "Detailed split comparison →",
     "quote": "One unit. Four seasons. One price. Zero facade block.",
-    "quoteSub": "That is what you buy from us — not «another e-commerce SKU».",
+    "quoteSub": "That is what you buy from us: the unit already installed and tested.",
     "ctaPricing": "See fixed prices",
     "ctaRequest": "Request survey"
   },
   "manifest": {
-    "title": "Our niche — few SKUs, but the right ones",
+    "title": "Few models, but the right ones",
     "p1": "Monobloc portable AC only — no splits, no forty-brand catalogue. Three Cecotec ForceClima Soundless Heating Connected sizes, all with heat pump, dehumidification and WiFi.",
     "p2": "We chose one manufacturer with a full line on cecotec.pt: transparent PT pricing, same warranty, same support. Simpler than mixing Ballu, Electrolux and Olimpia from different wholesalers.",
     "p3": "Three sizes as Cecotec states them: up to 20, 26 and 28 m². Above that we say two units or a split — we don't stretch the brochure area.",
-    "disclaimer": "3 models because we tested the line — we don't resell everything on the marketplace."
+    "disclaimer": "Three models, one for each room size."
   },
   "advantages": {
     "eyebrow": "Pick your model",
@@ -705,8 +705,8 @@
   },
   "moves": {
     "meta": {
-      "title": "Moving & furniture transport: Porto and all of Portugal | Porto Clima",
-      "description": "Home and office moves, furniture transport and deliveries from Porto to anywhere in Portugal. We take apart, pack, drive and reassemble. Send a list or photos on Telegram and get a quote within 1 business day."
+      "title": "Moving and furniture transport in Porto | Porto Clima",
+      "description": "Moves, furniture transport and deliveries from Porto to anywhere in Portugal. Send a list or photos on Telegram, get a quote within 1 business day."
     },
     "hero": {
       "eyebrow": "Porto → anywhere in Portugal",
@@ -800,5 +800,9 @@
       "subject": "Porto Clima — move / delivery",
       "placeholder": "E.g. Porto (Bonfim) → Lisbon"
     }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The address has changed or doesn't exist. Try one of these:"
   }
 }
