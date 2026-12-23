@@ -1,6 +1,9 @@
-# Handy Porto — handyman + portable AC (Porto & 100 km)
+# Handy Porto — handyman, moves & deliveries, portable AC
+
+Formerly Porto Clima; the domain is still climaporto.pt.
 
 Main line: handyman services in Porto and the region (home page `/`, `/en/`).
+Moves and deliveries across Portugal: `/mudancas/`, `/en/moving/`.
 Second line: turnkey portable AC installs (`/ar-condicionado/`, `/en/air-conditioning/`).
 Main contact channel: the Telegram intake bot in [`bot/`](bot/README.md) (Node on the VPS + Claude, long polling); the Formspree form stays as a fallback.
 
@@ -10,15 +13,16 @@ Static Astro → GitHub Pages → climaporto.pt.
 
 - Astro 7 + Tailwind 4
 - i18n: `/` PT · `/en/` EN (`src/i18n/*.json`)
-- Model data: `src/data/models.json`
+- AC model data: `src/data/models.json`
+- Starting prices (handyman, moves): `src/data/prices.ts`
 - Telegram intake bot (`bot/`) — set `telegramBot` in `src/data/site.ts` to show the Telegram buttons
 - Formspree request form + email CTA (`contacto@climaporto.pt`)
 - WhatsApp Business CTA gated behind `whatsappEnabled` in `src/data/site.ts`
 - Plausible (config in `src/data/site.ts`)
 
-## Before launch
+## Config
 
-Edit `src/data/site.ts`:
+`src/data/site.ts`:
 
 - `formspreeId` — create form at [formspree.io](https://formspree.io)
 - `whatsapp` + `whatsappEnabled: true` — WhatsApp Business (`+351 931 816 176`, https://wa.me/351931816176)

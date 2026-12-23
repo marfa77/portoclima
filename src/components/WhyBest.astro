@@ -1,6 +1,6 @@
 ---
 import type { Locale } from "../lib/i18n";
-import { t, localePath, acPath } from "../lib/i18n";
+import { t, acPath } from "../lib/i18n";
 
 interface Props {
   locale: Locale;
@@ -8,7 +8,6 @@ interface Props {
 
 const { locale } = Astro.props;
 const w = t(locale).whyBest;
-const prefix = locale === "en" ? "/en" : "";
 ---
 
 <section id="porque" class="border-t border-stone-200/80 bg-white px-4 py-16 sm:px-6 sm:py-20">

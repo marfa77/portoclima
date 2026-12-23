@@ -10,7 +10,6 @@ interface Props {
 
 const { locale } = Astro.props;
 const dict = t(locale);
-const prefix = locale === "en" ? "/en" : "";
 const photoCredit = attribution.photographer;
 const photoUrl = attribution.pexelsUrl;
 const showWhatsApp = siteConfig.whatsappEnabled;

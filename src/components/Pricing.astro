@@ -9,7 +9,6 @@ interface Props {
 
 const { locale } = Astro.props;
 const p = t(locale).pricing;
-const prefix = locale === "en" ? "/en" : "";
 const models = pricedModels();
 const dual = dualOffer();
 const fmt = (n: number) => formatEur(n, locale);

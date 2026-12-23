@@ -4,17 +4,7 @@
     "description": "Reparações, montagem de móveis e pintura no Porto e até 100 km. Mudanças e entregas em todo Portugal. Envie uma foto no Telegram e receba orçamento."
   },
   "nav": {
-    "models": "Modelos",
-    "niche": "A nossa escolha",
-    "install": "Instalação",
-    "compare": "Comparar",
-    "faq": "FAQ",
-    "waitlist": "Pedido",
-    "pricing": "Preços",
-    "why": "Porquê nós",
-    "guides": "Guias",
     "langSwitch": "English",
-    "tagline": "Ar condicionado móvel",
     "menuLabel": "Menu",
     "menuClose": "Fechar menu"
   },
@@ -140,9 +130,7 @@
     "title": "Três preços fechados — clique no que cabe na divisão",
     "intro": "O número grande é o pacote: máquina branca Cecotec (frio, seco e calor), entrega, vistoria, vedação da janela, teste no mesmo dia e 12 meses na instalação.",
     "vatNote": "IVA incluído · valores fixos para instalação standard num raio de 100 km do Porto",
-    "turnkeyLabel": "instalação completa · IVA incluído",
     "machineRef": "Máquina",
-    "machineRefNote": "cecotec.pt",
     "installRef": "Instalação",
     "unitOff": "−5%",
     "installOff": "−15% na instalação",
@@ -154,12 +142,10 @@
       "Garantia Cecotec + 12 meses na instalação"
     ],
     "cta": "Pedir este — 24h",
-    "dualPackageEur": 1778,
     "table": {
       "package": "Pacote",
       "machine": "Máquina −5%",
       "service": "Instalação −15%",
-      "serviceValue": "Vedação, teste, 12 meses",
       "turnkey": "Total chave-na-mão",
       "dualRow": "2×12800 — mesma morada (open-space)"
     },
@@ -355,11 +341,8 @@
     "priceDisclaimer": "Preços fixos válidos para instalação padrão num raio de 100 km do Porto em 2026 — confirmamos na vistoria antes de marcar."
   },
   "footer": {
-    "tagline": "Ar condicionado móvel curado · Porto e região 100 km",
     "contact": "Contacto",
     "request": "Pedido online",
-    "models": "Modelos Cecotec",
-    "pricing": "Preços chave-na-mão",
     "guides": "Guias",
     "privacy": "Privacidade",
     "email": "contacto@climaporto.pt",
@@ -368,10 +351,7 @@
     "credit": "Site by webmorp.art"
   },
   "sticky": {
-    "text": "Frio, seco e calor · desde 794€",
     "priceCta": "Preços",
-    "cta": "Pedir pacote",
-    "ctaEmail": "Email",
     "ariaLabel": "Ações rápidas"
   },
   "cookies": {
@@ -434,6 +414,7 @@
           "GitHub Pages — alojamento do site estático",
           "YouTube (embed nocookie) — vídeo do fabricante apenas se carregar o player",
           "Telegram — canal de mensagens que escolheu para nos contactar",
+          "WhatsApp Business (Meta) — canal de mensagens, se escolher contactar-nos por WhatsApp",
           "Servidor virtual (VPS) alugado por nós — alojamento do assistente do Telegram e armazenamento dos pedidos",
           "Anthropic (Claude) — modelo de IA que gera as respostas do assistente e lê as mensagens e fotos da conversa",
           "OpenRouter — serviço que encaminha as mensagens e fotos da conversa para o modelo de IA",
@@ -459,6 +440,10 @@
           {
             "label": "Telegram — Privacy",
             "url": "https://telegram.org/privacy"
+          },
+          {
+            "label": "WhatsApp — Privacy",
+            "url": "https://www.whatsapp.com/legal/privacy-policy-eea"
           }
         ]
       },

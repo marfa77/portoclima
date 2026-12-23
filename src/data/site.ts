@@ -1,6 +1,4 @@
 /** Site-wide config — update before launch */
-import { serviceArea } from "./service-area";
-
 export const siteConfig = {
   domain: "climaporto.pt",
   brand: "Handy Porto",
@@ -8,9 +6,6 @@ export const siteConfig = {
   formerBrand: "Porto Clima",
   /** Update when business email is live */
   contactEmail: "contacto@climaporto.pt",
-  serviceAreaLabelPt: serviceArea.labelPt,
-  serviceAreaLabelEn: serviceArea.labelEn,
-  waitlistSlots: 20,
   /** Formspree form id — create at https://formspree.io → submissions go to your email */
   formspreeId: "xnjkedeo",
   /** E.164 without + for wa.me — WhatsApp Business, opens WhatsApp app, not Formspree */

@@ -1,6 +1,6 @@
 ---
 import type { Locale } from "../lib/i18n";
-import { t, localePath, acPath } from "../lib/i18n";
+import { t, acPath } from "../lib/i18n";
 
 interface Props {
   locale: Locale;
@@ -8,7 +8,6 @@ interface Props {
 
 const { locale } = Astro.props;
 const c = t(locale).comparison;
-const prefix = locale === "en" ? "/en" : "";
 ---
 
 <section id="compare" class="bg-ink px-4 py-16 text-cream sm:px-6 sm:py-20">

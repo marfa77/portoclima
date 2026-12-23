@@ -4,17 +4,7 @@
     "description": "Repairs, furniture assembly and painting in Porto and within 100 km. Moves and deliveries across Portugal. Send a photo on Telegram and get a quote."
   },
   "nav": {
-    "models": "Models",
-    "niche": "Our choice",
-    "install": "Installation",
-    "compare": "Compare",
-    "faq": "FAQ",
-    "waitlist": "Request",
-    "pricing": "Pricing",
-    "why": "Why us",
-    "guides": "Guides",
     "langSwitch": "Português",
-    "tagline": "Portable AC",
     "menuLabel": "Menu",
     "menuClose": "Close menu"
   },
@@ -140,9 +130,7 @@
     "title": "Three fixed prices — click the one that fits the room",
     "intro": "The big number is the package: a white Cecotec (cool, dry and heat), delivery, survey, window seal, same-day test and 12 months on the install.",
     "vatNote": "VAT included · fixed prices for standard installs within 100 km of Porto",
-    "turnkeyLabel": "full install · VAT included",
     "machineRef": "Unit",
-    "machineRefNote": "cecotec.pt",
     "installRef": "Install",
     "unitOff": "−5%",
     "installOff": "−15% on install",
@@ -154,12 +142,10 @@
       "Cecotec warranty + 12 months on our install"
     ],
     "cta": "Request this",
-    "dualPackageEur": 1778,
     "table": {
       "package": "Package",
       "machine": "Unit −5%",
       "service": "Install −15%",
-      "serviceValue": "Seal, test, 12 months",
       "turnkey": "Turnkey total",
       "dualRow": "2×12800 — same address (open space)"
     },
@@ -355,11 +341,8 @@
     "priceDisclaimer": "Fixed prices apply to standard installs within 100 km of Porto in 2026 — we confirm on survey before booking."
   },
   "footer": {
-    "tagline": "Curated portable AC · Porto & 100 km region",
     "contact": "Contact",
     "request": "Online request",
-    "models": "Cecotec models",
-    "pricing": "Turnkey pricing",
     "guides": "Guides",
     "privacy": "Privacy",
     "email": "contacto@climaporto.pt",
@@ -368,10 +351,7 @@
     "credit": "Site by webmorp.art"
   },
   "sticky": {
-    "text": "Cool, dry and heat · from €794",
     "priceCta": "Pricing",
-    "cta": "Request package",
-    "ctaEmail": "Email",
     "ariaLabel": "Quick actions"
   },
   "cookies": {
@@ -434,6 +414,7 @@
           "GitHub Pages — static site hosting",
           "YouTube (nocookie embed) — manufacturer video only if you load the player",
           "Telegram — the messaging channel you chose to contact us",
+          "WhatsApp Business (Meta) — messaging channel, if you choose to contact us on WhatsApp",
           "Our rented virtual server (VPS) — hosting of the Telegram assistant and storage of requests",
           "Anthropic (Claude) — AI model that writes the assistant's replies and reads the messages and photos in the conversation",
           "OpenRouter — service that routes the conversation's messages and photos to the AI model",
@@ -459,6 +440,10 @@
           {
             "label": "Telegram — Privacy",
             "url": "https://telegram.org/privacy"
+          },
+          {
+            "label": "WhatsApp — Privacy",
+            "url": "https://www.whatsapp.com/legal/privacy-policy-eea"
           }
         ]
       },

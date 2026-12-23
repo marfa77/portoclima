@@ -3,26 +3,6 @@ import type { Locale } from "./i18n";
 
 export type GuideEntry = CollectionEntry<"guidesPt"> | CollectionEntry<"guidesEn">;
 
-/** translation_key → slug per locale */
-export const GUIDE_SLUGS: Record<string, { pt: string; en: string }> = {
-  "portable-ac-porto-2026": {
-    pt: "ar-condicionado-movel-porto-2026",
-    en: "portable-ac-porto-2026",
-  },
-  "rented-apartment-ac-porto": {
-    pt: "ar-condicionado-apartamento-arrendado-porto",
-    en: "portable-ac-rented-apartment-porto",
-  },
-  "porto-summer-heat-comfort": {
-    pt: "verao-porto-temperatura-humidade",
-    en: "porto-summer-heat-humidity-comfort",
-  },
-  "portable-vs-split-porto": {
-    pt: "ar-condicionado-movel-vs-split-porto",
-    en: "portable-vs-split-ac-porto",
-  },
-};
-
 const collectionFor = (locale: Locale) => (locale === "pt" ? "guidesPt" : "guidesEn") as const;
 
 export async function getGuides(locale: Locale): Promise<GuideEntry[]> {
@@ -31,11 +11,6 @@ export async function getGuides(locale: Locale): Promise<GuideEntry[]> {
   return guides.sort(
     (a, b) => b.data.date_modified.getTime() - a.data.date_modified.getTime(),
   );
-}
-
-export async function getGuideBySlug(locale: Locale, slug: string): Promise<GuideEntry | undefined> {
-  const guides = await getGuides(locale);
-  return guides.find((g) => g.id === slug);
 }
 
 export async function getGuideAlternate(
@@ -60,11 +35,6 @@ export async function getRelatedGuides(
 
 export function guidePath(locale: Locale, slug: string): string {
   return locale === "pt" ? `/guias/${slug}/` : `/en/guides/${slug}/`;
-}
-
-export function guidePathByKey(locale: Locale, translationKey: string): string {
-  const slug = GUIDE_SLUGS[translationKey]?.[locale];
-  return slug ? guidePath(locale, slug) : guidesIndexPath(locale);
 }
 
 export function guidesIndexPath(locale: Locale): string {

@@ -1,5 +1,5 @@
 {
-  "name": "porto-clima.pt",
+  "name": "handy-porto",
   "type": "module",
   "version": "0.0.1",
   "engines": {
@@ -10,9 +10,7 @@
     "build": "astro build && node scripts/alias-sitemap.mjs",
     "check:aeo": "node scripts/check-aeo-llm-layer.mjs",
     "preview": "astro preview",
-    "astro": "astro",
-    "fetch:images": "node scripts/fetch-stock-images.mjs",
-    "fetch:guide-images": "node scripts/fetch-guide-images.mjs"
+    "astro": "astro"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",
@@ -21,8 +19,5 @@
     "@tailwindcss/vite": "^4.3.2",
     "astro": "^7.0.7",
     "tailwindcss": "^4.3.2"
-  },
-  "devDependencies": {
-    "sharp": "^0.35.3"
   }
 }

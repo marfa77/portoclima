@@ -1,6 +1,6 @@
 ---
 import type { Locale } from "../lib/i18n";
-import { t, localePath, acPath } from "../lib/i18n";
+import { t, acPath } from "../lib/i18n";
 import { siteConfig } from "../data/site";
 import { whatsappDisplay, whatsappUrl } from "../lib/contact";
 
@@ -10,7 +10,6 @@ interface Props {
 
 const { locale } = Astro.props;
 const dict = t(locale);
-const prefix = locale === "en" ? "/en" : "";
 const mailto = `mailto:${siteConfig.contactEmail}`;
 const wa = whatsappUrl();
 ---
